@@ -157,6 +157,18 @@ dialog {padding:var(--panel-pad);max-width:calc(100vw - 24px);overflow:auto;over
  .mode-tabs {gap:6px}
  .footer {align-items:stretch}
 }
+#studyDialog button,#studyDialog select,#cardEditor button,#selectionCard{min-height:44px}
+.study-tabs{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+#studyDialog [aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.study-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#studyDialog label{margin:0}#studyDialog select{background:white;color:inherit;font:inherit;border:1px solid var(--line);padding:6px 9px;border-radius:8px}
+#cardFace{display:grid;align-content:center;gap:12px;width:100%;min-height:172px;background:var(--bg);padding:20px;touch-action:pan-y}
+#faceLabel{color:var(--blue);font-size:12px}#faceText{font-size:clamp(19px,3vw,25px);white-space:pre-wrap;overflow-wrap:anywhere}
+#studyControls,.study-row,#questionsView,#drillChoices{display:grid;gap:10px}.study-row{display:flex}
+#drillChoices button{text-align:left}#drillStem,#drillAnswer,#cardSource{overflow-wrap:anywhere}
+#studyDialog .hint{margin:12px 0}#cardEditor textarea{display:block;margin-top:5px;min-height:74px}#cardEditor #definitionField{min-height:110px}
+#selectionCard{position:fixed;z-index:20;min-height:44px;touch-action:manipulation}
+#focusOptions .focus-choice span,#questionOptions,#questionText,#rationale,#focusStem,#focusRationale{user-select:text;-webkit-user-select:text}
 </style></head><body><section id="gate" aria-labelledby="gateTitle"><aside id="announcement"><span aria-hidden="true">ⓘ</span><span><button data-mode="login">Log in</button> or <button data-mode="signup">Sign up</button> to sync your exam scores across devices. Built for DECA competitors.</span><button id="dismissBanner" aria-label="Dismiss announcement">×</button></aside>
 <header class="landing-nav"><div class="landing-nav-inner"><div class="discovery"><details id="clusters"><summary>Clusters ▾</summary><div class="cluster-menu"><button data-mode="login" data-context="Finance">Finance</button><button data-mode="login" data-context="Hospitality">Hospitality</button><button data-mode="login" data-context="Marketing">Marketing</button><button data-mode="login" data-context="Business Administration">Business Administration</button></div></details><div class="search-wrap"><span aria-hidden="true">⚲</span><input id="examSearch" type="search" aria-label="Search exams or modes" placeholder="Search exams or modes"><div id="searchMatches" class="cluster-menu" hidden></div></div></div><div class="landing-brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#00529B" d="M16 0 32 16 16 32 0 16z"/><path fill="none" stroke="white" stroke-width="2.4" d="m9 17 7-8 7 8-7 7z"/></svg>DECA Prep</div><div id="landingLinks"><button class="plain" id="practiceJump">Practice Modes</button><button class="plain" data-mode="login">Log in</button><button class="solid" data-mode="signup">Sign up</button></div></div></header>
 <div class="landing-hero"><div class="landing-intro"><h1 id="gateTitle">Turn big DECA goals into <em>real results.</em></h1><p>Practice with timed 100-question bubble sheets, single-question Focus Mode, and instant PDF rationales—synced across every device you study on.</p><div class="competition-scene"><svg aria-hidden="true" viewBox="0 0 380 204"><path fill="#E8F1FA" d="m0 187 189-66 188 35-178 46z"/><g transform="rotate(-9 143 105)"><rect x="65" y="29" width="151" height="147" rx="7" fill="#003B73"/><rect x="72" y="36" width="137" height="133" rx="3" fill="white"/><rect x="114" y="23" width="53" height="15" rx="4" fill="#00529B"/><path fill="#00529B" d="m86 52 8-8 8 8-8 8z"/><text x="109" y="57" font-family="Arial" font-size="11" font-weight="bold" fill="#003B73">CLUSTER EXAM</text><path stroke="#00529B" d="M86 66h108"/><text x="88" y="84" fill="#003B73" font-family="Arial" font-size="8">01</text><circle cx="116" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="81" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="158" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="101" fill="#003B73" font-family="Arial" font-size="8">02</text><circle cx="116" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="98" r="2.4" fill="#00529B" stroke="#00529B"/><text x="88" y="118" fill="#003B73" font-family="Arial" font-size="8">03</text><circle cx="116" cy="115" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="137" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="135" fill="#003B73" font-family="Arial" font-size="8">04</text><circle cx="116" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="132" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="179" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="152" fill="#003B73" font-family="Arial" font-size="8">05</text><circle cx="116" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="149" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="158" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/></g><g transform="translate(239 45)"><path d="M10 14H-4q0 29 28 29m40-29h14q0 29-28 29" fill="none" stroke="#00529B" stroke-width="6"/><path fill="#00529B" d="M8 6h58l-5 28q-4 19-20 22v18l13 5v5H20v-5l13-5V56Q16 53 12 34z"/><path fill="white" d="m37 16 12 12-12 12-12-12z"/><path fill="#003B73" d="M15 84h44v10H15z"/></g><g transform="translate(197 151) rotate(22)"><rect x="-3" y="-32" width="6" height="58" fill="#00529B"/><path d="m-3 26 3 8 3-8" fill="#003B73"/></g></svg></div></div><div><div id="roleChoices"><h2>Get started</h2><div id="roleCards"><button class="role-card" data-mode="signup"><span class="deca-thumbnail" aria-hidden="true" data-photo=""><svg viewBox="0 0 64 64"><path fill="#00529B" d="M0 64V22l20-9 12 4 12-4 20 9v42z"/><path fill="white" d="m20 13 12 4 12-4-12 40z"/><path fill="#003B73" d="m32 18 4 5-2 4 3 12-5 14-5-14 3-12-2-4z"/><path fill="#E8F1FA" d="m18 14 14 39-18-22 6-2-7-7zm28 0-14 39 18-22-6-2 7-7z"/><path fill="white" d="m47 35 5 5-5 5-5-5z"/></svg></span><span><strong>Competitor (New Account)</strong><small>Create an account with an invite access code</small></span><span class="role-arrow" aria-hidden="true">›</span></button>
@@ -169,7 +181,7 @@ dialog {padding:var(--panel-pad);max-width:calc(100vw - 24px);overflow:auto;over
 <div id="codeHelp" hidden><p class="hint">Request a fresh code from xiaohu423@outlook.com.</p><button type="button" id="copyAdminEmail">Copy admin email</button></div><p id="gateMessage" role="status"></p><button id="gateSubmit" class="solid">Sign In</button></form>
 <button id="gateLogout" hidden>Sign Out</button><p id="gateToggle">Already have an account? <button class="plain" data-mode="login">Log in</button></p></div></div></div><footer class="landing-stats"><div class="landing-stats-inner" id="practiceHighlights" tabindex="-1"><div><strong>100 Qs</strong><span>Full Cluster Exams</span></div><div><strong>60 / 75m</strong><span>Official DECA Timers</span></div><div><strong>Offline</strong><span>Local PDF Sync</span></div><div><strong>AI + PDF</strong><span>Instant Rationales</span></div></div></footer></section>
 <main id="examWorkspace" hidden inert>
-<header class="mast"><div class="app-brandbar"><div class="app-summary">Exam workspace <span id="appNetwork"></span></div><div class="landing-brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19 12 3l9 16h-6l-3-5-3 5z" fill="currentColor" stroke="none"/></svg>DECA Exam Prep</div><div class="app-account"><button id="cloudOpen">Account / Sync</button><button id="topLogout">Sign Out</button></div></div><div class="row app-tools"><button id="topNew">New Test</button><button id="deckOpen">Practice Deck</button><button id="exportOpen">Export to Quizlet</button><button id="historyOpen">Score history</button></div></header><div id="offline" role="status" hidden>Offline Mode · Live tutor unavailable. <button id="retryTutor">Retry tutor</button></div><nav class="mode-tabs" aria-label="Answer sheet mode"><button id="gridMode" aria-pressed="true">Grid Sheet</button><button id="focusMode" aria-pressed="false">Focus Mode</button><span id="modeStatus" class="hint">Practice</span></nav>
+<header class="mast"><div class="app-brandbar"><div class="app-summary">Exam workspace <span id="appNetwork"></span></div><div class="landing-brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19 12 3l9 16h-6l-3-5-3 5z" fill="currentColor" stroke="none"/></svg>DECA Exam Prep</div><div class="app-account"><button id="cloudOpen">Account / Sync</button><button id="topLogout">Sign Out</button></div></div><div class="row app-tools"><button id="topNew">New Test</button><button id="deckOpen">Practice Deck</button><button id="flashOpen">Flashcards</button><button id="historyOpen">Score history</button></div></header><div id="offline" role="status" hidden>Offline Mode · Live tutor unavailable. <button id="retryTutor">Retry tutor</button></div><nav class="mode-tabs" aria-label="Answer sheet mode"><button id="gridMode" aria-pressed="true">Grid Sheet</button><button id="focusMode" aria-pressed="false">Focus Mode</button><span id="modeStatus" class="hint">Practice</span></nav>
 <label class="hint" for="examTitle">EXAM TITLE</label><input id="examTitle" class="title-input" placeholder="e.g., 2024 Finance Cluster Exam" maxlength="160" aria-label="Exam title">
 <div class="row" style="margin-bottom:12px"><button id="uploadPdf">Upload DECA Exam PDF</button><button id="sameAttempt" hidden>New Attempt</button><input id="pdfFile" type="file" accept="application/pdf,.pdf" hidden><span class="hint">PDF text stays in this browser.</span></div><div id="pdfStatus" class="hint" role="status"></div><section class="toolbar" aria-label="Exam timer"><div class="timer-row"><div><div class="clock-label">Time remaining</div><div id="clock" class="clock" role="timer">75:00</div></div><div class="row"><button id="start" class="primary">Start</button><button id="pause" disabled>Pause</button><button id="timerReset">Reset timer</button></div></div><div class="row timer-settings"><button data-min="75" title="ICDC">75 min · ICDC</button><label for="minutes" class="hint">Custom min</label><input id="minutes" type="number" min="1" max="300" value="75"><button id="setTime">Set</button></div><div class="pace"><span id="pace">Ready when you are</span><span id="answered">0 / 100 answered</span></div><progress id="progress" max="100" value="0" aria-label="Questions answered"></progress><div id="timeAlert" class="notice" role="alert" hidden>Time is up. You can keep reviewing or grade your exam.</div></section>
 <div id="storageWarning" class="notice" role="status" hidden>Your browser blocked local saving. Keep this tab open; history will not survive closing it.</div>
@@ -206,7 +218,17 @@ dialog {padding:var(--panel-pad);max-width:calc(100vw - 24px);overflow:auto;over
 <p class="hint">Codes expire after 3 hours. Active members must re-verify when online.</p></form><p id="adminFeedback" role="status"></p></section>
 <div id="syncConflict" hidden><button id="useDevice">Keep device changes</button> <button id="useCloud">Keep cloud changes</button></div><p id="cloudDetail" class="hint" role="status"></p>
 <footer><button id="accountOpen">Previous Puter backups</button></footer></dialog>
-<dialog id="accountDialog" aria-labelledby="accountTitle"><div class="dialog-head"><h2 id="accountTitle">Practice account</h2><button data-close aria-label="Close account">✕</button></div><p id="accountStatus" role="status"></p><fieldset id="accountControls" style="border:0;padding:0;margin:12px 0"><button id="accountLogin" class="primary">Sign in with Puter</button><div id="accountActions" hidden><p class="hint">Save this sheet, imported exams, and score history before switching devices. Open a save to continue from that point.</p><button id="accountSave" class="primary">Save to account</button><div class="row" style="margin:14px 0"><select id="accountVersions" aria-label="Account save date"></select><button id="accountRestore">Open saved practice</button></div><button id="accountLogout">Sign out</button></div></fieldset></dialog><dialog id="toolsDialog"><div class="dialog-head"><h2 id="toolTitle"></h2><button data-close aria-label="Close">✕</button></div><fieldset id="sources"><legend>Include questions marked</legend><label><input type="checkbox" value="missed" checked> Missed</label> <label><input type="checkbox" value="stars"> Starred</label> <label><input type="checkbox" value="guesses"> Guessed</label></fieldset><label id="pickLabel">Additional question numbers<input placeholder="e.g. 1, 4, 12" id="pickNumbers"></label><div id="exportSettings"><label>Definition <select id="definition"><option>Answer and rationale</option><option>Answer only</option></select></label><label>Between term and definition <select id="between"><option>Tab</option><option>Comma</option><option>Pipe</option></select></label><label>Between cards <select id="cards"><option>Newline</option><option>Semicolon</option></select></label></div><p id="toolStatus" role="status"></p><button class="primary" id="buildTool"></button><section id="toolOutput"></section></dialog><script id="puterSdk" src="https://js.puter.com/v2/" async></script>
+<dialog id="accountDialog" aria-labelledby="accountTitle"><div class="dialog-head"><h2 id="accountTitle">Practice account</h2><button data-close aria-label="Close account">✕</button></div><p id="accountStatus" role="status"></p><fieldset id="accountControls" style="border:0;padding:0;margin:12px 0"><button id="accountLogin" class="primary">Sign in with Puter</button><div id="accountActions" hidden><p class="hint">Save this sheet, imported exams, and score history before switching devices. Open a save to continue from that point.</p><button id="accountSave" class="primary">Save to account</button><div class="row" style="margin:14px 0"><select id="accountVersions" aria-label="Account save date"></select><button id="accountRestore">Open saved practice</button></div><button id="accountLogout">Sign out</button></div></fieldset></dialog><dialog id="studyDialog" aria-labelledby="studyHeading">
+<div class="dialog-head"><h2 id="studyHeading">Study</h2><button data-close aria-label="Close study">×</button></div>
+<nav class="row study-tabs" aria-label="Study sections"><button id="vocabTab">Flashcards</button><button id="questionsTab">Test Questions</button></nav>
+<div id="vocabView"><div class="study-row"><label>Study <select id="cardFilter"><option value="all">All cards</option><option value="learning">Still Learning</option></select></label><button id="cardNew">Add card</button></div>
+<p id="deckCounts" class="hint"></p><button id="cardFace" aria-describedby="cardSource"><small id="faceLabel"></small><strong id="faceText"></strong></button><p id="cardSource" class="hint"></p>
+<div id="studyControls"><div class="row"><button id="cardPrev">Previous</button><button id="cardNext">Next</button><button id="cardShuffle">Shuffle</button></div><div class="row"><button id="cardLearning">Still Learning</button><button id="cardKnow">Know</button></div><div class="row"><button id="cardEdit">Edit</button><button id="cardDelete">Delete</button></div></div></div>
+<div id="questionsView" hidden><label>Practice <select id="questionFilter"><option value="missed">Missed</option><option value="stars">Starred</option><option value="guesses">Guessed</option></select></label><p id="questionSource" class="hint"></p><h3 id="drillStem"></h3><div id="drillChoices"></div><p id="drillAnswer" role="status"></p><div class="row"><button id="drillPrev">Previous</button><button id="drillNext">Next</button></div></div>
+<p id="studyMessage" role="status"></p></dialog>
+<dialog id="cardEditor" aria-labelledby="editorTitle"><div class="dialog-head"><h2 id="editorTitle">Add flashcard</h2><button data-close aria-label="Close editor">×</button></div><form id="vocabForm"><label>Front (Term)<textarea id="termField" required></textarea></label><label>Back (Definition)<textarea id="definitionField" required></textarea></label><p id="editorError" role="status"></p><button class="primary">Save card</button></form></dialog>
+<button id="selectionCard" class="primary" hidden>Add to Flashcards</button>
+<dialog id="toolsDialog"><div class="dialog-head"><h2 id="toolTitle"></h2><button data-close aria-label="Close">✕</button></div><fieldset id="sources"><legend>Include questions marked</legend><label><input type="checkbox" value="missed" checked> Missed</label> <label><input type="checkbox" value="stars"> Starred</label> <label><input type="checkbox" value="guesses"> Guessed</label></fieldset><p id="toolStatus" role="status"></p><button class="primary" id="buildTool"></button><section id="toolOutput"></section></dialog><script id="puterSdk" src="https://js.puter.com/v2/" async></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), LETTERS=['A','B','C','D'], STORAGE='deca-sheet-v1', HISTORY='deca-history-v1';
@@ -354,7 +376,7 @@ function renderFocus(){
  $('focusStar').setAttribute('aria-pressed',state.stars[i]);$('focusGuess').setAttribute('aria-pressed',state.guesses[i]);$('focusGuess').disabled=state.graded;
  $('focusAnswerStatus').textContent=picked?'Marked: '+picked:'Unanswered';
  $('focusOptions').replaceChildren();
- for(const a of LETTERS){const b=document.createElement('button');b.className='focus-choice'+(picked===a?' selected':'')+(checked&&state.key[i]===a?' right':'')+(checked&&picked===a&&a!==state.key[i]?' wrong':'');b.disabled=state.graded;b.setAttribute('aria-pressed',picked===a);b.dataset.choice=a;const letter=document.createElement('span'),text=document.createElement('span');letter.className='focus-letter';letter.textContent=a;text.textContent=(q?.options[a]||'Option text not extracted')+(picked===a?' · Your pick':'')+(checked&&state.key[i]===a?' · Correct':'');b.append(letter,text);b.onclick=()=>choose(i,a,false);$('focusOptions').append(b);}
+ for(const a of LETTERS){const b=document.createElement('button');b.className='focus-choice'+(picked===a?' selected':'')+(checked&&state.key[i]===a?' right':'')+(checked&&picked===a&&a!==state.key[i]?' wrong':'');b.setAttribute('aria-disabled',String(!!state.graded));b.setAttribute('aria-pressed',picked===a);b.dataset.choice=a;const letter=document.createElement('span'),text=document.createElement('span');letter.className='focus-letter';letter.textContent=a;text.textContent=(q?.options[a]||'Option text not extracted')+(picked===a?' · Your pick':'')+(checked&&state.key[i]===a?' · Correct':'');b.append(letter,text);b.onclick=()=>{if(!state.graded&&!getSelection().toString().trim())choose(i,a,false);};$('focusOptions').append(b);}
  $('focusPrev').disabled=ids.indexOf(i)<=0;$('focusNext').disabled=ids.indexOf(i)>=ids.length-1;
  $('focusSubmit').disabled=state.graded||pdfLoading;$('focusSubmit').textContent=state.graded?'Review Mode':'Submit / Grade Exam';
  $('focusReview').hidden=!state.graded;
@@ -568,31 +590,18 @@ function syncTutor(){$('offline').hidden=tutorReady();$('chatInput').disabled=!t
 $('retryTutor').onclick=()=>{if(!navigator.onLine)return;tutorFailed=false;if(!window.puter?.ai?.chat){const el=document.createElement('script');el.src='https://js.puter.com/v2/';el.onload=el.onerror=syncTutor;document.head.append(el);}syncTutor();};
 for(const event of ['online','offline'])window.addEventListener(event,syncTutor);
 $('puterSdk').onload=$('puterSdk').onerror=syncTutor;syncTutor();
-let exportMode=false;
-function openTools(isExport){
- exportMode=isExport;$('toolTitle').textContent=isExport?'Export to Quizlet':'Practice Deck';
- $('exportSettings').hidden=$('pickLabel').hidden=!isExport;$('toolStatus').textContent='';$('toolOutput').replaceChildren();
- $('buildTool').textContent=isExport?'Generate import text':'Start practice';$('toolsDialog').showModal();
-}
-$('exportOpen').onclick=()=>openTools(true);$('deckOpen').onclick=()=>openTools(false);
+
+$('deckOpen').onclick=()=>{
+ $('toolTitle').textContent='Practice Deck';$('toolStatus').textContent='';$('toolOutput').replaceChildren();
+ $('buildTool').textContent='Start practice';$('toolsDialog').showModal();
+};
 $('buildTool').onclick=()=>{
  const flags=[...$('sources').querySelectorAll(':checked')].map(el=>el.value);
- const extra=exportMode?$('pickNumbers').value.split(/[\s,]+/).map(Number):[];
- const ids=state.answers.map((_,i)=>i).filter(i=>extra.includes(i+1)||flags.some(f=>f==='missed'?missed(i):state[f][i]));
+ const ids=state.answers.map((_,i)=>i).filter(i=>flags.some(f=>f==='missed'?missed(i):state[f][i]));
  const key=state.key||pdfExam?.key,out=$('toolOutput');out.replaceChildren();
  const usable=ids.filter(i=>pdfExam?.questions[i+1]&&key?.[i]);
  $('toolStatus').textContent=usable.length+' questions ready.'+(ids.length>usable.length?' Questions missing text or an answer key were skipped.':'');if(!usable.length)return;
  const node=(tag,txt)=>{const el=document.createElement(tag);el.textContent=txt;out.append(el);return el;};
- if(exportMode){
- const sep={Tab:'\t',Comma:',',Pipe:'|'}[$('between').value],end=$('cards').value==='Newline'?'\n':';';
- const clean=t=>String(t||'').replace(/\s+/g,' ').trim().split(sep).join(' ').split(end).join(' ');
- const field=node('textarea','');field.rows=8;field.readOnly=true;field.value=usable.map(i=>{
- const q=pdfExam.questions[i+1],a=key[i],why=state.explanations[i+1]||pdfExam.rationales[i+1];
- return clean(q.stem)+sep+clean((q.options[a]||a)+($('definition').selectedIndex===0&&why?' — '+why:''));
- }).join(end);
- node('button','Copy to clipboard').onclick=async()=>{try{await navigator.clipboard.writeText(field.value);$('toolStatus').textContent='Copied.';}catch{field.select();$('toolStatus').textContent='Text selected. Use your browser’s Copy command.';}};
- const link=node('a','Open Quizlet');link.href='https://quizlet.com/create-set';link.target='_blank';link.rel='noopener';node('p','Choose Import in Quizlet, paste the text, and select the same separators.');return;
- }
  let pos=0,right=0;
  function show(){out.replaceChildren();if(pos===usable.length){node('h3','Finished · '+right+' / '+usable.length+' correct');return;}
  const i=usable[pos],q=pdfExam.questions[i+1];node('p',(pos+1)+' of '+usable.length+' · Q'+(i+1));node('h3',q.stem);
@@ -601,6 +610,101 @@ $('buildTool').onclick=()=>{
  node('strong',a===key[i]?'Correct':'Correct answer: '+key[i]+'. '+q.options[key[i]]);node('p',state.explanations[i+1]||pdfExam.rationales[i+1]||'');node('button',pos+1===usable.length?'Finish':'Next').onclick=()=>{pos++;show();};};}}
  show();
 };
+const flashKey='deca-flashcards';
+function readFlashcards(){return JSON.parse(localStorage.getItem(workspace+flashKey)||'{}');}
+(()=>{
+ let order=[],pos=0,back=false,editing=null,source='',selection=null,questions=[],qi=0,loadId=0;
+ const study=$('studyDialog'),editor=$('cardEditor'),popup=$('selectionCard');
+ function saveDeck(cards){localStorage.setItem(workspace+flashKey,JSON.stringify(cards));changed();}
+ function draw(){
+  const cards=readFlashcards(),all=Object.keys(cards),known=all.filter(id=>cards[id].known).length;
+  const visible=all.filter(id=>$('cardFilter').value==='all'||!cards[id].known);
+  order=order.filter(id=>visible.includes(id)).concat(visible.filter(id=>!order.includes(id)));
+  pos=Math.max(0,Math.min(pos,order.length-1));const c=cards[order[pos]];
+  $('deckCounts').textContent=known+' known · '+(all.length-known)+' still learning';
+  $('cardFace').hidden=$('studyControls').hidden=!c;
+  $('faceLabel').textContent=back?'Definition':'Term';
+  $('faceText').textContent=c?(back?c.definition:c.term):'';
+  $('cardSource').textContent=c?[String(pos+1)+' / '+order.length,c.source].filter(Boolean).join(' · '):all.length?'No cards left in Still Learning.':'Your deck is empty. Select exam text or add your first card.';
+  $('cardKnow').setAttribute('aria-pressed',String(!!c?.known));
+  $('cardLearning').setAttribute('aria-pressed',String(!!c&&!c.known));
+  for(const id of ['cardPrev','cardNext','cardShuffle'])$(id).disabled=order.length<2;
+ }
+ function move(step){if(!order.length)return;pos=(pos+step+order.length)%order.length;back=false;draw();}
+ function flip(){if(order.length){back=!back;draw();}}
+ $('cardPrev').onclick=()=>move(-1);$('cardNext').onclick=()=>move(1);
+ $('cardFilter').onchange=()=>{pos=0;back=false;draw();};
+ $('cardShuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}pos=0;back=false;draw();};
+ function mark(known){try{const cards=readFlashcards(),id=order[pos];cards[id]={...cards[id],known};saveDeck(cards);if(known&&$('cardFilter').value==='learning'){back=false;draw();}else move(1);}catch(e){$('studyMessage').textContent=e.message;}}
+ $('cardKnow').onclick=()=>mark(true);$('cardLearning').onclick=()=>mark(false);
+ let start=null,swiped=false;
+ $('cardFace').onpointerdown=e=>{start=[e.clientX,e.clientY];swiped=false;$('cardFace').setPointerCapture(e.pointerId);};
+ $('cardFace').onpointercancel=()=>{start=null;};
+ $('cardFace').onpointerup=e=>{if(!start)return;const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=true;move(dx<0?1:-1);}};
+ $('cardFace').onclick=()=>{if(!swiped)flip();swiped=false;};
+ study.addEventListener('keydown',e=>{if($('vocabView').hidden||e.target.closest('select,input,textarea')||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}
+ if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();flip();}
+ });
+ function edit(id,term,definition,origin){
+  editing=id;source=origin;$('editorTitle').textContent=id?'Edit flashcard':'Add flashcard';
+  $('termField').value=term;$('definitionField').value=definition;$('editorError').textContent='';
+  editor.showModal();$('termField').focus();
+ }
+ $('cardNew').onclick=()=>edit(null,'','','');
+ $('cardEdit').onclick=()=>{const id=order[pos],c=readFlashcards()[id];edit(id,c.term,c.definition,c.source);};
+ $('vocabForm').onsubmit=e=>{e.preventDefault();try{const cards=readFlashcards(),id=editing||crypto.randomUUID(),term=$('termField').value.trim(),definition=$('definitionField').value.trim();
+ if(!term||!definition)throw Error('Enter a term and a definition.');cards[id]={term,definition,source,known:!!cards[id]?.known};saveDeck(cards);editor.close();back=false;draw();if(order.includes(id)){pos=order.indexOf(id);draw();}
+ }catch(err){$('editorError').textContent=err.message;}};
+ $('cardDelete').onclick=()=>{if(!confirm('Delete this flashcard from your account deck?'))return;try{const cards=readFlashcards();delete cards[order[pos]];saveDeck(cards);back=false;draw();}catch(err){$('studyMessage').textContent=err.message;}};
+ function showDrill(){
+  const item=questions[qi];$('drillChoices').replaceChildren();$('drillAnswer').textContent='';
+  $('drillStem').textContent=item?.stem||'';$('questionSource').textContent=item?(qi+1)+' / '+questions.length+' · '+item.source:'No matching test questions.';
+  $('drillPrev').disabled=!item||qi===0;$('drillNext').disabled=!item||qi===questions.length-1;
+  if(!item)return;
+  for(const a of LETTERS){const b=document.createElement('button');b.textContent=a+(item.options?.[a]?'. '+item.options[a]:'');b.onclick=()=>{for(const opt of $('drillChoices').children)opt.disabled=true;
+   $('drillAnswer').textContent=[item.key?(a===item.key?'Correct.':'Correct answer: '+item.key+'.'):'Answer key unavailable.',item.why].filter(Boolean).join(' ');};$('drillChoices').append(b);}
+ }
+ async function loadQuestions(){
+  const token=++loadId,filter=$('questionFilter').value,items=[],seen=new Set(),pdfs=new Map();
+  questions=[];qi=0;showDrill();$('questionSource').textContent='Loading questions…';
+  async function add(sheet,pdf){
+   if(!sheet||seen.has(sheet.attemptId))return;seen.add(sheet.attemptId);
+   const ids=sheet.answers.flatMap((a,i)=>(filter==='missed'?sheet.graded&&a&&a!==sheet.key?.[i]:sheet[filter]?.[i])?[i]:[]);
+   if(ids.length&&!pdf&&sheet.examId){if(!pdfs.has(sheet.examId))pdfs.set(sheet.examId,await readExam(sheet.examId));pdf=pdfs.get(sheet.examId);}
+   for(const i of ids){const q=pdf?.questions?.[i+1];items.push({source:(sheet.title||pdf?.name||'Untitled exam')+' · Q'+(i+1),stem:q?.stem||'Question text unavailable for this saved attempt.',options:q?.options,key:(sheet.key||pdf?.key)?.[i],why:sheet.explanations?.[i+1]||pdf?.rationales?.[i+1]});}
+  }
+  try{await add(state,pdfExam);for(const item of Object.values(archivedSheets())){if(token!==loadId)return;const snap=item.snapshotId?await readExam(item.snapshotId):null;await add(snap?.sheet||item.sheet,snap?.pdf||item.pdf);}
+   if(token===loadId){questions=items;showDrill();}
+  }catch{if(token===loadId)$('questionSource').textContent='Could not read saved questions. Reopen Test Questions to retry.';}
+ }
+ $('drillPrev').onclick=()=>{qi--;showDrill();};$('drillNext').onclick=()=>{qi++;showDrill();};$('questionFilter').onchange=loadQuestions;
+ function section(vocab){$('vocabView').hidden=!vocab;$('questionsView').hidden=vocab;
+  $('vocabTab').setAttribute('aria-pressed',String(vocab));$('questionsTab').setAttribute('aria-pressed',String(!vocab));
+  if(vocab)draw();else loadQuestions();}
+ $('flashOpen').onclick=()=>{study.showModal();section(true);$('studyMessage').textContent='';if(order.length)$('cardFace').focus();};
+ $('questionsTab').onclick=()=>section(false);$('vocabTab').onclick=()=>section(true);
+ const regions='#focusStem,#focusOptions .focus-choice,#focusRationale,#questionText,#questionOptions .option,#rationale';
+ const glossary={'opportunity cost':'The value of the next-best alternative given up when making a choice.','target market':'The specific group of customers a business aims to reach.','revenue':'Income earned from selling goods or services.'};
+ function suggest(term,i){
+  const q=pdfExam?.questions?.[i+1],why=state.explanations?.[i+1]||pdfExam?.rationales?.[i+1]||'';
+  const lower=term.toLowerCase(),sentences=t=>String(t||'').match(/[^.!?]+(?:[.!?]+|$)/g)?.map(v=>v.trim())||[];
+  return sentences(why).find(v=>v.toLowerCase().includes(lower)&&v.toLowerCase()!==lower)||glossary[lower]||sentences(q?.stem).find(v=>v.toLowerCase().includes(lower)&&!v.endsWith('?')&&v.toLowerCase()!==lower)||sentences(why)[0]||'';
+ }
+ function track(){
+  if(editor.open||study.open||$('examWorkspace').hidden){popup.hidden=true;return;}
+  const sel=getSelection(),term=sel.toString().trim();
+  if(!term||!sel.rangeCount){popup.hidden=true;return;}
+  const range=sel.getRangeAt(0),node=range.commonAncestorContainer,region=(node.nodeType===1?node:node.parentElement)?.closest(regions);
+  if(!region){popup.hidden=true;return;}
+  const i=region.closest('#reviewDialog')?reviewIndex:active,r=range.getBoundingClientRect();
+  selection={term,i};const parent=region.closest('dialog')||document.body;if(popup.parentNode!==parent)parent.append(popup);
+  popup.hidden=false;popup.style.left=Math.max(6,Math.min(innerWidth-popup.offsetWidth-6,r.left))+'px';
+  popup.style.top=Math.max(6,Math.min(innerHeight-popup.offsetHeight-6,r.top>popup.offsetHeight+8?r.top-popup.offsetHeight-6:r.bottom+6))+'px';
+ }
+ document.addEventListener('selectionchange',track);document.addEventListener('scroll',()=>{if(!popup.hidden)track();},true);
+ popup.onpointerdown=e=>e.preventDefault();popup.onclick=()=>{if(!selection)return;const {term,i}=selection;popup.hidden=true;getSelection().removeAllRanges();edit(null,term,suggest(term,i),(state.title||pdfExam?.name||'Untitled exam')+' · Q'+(i+1));};
+})();
 const savePattern=/^deca-practice-(\d{13})-[a-f0-9-]+\.json$/;
 let accountUser=null;
 function accountMessage(text){$('accountStatus').textContent=text;}
