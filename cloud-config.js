@@ -1,2 +1,4 @@
-// Both values are public. Use the publishable key from the project's Connect dialog.
-window.decaCloudConfig = { url: '', publishableKey: '' };
+window.decaCloudConfig = {
+  url: 'https://ejckulerexqabuxcszrq.supabase.co',
+  publishableKey: 'sb_publishable_luTp4495GWNMOnORJkBG1g_wDqo3TkU'
+};
