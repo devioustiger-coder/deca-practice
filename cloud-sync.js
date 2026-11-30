@@ -4,7 +4,8 @@
  const cacheKey=id=>'deca-cache-'+id;
  let client,user,busy=false,timer,ready=false,conflictToken='',generation=0;
  const status=(label,detail='')=>{
-  $('cloudStatus').textContent=(user?.email||'Guest')+' · '+label;
+  $('accountEmail').textContent=user?.email||'Guest';
+  $('accountStatus').textContent=label==='Offline / Queued'?'Offline · Local':label;
   $('cloudDetail').textContent=detail;
   $('cloudOpen').textContent=user?user.email+' · '+label:'Account / Sync';
  };
@@ -141,7 +142,10 @@
   localStorage.setItem(cacheKey(id),scope);localStorage.setItem('deca-cloud-owner',id);location.reload();
  }
  function guarded(fn){return async()=>{try{await fn();}catch(e){status('Sync unavailable',e.message||'Please try again.');}};}
- $('cloudOpen').onclick=()=>$('cloudDialog').showModal();
+ $('cloudOpen').onclick=()=>{
+  $('cloudDialog').showModal();
+  if(!$('adminOpen').hidden)loadAdminCode();
+ };
  $('syncNow').onclick=guarded(()=>accountOwner===user?.id?sync():enter({user}));
  $('useDevice').onclick=()=>sync('device');$('useCloud').onclick=()=>sync('cloud');
  const authKey='deca-practice-auth',proofKey='deca-verified-user';
@@ -211,6 +215,7 @@
  function tickCode(){
   const minutes=Math.max(0,Math.ceil((expires-Date.now()-clockOffset)/60000));
   $('codeLifetime').textContent=minutes?'Expires in '+Math.floor(minutes/60)+'h '+minutes%60+'m':'Expired';
+  $('codeLifetime').classList.toggle('expired',!minutes);
   $('copyCode').disabled=!minutes;
  }
  async function manageCode(action){
@@ -222,17 +227,20 @@
    if(!$('cloudDialog').open||$('adminOpen').hidden)return;
    expires=Date.parse(data.expires_at);clockOffset=Date.parse(data.server_time)-Date.now();
    $('adminCode').value=data.code;$('customCode').value='';$('adminForm').hidden=false;
-   $('codeDeadline').dateTime=data.expires_at;$('codeDeadline').textContent=new Date(expires).toLocaleString();
+   $('codeLifetime').title='Expires '+new Date(expires).toLocaleString();
    tickCode();clearInterval(countdown);countdown=setInterval(tickCode,1000);
-   if(action!=='read')status('New access code ready');
+   $('adminFeedback').textContent=action==='read'?'':'New access code ready';$('copyCode').textContent='Copy';
   }finally{managing=false;}
  }
- $('adminOpen').onclick=guarded(()=>manageCode('read'));
+ async function loadAdminCode(){
+  $('adminFeedback').textContent='Loading access code…';
+  try{await manageCode('read');}catch(e){$('adminFeedback').textContent=e.message||'Could not load the code. Reopen the panel to retry.';}
+ }
  $('generateCode').onclick=guarded(()=>manageCode('generate'));
  $('adminForm').onsubmit=event=>{event.preventDefault();guarded(()=>manageCode('custom'))();};
- $('copyCode').onclick=guarded(async()=>{await navigator.clipboard.writeText($('adminCode').value);status('Access code copied');});
+ $('copyCode').onclick=guarded(async()=>{await navigator.clipboard.writeText($('adminCode').value);$('copyCode').textContent='Copied!';});
  $('copyAdminEmail').onclick=async()=>{try{await navigator.clipboard.writeText('xiaohu423@outlook.com');$('copyAdminEmail').textContent='Email copied';}catch{$('copyAdminEmail').textContent='xiaohu423@outlook.com';}};
- $('cloudDialog').addEventListener('close',()=>{clearInterval(countdown);$('adminForm').hidden=true;$('adminCode').value='';$('customCode').value='';});
+ $('cloudDialog').addEventListener('close',()=>{clearInterval(countdown);$('codeLifetime').textContent='';$('adminFeedback').textContent='';$('adminForm').querySelector('details').open=false;$('adminForm').hidden=true;$('adminCode').value='';$('customCode').value='';});
  $('cloudForm').onsubmit=async event=>{
   event.preventDefault();const button=$('gateSubmit');if(button.disabled)return;
   button.disabled=true;$('gateMessage').textContent='';
