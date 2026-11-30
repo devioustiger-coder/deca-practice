@@ -169,6 +169,36 @@ dialog {padding:var(--panel-pad);max-width:calc(100vw - 24px);overflow:auto;over
 #studyDialog .hint{margin:12px 0}#cardEditor textarea{display:block;margin-top:5px;min-height:74px}#cardEditor #definitionField{min-height:110px}
 #selectionCard{position:fixed;z-index:20;min-height:44px;touch-action:manipulation}
 #focusOptions .focus-choice span,#questionOptions,#questionText,#rationale,#focusStem,#focusRationale{user-select:text;-webkit-user-select:text}
+#studyDialog button,#cardEditor button{min-width:44px;min-height:44px}
+#studyDialog{width:min(760px,calc(100vw - 24px))}
+.studio-head,.studio-tools,.definition-label{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.studio-tools{margin:16px 0}.studio-head h3{margin:0}#cardProgress{height:6px}
+#studioStage{position:relative;max-width:640px;margin:auto;perspective:1000px}
+#cardFace{display:block;padding:0;min-height:0;background:transparent;border:0}
+#flipInner{display:grid;transform-style:preserve-3d;transition:transform .34s ease}
+#cardFace.turned #flipInner{transform:rotateY(180deg)}
+.card-side{grid-area:1/1;display:grid;grid-template-rows:auto 1fr auto;min-height:230px;text-align:left;padding:20px;background:#FAF8F3;border:1px solid #D6E2F0;border-radius:12px;box-shadow:0 3px 12px #003b7312;backface-visibility:hidden}
+.card-side.reverse{transform:rotateY(180deg);background:white}
+.card-side small{font-size:12px;letter-spacing:.1em;color:var(--blue);padding-right:92px;min-height:40px}
+.card-side strong{align-self:center;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(20px,3vw,29px);padding-block:12px}
+.card-origin{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.stage-tools,.term-tools{display:flex}.stage-tools{position:absolute;right:8px;top:8px;z-index:1}
+.stage-tools button,.term-tools button{display:grid;place-items:center;min-width:44px;border:0;color:var(--blue);background:transparent}
+#studyControls{display:flex;flex-wrap:wrap;justify-content:center;margin:16px 0;gap:6px}
+#cardPrev,#cardNext{min-width:44px}#studyDialog #cardLearning{border-color:#D97706;background:white;color:#814600}#studyDialog #cardKnow{background:var(--blue);color:white}
+#listSection{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+#termSearch{min-height:44px;max-width:100%}
+.term-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.term-row small{background:#E8F1FA;color:#003B73;border-radius:12px;padding:3px 8px}
+#definitionBox{border:1px solid #D6E2F0;border-radius:10px;background:white}
+#definitionBox button{width:100%;background:transparent;text-align:left;border:0;padding:16px;color:#525B66}
+#definitionBox #adoptDefinition{display:grid;gap:8px;border-radius:10px 10px 0 0;border-bottom:1.5px dashed #C8C2B8}
+#adoptDefinition span{font-weight:400;opacity:.75;overflow-wrap:anywhere}#customDefinition{min-height:76px;font-weight:400}
+#cardEditor #definitionField{display:block;width:100%;margin:0;border:0;min-height:150px;padding:16px}
+#restoreDefinition{background:transparent;border:0;text-decoration:underline;color:var(--blue)}
+#vocabForm>.primary{margin-top:12px}#deckEmpty{padding:16px;background:var(--bg);border-radius:10px}
+@media(max-width:640px){.term-row{grid-template-columns:1fr auto}.term-row strong,.term-row>span{grid-column:1/-1}.term-row small{justify-self:start}.term-tools{justify-self:end}}
+@media(prefers-reduced-motion:reduce){#flipInner{transition:none}}
 </style></head><body><section id="gate" aria-labelledby="gateTitle"><aside id="announcement"><span aria-hidden="true">ⓘ</span><span><button data-mode="login">Log in</button> or <button data-mode="signup">Sign up</button> to sync your exam scores across devices. Built for DECA competitors.</span><button id="dismissBanner" aria-label="Dismiss announcement">×</button></aside>
 <header class="landing-nav"><div class="landing-nav-inner"><div class="discovery"><details id="clusters"><summary>Clusters ▾</summary><div class="cluster-menu"><button data-mode="login" data-context="Finance">Finance</button><button data-mode="login" data-context="Hospitality">Hospitality</button><button data-mode="login" data-context="Marketing">Marketing</button><button data-mode="login" data-context="Business Administration">Business Administration</button></div></details><div class="search-wrap"><span aria-hidden="true">⚲</span><input id="examSearch" type="search" aria-label="Search exams or modes" placeholder="Search exams or modes"><div id="searchMatches" class="cluster-menu" hidden></div></div></div><div class="landing-brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#00529B" d="M16 0 32 16 16 32 0 16z"/><path fill="none" stroke="white" stroke-width="2.4" d="m9 17 7-8 7 8-7 7z"/></svg>DECA Prep</div><div id="landingLinks"><button class="plain" id="practiceJump">Practice Modes</button><button class="plain" data-mode="login">Log in</button><button class="solid" data-mode="signup">Sign up</button></div></div></header>
 <div class="landing-hero"><div class="landing-intro"><h1 id="gateTitle">Turn big DECA goals into <em>real results.</em></h1><p>Practice with timed 100-question bubble sheets, single-question Focus Mode, and instant PDF rationales—synced across every device you study on.</p><div class="competition-scene"><svg aria-hidden="true" viewBox="0 0 380 204"><path fill="#E8F1FA" d="m0 187 189-66 188 35-178 46z"/><g transform="rotate(-9 143 105)"><rect x="65" y="29" width="151" height="147" rx="7" fill="#003B73"/><rect x="72" y="36" width="137" height="133" rx="3" fill="white"/><rect x="114" y="23" width="53" height="15" rx="4" fill="#00529B"/><path fill="#00529B" d="m86 52 8-8 8 8-8 8z"/><text x="109" y="57" font-family="Arial" font-size="11" font-weight="bold" fill="#003B73">CLUSTER EXAM</text><path stroke="#00529B" d="M86 66h108"/><text x="88" y="84" fill="#003B73" font-family="Arial" font-size="8">01</text><circle cx="116" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="81" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="158" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="101" fill="#003B73" font-family="Arial" font-size="8">02</text><circle cx="116" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="98" r="2.4" fill="#00529B" stroke="#00529B"/><text x="88" y="118" fill="#003B73" font-family="Arial" font-size="8">03</text><circle cx="116" cy="115" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="137" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="135" fill="#003B73" font-family="Arial" font-size="8">04</text><circle cx="116" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="132" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="179" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="152" fill="#003B73" font-family="Arial" font-size="8">05</text><circle cx="116" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="149" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="158" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/></g><g transform="translate(239 45)"><path d="M10 14H-4q0 29 28 29m40-29h14q0 29-28 29" fill="none" stroke="#00529B" stroke-width="6"/><path fill="#00529B" d="M8 6h58l-5 28q-4 19-20 22v18l13 5v5H20v-5l13-5V56Q16 53 12 34z"/><path fill="white" d="m37 16 12 12-12 12-12-12z"/><path fill="#003B73" d="M15 84h44v10H15z"/></g><g transform="translate(197 151) rotate(22)"><rect x="-3" y="-32" width="6" height="58" fill="#00529B"/><path d="m-3 26 3 8 3-8" fill="#003B73"/></g></svg></div></div><div><div id="roleChoices"><h2>Get started</h2><div id="roleCards"><button class="role-card" data-mode="signup"><span class="deca-thumbnail" aria-hidden="true" data-photo=""><svg viewBox="0 0 64 64"><path fill="#00529B" d="M0 64V22l20-9 12 4 12-4 20 9v42z"/><path fill="white" d="m20 13 12 4 12-4-12 40z"/><path fill="#003B73" d="m32 18 4 5-2 4 3 12-5 14-5-14 3-12-2-4z"/><path fill="#E8F1FA" d="m18 14 14 39-18-22 6-2-7-7zm28 0-14 39 18-22-6-2 7-7z"/><path fill="white" d="m47 35 5 5-5 5-5-5z"/></svg></span><span><strong>Competitor (New Account)</strong><small>Create an account with an invite access code</small></span><span class="role-arrow" aria-hidden="true">›</span></button>
@@ -221,12 +251,15 @@ dialog {padding:var(--panel-pad);max-width:calc(100vw - 24px);overflow:auto;over
 <dialog id="accountDialog" aria-labelledby="accountTitle"><div class="dialog-head"><h2 id="accountTitle">Practice account</h2><button data-close aria-label="Close account">✕</button></div><p id="accountStatus" role="status"></p><fieldset id="accountControls" style="border:0;padding:0;margin:12px 0"><button id="accountLogin" class="primary">Sign in with Puter</button><div id="accountActions" hidden><p class="hint">Save this sheet, imported exams, and score history before switching devices. Open a save to continue from that point.</p><button id="accountSave" class="primary">Save to account</button><div class="row" style="margin:14px 0"><select id="accountVersions" aria-label="Account save date"></select><button id="accountRestore">Open saved practice</button></div><button id="accountLogout">Sign out</button></div></fieldset></dialog><dialog id="studyDialog" aria-labelledby="studyHeading">
 <div class="dialog-head"><h2 id="studyHeading">Study</h2><button data-close aria-label="Close study">×</button></div>
 <nav class="row study-tabs" aria-label="Study sections"><button id="vocabTab">Flashcards</button><button id="questionsTab">Test Questions</button></nav>
-<div id="vocabView"><div class="study-row"><label>Study <select id="cardFilter"><option value="all">All cards</option><option value="learning">Still Learning</option></select></label><button id="cardNew">Add card</button></div>
-<p id="deckCounts" class="hint"></p><button id="cardFace" aria-describedby="cardSource"><small id="faceLabel"></small><strong id="faceText"></strong></button><p id="cardSource" class="hint"></p>
-<div id="studyControls"><div class="row"><button id="cardPrev">Previous</button><button id="cardNext">Next</button><button id="cardShuffle">Shuffle</button></div><div class="row"><button id="cardLearning">Still Learning</button><button id="cardKnow">Know</button></div><div class="row"><button id="cardEdit">Edit</button><button id="cardDelete">Delete</button></div></div></div>
+<div id="vocabView">
+<div class="studio-head"><strong id="deckCounts" aria-live="polite"></strong><button id="cardNew" class="primary">+ New Card</button></div><progress id="cardProgress" aria-label="Card position"></progress>
+<div class="studio-tools"><div id="cardFilter" class="row" aria-label="Mastery filter"><button data-filter-card="all">All Cards</button><button data-filter-card="learning">Still Learning</button><button data-filter-card="known">Know</button></div><button id="cardShuffle">Shuffle</button></div>
+<p id="deckEmpty"></p><div id="studioStage"><div class="stage-tools"><button id="cardEdit" title="Edit" aria-label="Edit card"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4zM14 6l4 4"/></svg></button><button id="cardDelete" title="Delete" aria-label="Delete card"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button></div><button id="cardFace" aria-label="Flip flashcard"><span id="flipInner"><span class="card-side"><small>TERM</small><strong id="termSide"></strong><span class="card-origin"></span></span><span class="card-side reverse"><small>DEFINITION</small><strong id="backSide"></strong><span class="card-origin"></span></span></span></button></div>
+<div id="studyControls"><button id="cardPrev" aria-label="Previous card">←</button><button id="cardLearning">Still Learning</button><button id="cardKnow">✓ Know</button><button id="cardNext" aria-label="Next card">→</button></div>
+<section id="listSection"><div class="studio-head"><h3>Terms in this deck</h3><input id="termSearch" type="search" placeholder="Search terms or definitions" aria-label="Search terms or definitions"></div><div id="termList"></div></section></div>
 <div id="questionsView" hidden><label>Practice <select id="questionFilter"><option value="missed">Missed</option><option value="stars">Starred</option><option value="guesses">Guessed</option></select></label><p id="questionSource" class="hint"></p><h3 id="drillStem"></h3><div id="drillChoices"></div><p id="drillAnswer" role="status"></p><div class="row"><button id="drillPrev">Previous</button><button id="drillNext">Next</button></div></div>
 <p id="studyMessage" role="status"></p></dialog>
-<dialog id="cardEditor" aria-labelledby="editorTitle"><div class="dialog-head"><h2 id="editorTitle">Add flashcard</h2><button data-close aria-label="Close editor">×</button></div><form id="vocabForm"><label>Front (Term)<textarea id="termField" required></textarea></label><label>Back (Definition)<textarea id="definitionField" required></textarea></label><p id="editorError" role="status"></p><button class="primary">Save card</button></form></dialog>
+<dialog id="cardEditor" aria-labelledby="editorTitle"><div class="dialog-head"><h2 id="editorTitle">Add flashcard</h2><button data-close aria-label="Close editor">×</button></div><form id="vocabForm"><label>Front (Term)<textarea id="termField" required></textarea></label><div class="definition-label"><label for="definitionField">Back (Definition)</label><button type="button" id="restoreDefinition" hidden>Restore suggestion</button></div><div id="definitionBox"><div id="splitDefinition" hidden><button type="button" id="adoptDefinition"><small>Suggested definition · Tap to adopt &amp; edit</small><span id="suggestionText"></span></button><button type="button" id="customDefinition">Click here to clear suggestion and write your own...</button></div><textarea id="definitionField" required></textarea></div><p id="editorError" role="status"></p><button class="primary">Save Card</button></form></dialog>
 <button id="selectionCard" class="primary" hidden>Add to Flashcards</button>
 <dialog id="toolsDialog"><div class="dialog-head"><h2 id="toolTitle"></h2><button data-close aria-label="Close">✕</button></div><fieldset id="sources"><legend>Include questions marked</legend><label><input type="checkbox" value="missed" checked> Missed</label> <label><input type="checkbox" value="stars"> Starred</label> <label><input type="checkbox" value="guesses"> Guessed</label></fieldset><p id="toolStatus" role="status"></p><button class="primary" id="buildTool"></button><section id="toolOutput"></section></dialog><script id="puterSdk" src="https://js.puter.com/v2/" async></script>
 <script>
@@ -616,47 +649,89 @@ function readFlashcards(){return JSON.parse(localStorage.getItem(workspace+flash
  let order=[],pos=0,back=false,editing=null,source='',selection=null,questions=[],qi=0,loadId=0;
  const study=$('studyDialog'),editor=$('cardEditor'),popup=$('selectionCard');
  function saveDeck(cards){localStorage.setItem(workspace+flashKey,JSON.stringify(cards));changed();}
+ let filter='all',shuffled=false,originalSuggestion='',listSignature='';
+ function drawList(cards){
+  const query=$('termSearch').value.trim().toLowerCase(),signature=JSON.stringify([cards,query]);
+  if(signature===listSignature)return;
+  listSignature=signature;
+  const list=$('termList');list.replaceChildren();
+  for(const [id,c] of Object.entries(cards)){
+   if(![c.term,c.definition].some(value=>value.toLowerCase().includes(query)))continue;
+   const row=document.createElement('article');row.className='term-row';
+   for(const [tag,value] of [['strong',c.term],['span',c.definition],['small',c.known?'Know':'Still Learning']]){
+    const el=document.createElement(tag);el.textContent=value;row.append(el);
+   }
+   const actions=document.createElement('div');actions.className='term-tools';
+   for(const action of ['Edit','Delete']){
+    const b=$('card'+action).cloneNode(true);b.removeAttribute('id');
+    b.setAttribute('aria-label',action+' '+c.term);
+    b.onclick=()=>action==='Edit'?edit(id,c.term,c.definition,c.source):removeCard(id);
+    actions.append(b);
+   }
+   row.append(actions);list.append(row);
+  }
+  if(!list.childElementCount&&query)list.textContent='No terms match this search.';
+ }
+ $('termSearch').oninput=()=>drawList(readFlashcards());
  function draw(){
-  const cards=readFlashcards(),all=Object.keys(cards),known=all.filter(id=>cards[id].known).length;
-  const visible=all.filter(id=>$('cardFilter').value==='all'||!cards[id].known);
-  order=order.filter(id=>visible.includes(id)).concat(visible.filter(id=>!order.includes(id)));
+  const cards=readFlashcards(),all=Object.keys(cards);
+  const visible=all.filter(id=>filter==='all'||Boolean(cards[id].known)===(filter==='known'));
+  const ids=new Set(visible);
+  order=shuffled?[...new Set([...order.filter(id=>ids.has(id)),...visible])]:visible;
   pos=Math.max(0,Math.min(pos,order.length-1));const c=cards[order[pos]];
-  $('deckCounts').textContent=known+' known · '+(all.length-known)+' still learning';
-  $('cardFace').hidden=$('studyControls').hidden=!c;
-  $('faceLabel').textContent=back?'Definition':'Term';
-  $('faceText').textContent=c?(back?c.definition:c.term):'';
-  $('cardSource').textContent=c?[String(pos+1)+' / '+order.length,c.source].filter(Boolean).join(' · '):all.length?'No cards left in Still Learning.':'Your deck is empty. Select exam text or add your first card.';
+  for(const b of $('cardFilter').children)b.setAttribute('aria-pressed',String(b.dataset.filterCard===filter));
+  $('deckCounts').textContent=c?'Card '+(pos+1)+' of '+order.length:'0 cards';
+  $('cardProgress').max=order.length||1;$('cardProgress').value=c?pos+1:0;
+  $('studioStage').hidden=$('studyControls').hidden=!c;
+  $('deckEmpty').hidden=!!c;$('listSection').hidden=!all.length;
+  $('deckEmpty').textContent=all.length?'No cards in this filter. Choose All Cards to keep studying.':'No flashcards yet. Highlight a term in Focus Mode or a Grid Sheet question’s Explain dialog and tap Add to Flashcards. Tap a dimmed definition to edit it, or tap below the dotted line to write your own. You can also choose + New Card.';
+  $('cardShuffle').disabled=!shuffled&&order.length<2;$('cardShuffle').setAttribute('aria-pressed',String(shuffled));
+  $('cardPrev').disabled=$('cardNext').disabled=order.length<2;
+  $('cardFace').classList.toggle('turned',back);
+  $('cardFace').setAttribute('aria-label',(back?'Definition: '+(c?.definition||''):'Term: '+(c?.term||''))+'. Flip card');
+  $('termSide').textContent=c?.term||'';$('backSide').textContent=c?.definition||'';
+  document.querySelectorAll('.card-origin').forEach(el=>el.textContent=c?.source||'');
   $('cardKnow').setAttribute('aria-pressed',String(!!c?.known));
   $('cardLearning').setAttribute('aria-pressed',String(!!c&&!c.known));
-  for(const id of ['cardPrev','cardNext','cardShuffle'])$(id).disabled=order.length<2;
+  drawList(cards);
  }
  function move(step){if(!order.length)return;pos=(pos+step+order.length)%order.length;back=false;draw();}
  function flip(){if(order.length){back=!back;draw();}}
  $('cardPrev').onclick=()=>move(-1);$('cardNext').onclick=()=>move(1);
- $('cardFilter').onchange=()=>{pos=0;back=false;draw();};
- $('cardShuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}pos=0;back=false;draw();};
- function mark(known){try{const cards=readFlashcards(),id=order[pos];cards[id]={...cards[id],known};saveDeck(cards);if(known&&$('cardFilter').value==='learning'){back=false;draw();}else move(1);}catch(e){$('studyMessage').textContent=e.message;}}
+ $('cardFilter').onclick=e=>{const b=e.target.closest('[data-filter-card]');if(!b)return;filter=b.dataset.filterCard;pos=0;back=false;draw();};
+ $('cardShuffle').onclick=()=>{shuffled=!shuffled;if(shuffled){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}}pos=0;back=false;draw();};
+ function mark(known){try{const cards=readFlashcards(),id=order[pos];cards[id]={...cards[id],known};saveDeck(cards);if((known&&filter==='learning')||(!known&&filter==='known')){back=false;draw();}else move(1);}catch(e){$('studyMessage').textContent=e.message;}}
  $('cardKnow').onclick=()=>mark(true);$('cardLearning').onclick=()=>mark(false);
  let start=null,swiped=false;
  $('cardFace').onpointerdown=e=>{start=[e.clientX,e.clientY];swiped=false;$('cardFace').setPointerCapture(e.pointerId);};
  $('cardFace').onpointercancel=()=>{start=null;};
- $('cardFace').onpointerup=e=>{if(!start)return;const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=true;move(dx<0?1:-1);}};
+ $('cardFace').onpointerup=e=>{if(!start)return;const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=true;move(dx<0?1:-1);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('cardFace').animate([{transform:'translateX('+(dx<0?12:-12)+'px)'},{transform:'translateX(0)'}],{duration:160});}};
  $('cardFace').onclick=()=>{if(!swiped)flip();swiped=false;};
  study.addEventListener('keydown',e=>{if($('vocabView').hidden||e.target.closest('select,input,textarea')||e.altKey||e.ctrlKey||e.metaKey)return;
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}
+ if(order.length&&['1','2'].includes(e.key)){e.preventDefault();mark(e.key==='2');}
  if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();flip();}
  });
  function edit(id,term,definition,origin){
-  editing=id;source=origin;$('editorTitle').textContent=id?'Edit flashcard':'Add flashcard';
+  editing=id;source=origin;originalSuggestion=id?'':definition;$('editorTitle').textContent=id?'Edit flashcard':'Add flashcard';
   $('termField').value=term;$('definitionField').value=definition;$('editorError').textContent='';
-  editor.showModal();$('termField').focus();
+  setSplit(!!originalSuggestion);editor.showModal();$('termField').focus();
  }
+ function setSplit(split){
+  $('suggestionText').textContent=originalSuggestion;$('splitDefinition').hidden=!split;
+  $('definitionField').hidden=split;$('definitionField').required=!split;
+  $('restoreDefinition').hidden=split||!originalSuggestion;
+ }
+ function writeBack(value){setSplit(false);$('definitionField').value=value;$('definitionField').focus();}
+ $('adoptDefinition').onclick=()=>writeBack(originalSuggestion);$('customDefinition').onclick=()=>writeBack('');
+ $('restoreDefinition').onclick=()=>{$('definitionField').value=originalSuggestion;setSplit(true);$('adoptDefinition').focus();};
  $('cardNew').onclick=()=>edit(null,'','','');
  $('cardEdit').onclick=()=>{const id=order[pos],c=readFlashcards()[id];edit(id,c.term,c.definition,c.source);};
  $('vocabForm').onsubmit=e=>{e.preventDefault();try{const cards=readFlashcards(),id=editing||crypto.randomUUID(),term=$('termField').value.trim(),definition=$('definitionField').value.trim();
  if(!term||!definition)throw Error('Enter a term and a definition.');cards[id]={term,definition,source,known:!!cards[id]?.known};saveDeck(cards);editor.close();back=false;draw();if(order.includes(id)){pos=order.indexOf(id);draw();}
  }catch(err){$('editorError').textContent=err.message;}};
- $('cardDelete').onclick=()=>{if(!confirm('Delete this flashcard from your account deck?'))return;try{const cards=readFlashcards();delete cards[order[pos]];saveDeck(cards);back=false;draw();}catch(err){$('studyMessage').textContent=err.message;}};
+ function removeCard(id){if(!confirm('Delete this flashcard from your account deck?'))return;try{const cards=readFlashcards();delete cards[id];saveDeck(cards);back=false;draw();}catch(err){$('studyMessage').textContent=err.message;}};
+ $('cardDelete').onclick=()=>removeCard(order[pos]);
  function showDrill(){
   const item=questions[qi];$('drillChoices').replaceChildren();$('drillAnswer').textContent='';
   $('drillStem').textContent=item?.stem||'';$('questionSource').textContent=item?(qi+1)+' / '+questions.length+' · '+item.source:'No matching test questions.';
@@ -689,7 +764,7 @@ function readFlashcards(){return JSON.parse(localStorage.getItem(workspace+flash
  function suggest(term,i){
   const q=pdfExam?.questions?.[i+1],why=state.explanations?.[i+1]||pdfExam?.rationales?.[i+1]||'';
   const lower=term.toLowerCase(),sentences=t=>String(t||'').match(/[^.!?]+(?:[.!?]+|$)/g)?.map(v=>v.trim())||[];
-  return sentences(why).find(v=>v.toLowerCase().includes(lower)&&v.toLowerCase()!==lower)||glossary[lower]||sentences(q?.stem).find(v=>v.toLowerCase().includes(lower)&&!v.endsWith('?')&&v.toLowerCase()!==lower)||sentences(why)[0]||'';
+  return sentences(why).find(v=>v.toLowerCase().includes(lower)&&v.toLowerCase()!==lower)||glossary[lower]||sentences(q?.stem).find(v=>v.toLowerCase().includes(lower)&&!v.endsWith('?')&&v.toLowerCase()!==lower)||'';
  }
  function track(){
   if(editor.open||study.open||$('examWorkspace').hidden){popup.hidden=true;return;}
