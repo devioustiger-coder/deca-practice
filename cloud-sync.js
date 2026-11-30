@@ -230,10 +230,10 @@
    if(mode==='signup'){
     const {data,error}=await client.rpc('deca_signup_ticket',{address:email,candidate:$('gateCode').value});
     if(error)throw error;if(!data)throw Error('That access code is incorrect.');
-    result=await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{deca_ticket:data}}});
+    result=await client.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin + window.location.pathname,data:{deca_ticket:data}}});
    }else result=await client.auth.signInWithPassword({email,password});
    if(result.error)throw result.error;$('cloudPassword').value='';$('gateCode').value='';
-   if(result.data.session)await openSession(result.data.session);else showMode('login','Check your email to confirm your account, then sign in.');
+   if(result.data.session)await openSession(result.data.session);else showMode('login','Check your inbox and spam folder for the confirmation email. Open the link, then return here to sign in if prompted.');
   }catch(error){$('gateMessage').textContent=error.message||'Could not complete sign-in. Please try again.';}
   finally{button.disabled=false;}
  };
@@ -260,11 +260,32 @@
  if(!navigator.onLine)offlineAccess();
  const sdk=document.createElement('script');sdk.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
  sdk.onload=async()=>{
-  client=window.supabase.createClient(config.url,config.publishableKey,{auth:{storageKey:authKey,persistSession:true}});
+  client=window.supabase.createClient(config.url,config.publishableKey,{auth:{storageKey:authKey,persistSession:true,detectSessionInUrl:false}});
   client.auth.onAuthStateChange((event,session)=>{
    if(event==='SIGNED_OUT'&&user){user=null;localStorage.removeItem(proofKey);localStorage.removeItem('deca-cloud-owner');displayWorkspace(false);location.reload();}
    if(event==='SIGNED_IN'&&user&&user.id!==session?.user.id){displayWorkspace(false);setTimeout(resume,0);}
   });
+  const url=new URL(window.location.href);
+  const hash=new URLSearchParams(url.hash.slice(1));
+  const authError=hash.get('error_description')||url.searchParams.get('error_description')||hash.get('error')||url.searchParams.get('error');
+  const code=url.searchParams.get('code');
+  if(authError||code||hash.has('access_token')){
+   const clean=()=>{
+    for(const key of ['code','error','error_code','error_description'])url.searchParams.delete(key);
+    if(hash.has('access_token')||hash.has('error')||hash.has('error_description'))url.hash='';
+    window.history.replaceState(window.history.state,'',url.pathname+url.search+url.hash);
+   };
+   try{
+    if(authError)throw Error(authError);
+    const result=code?await client.auth.exchangeCodeForSession(code):
+     await client.auth.setSession({access_token:hash.get('access_token'),refresh_token:hash.get('refresh_token')||''});
+    if(result.error||!result.data?.session)throw result.error||Error('The link did not return a session.');
+    clean();await openSession(result.data.session);
+   }catch(error){
+    clean();showMode('login',(error.message||'Could not open this link.')+' Try signing in with your email and password. For a code link, use the browser where you signed up.');
+   }
+   return;
+  }
   if(navigator.onLine||!offlineAccess())await resume();
  };
  sdk.onerror=()=>{offlineAccess();$('gateMessage').textContent='Account service unavailable. Reconnect and try again.';sdk.remove();const retry=()=>{if(!sdk.isConnected)document.head.append(sdk);};window.addEventListener('online',retry,{once:true});if(navigator.onLine)setTimeout(retry,30000);};
