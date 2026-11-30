@@ -21,7 +21,7 @@
 #toolOutput:not(:empty){margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 #toolOutput textarea{width:100%}
 </style></head><body><main>
-<header class="mast"><div class="row" style="flex-wrap:wrap"><button id="topNew">New Test</button><button id="deckOpen">Practice Deck</button><button id="exportOpen">Export to Quizlet</button><button id="historyOpen">Score history</button></div></header><div id="offline" role="status" hidden>Offline Mode · Live tutor unavailable. <button id="retryTutor">Retry tutor</button></div><nav class="mode-tabs" aria-label="Answer sheet mode"><button id="gridMode" aria-pressed="true">Grid Sheet</button><button id="focusMode" aria-pressed="false">Focus Mode</button><span id="modeStatus" class="hint">Practice</span></nav>
+<header class="mast"><div class="row" style="flex-wrap:wrap"><button id="accountOpen">Account</button><button id="topNew">New Test</button><button id="deckOpen">Practice Deck</button><button id="exportOpen">Export to Quizlet</button><button id="historyOpen">Score history</button></div></header><div id="offline" role="status" hidden>Offline Mode · Live tutor unavailable. <button id="retryTutor">Retry tutor</button></div><nav class="mode-tabs" aria-label="Answer sheet mode"><button id="gridMode" aria-pressed="true">Grid Sheet</button><button id="focusMode" aria-pressed="false">Focus Mode</button><span id="modeStatus" class="hint">Practice</span></nav>
 <label class="hint" for="examTitle">EXAM TITLE</label><input id="examTitle" class="title-input" placeholder="e.g., 2024 Finance Cluster Exam" maxlength="160" aria-label="Exam title">
 <div class="row" style="margin-bottom:12px"><button id="uploadPdf">Upload DECA Exam PDF</button><input id="pdfFile" type="file" accept="application/pdf,.pdf" hidden><span class="hint">PDF text stays in this browser.</span></div><div id="pdfStatus" class="hint" role="status"></div><section class="toolbar" aria-label="Exam timer"><div class="timer-row"><div><div class="clock-label">Time remaining</div><div id="clock" class="clock" role="timer">75:00</div></div><div class="row"><button id="start" class="primary">Start</button><button id="pause" disabled>Pause</button><button id="timerReset">Reset timer</button></div></div><div class="row timer-settings"><button data-min="75" title="ICDC">75 min · ICDC</button><label for="minutes" class="hint">Custom min</label><input id="minutes" type="number" min="1" max="300" value="75"><button id="setTime">Set</button></div><div class="pace"><span id="pace">Ready when you are</span><span id="answered">0 / 100 answered</span></div><progress id="progress" max="100" value="0" aria-label="Questions answered"></progress><div id="timeAlert" class="notice" role="alert" hidden>Time is up. You can keep reviewing or grade your exam.</div></section>
 <div id="storageWarning" class="notice" role="status" hidden>Your browser blocked local saving. Keep this tab open; history will not survive closing it.</div>
@@ -45,14 +45,15 @@
 <dialog id="reviewDialog"><div class="dialog-head"><h2 id="reviewTitle">Question review</h2><button data-close aria-label="Close explanation">✕</button></div><div id="modalReviewed"></div><p id="reviewAnswer"></p><div id="questionText" class="source-block"></div><div id="questionOptions"></div><h3>Official rationale · PDF / imported key</h3><p id="rationale" class="source-block"></p><div id="sharedChat"><h3>Ask your AI tutor</h3><p class="hint">Send shares this question, its rationale, your answer, and this conversation with Puter’s AI service. Puter may ask you to sign in; usage limits or credits may apply. AI explanations can be mistaken.</p><div id="chatLog" role="log" aria-live="polite"></div><form id="chatForm"><label for="chatInput">Follow-up question</label><textarea id="chatInput" maxlength="4000" placeholder="Why isn’t B right? Give me another example…" required></textarea><div class="row"><button id="chatSend" class="primary" type="submit">Send</button><button id="chatClear" type="button">Clear chat</button></div></form><p id="chatStatus" class="notice" role="status"></p></div></dialog>
 <dialog id="noticeDialog"><p id="noticeText"></p><button data-close>Close</button></dialog><dialog id="confirmDialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="dialog-actions"><button data-close>Cancel</button><button id="confirmYes" class="primary">Confirm</button></div></dialog>
 <dialog id="pdfDialog"><div class="dialog-head"><h2>Review PDF extraction</h2><button data-close aria-label="Close import">✕</button></div><p id="importSummary"></p><p class="hint">Check the extracted text against your PDF. Scanned pages require OCR elsewhere. Unusual layouts may need manual corrections in Grade exam.</p><div id="importPreview"></div><div class="dialog-actions"><button data-close>Cancel</button><button id="usePdf" class="primary">Use this exam</button></div></dialog>
-<dialog id="toolsDialog"><div class="dialog-head"><h2 id="toolTitle"></h2><button data-close aria-label="Close">✕</button></div><fieldset id="sources"><legend>Include questions marked</legend><label><input type="checkbox" value="missed" checked> Missed</label> <label><input type="checkbox" value="stars"> Starred</label> <label><input type="checkbox" value="guesses"> Guessed</label></fieldset><label id="pickLabel">Additional question numbers<input placeholder="e.g. 1, 4, 12" id="pickNumbers"></label><div id="exportSettings"><label>Definition <select id="definition"><option>Answer and rationale</option><option>Answer only</option></select></label><label>Between term and definition <select id="between"><option>Tab</option><option>Comma</option><option>Pipe</option></select></label><label>Between cards <select id="cards"><option>Newline</option><option>Semicolon</option></select></label></div><p id="toolStatus" role="status"></p><button class="primary" id="buildTool"></button><section id="toolOutput"></section></dialog><script id="puterSdk" src="https://js.puter.com/v2/" async></script>
+<dialog id="accountDialog" aria-labelledby="accountTitle"><div class="dialog-head"><h2 id="accountTitle">Practice account</h2><button data-close aria-label="Close account">✕</button></div><p id="accountStatus" role="status"></p><fieldset id="accountControls" style="border:0;padding:0;margin:12px 0"><button id="accountLogin" class="primary">Sign in with Puter</button><div id="accountActions" hidden><p class="hint">Save this sheet, imported exams, and score history before switching devices. Open a save to continue from that point.</p><button id="accountSave" class="primary">Save to account</button><div class="row" style="margin:14px 0"><select id="accountVersions" aria-label="Account save date"></select><button id="accountRestore">Open saved practice</button></div><button id="accountLogout">Sign out</button></div></fieldset></dialog><dialog id="toolsDialog"><div class="dialog-head"><h2 id="toolTitle"></h2><button data-close aria-label="Close">✕</button></div><fieldset id="sources"><legend>Include questions marked</legend><label><input type="checkbox" value="missed" checked> Missed</label> <label><input type="checkbox" value="stars"> Starred</label> <label><input type="checkbox" value="guesses"> Guessed</label></fieldset><label id="pickLabel">Additional question numbers<input placeholder="e.g. 1, 4, 12" id="pickNumbers"></label><div id="exportSettings"><label>Definition <select id="definition"><option>Answer and rationale</option><option>Answer only</option></select></label><label>Between term and definition <select id="between"><option>Tab</option><option>Comma</option><option>Pipe</option></select></label><label>Between cards <select id="cards"><option>Newline</option><option>Semicolon</option></select></label></div><p id="toolStatus" role="status"></p><button class="primary" id="buildTool"></button><section id="toolOutput"></section></dialog><script id="puterSdk" src="https://js.puter.com/v2/" async></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), LETTERS=['A','B','C','D'], STORAGE='deca-sheet-v1', HISTORY='deca-history-v1';
+const workspace=sessionStorage.getItem('deca-workspace')||'';
 const fresh=()=>({title:'',answers:Array(100).fill(null),stars:Array(100).fill(false),guesses:Array(100).fill(false),duration:4500000,remaining:4500000,running:false,deadline:null,started:false,graded:false,key:null,explanations:{},attemptId:null});
 let state=fresh(),history=[],filter='all',active=0,confirmAction=null;let viewMode='grid',focusMissed=false;
-try{const old=JSON.parse(localStorage.getItem(STORAGE));if(old&&Array.isArray(old.answers)&&old.answers.length===100&&Array.isArray(old.stars)&&old.stars.length===100&&Array.isArray(old.guesses)&&old.guesses.length===100&&Number.isFinite(old.duration)&&old.duration>0&&Number.isFinite(old.remaining)&&(!old.graded||(Array.isArray(old.key)&&old.key.length===100)))state={...fresh(),...old};const h=JSON.parse(localStorage.getItem(HISTORY));if(Array.isArray(h))history=h;}catch(e){$('storageWarning').hidden=false;}
-function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(state));localStorage.setItem(HISTORY,JSON.stringify(history));}catch(e){$('storageWarning').hidden=false;}}
+try{const old=JSON.parse(localStorage.getItem(workspace+STORAGE));if(old&&Array.isArray(old.answers)&&old.answers.length===100&&Array.isArray(old.stars)&&old.stars.length===100&&Array.isArray(old.guesses)&&old.guesses.length===100&&Number.isFinite(old.duration)&&old.duration>0&&Number.isFinite(old.remaining)&&(!old.graded||(Array.isArray(old.key)&&old.key.length===100)))state={...fresh(),...old};const h=JSON.parse(localStorage.getItem(workspace+HISTORY));if(Array.isArray(h))history=h;}catch(e){$('storageWarning').hidden=false;}
+function persist(){try{localStorage.setItem(workspace+STORAGE,JSON.stringify(state));localStorage.setItem(workspace+HISTORY,JSON.stringify(history));}catch(e){$('storageWarning').hidden=false;}}
 function remaining(){return state.running?Math.max(0,state.deadline-Date.now()):state.remaining;}
 function fmt(ms){const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 function tick(){const left=remaining();if(state.running&&left===0){state.remaining=0;state.running=false;state.deadline=null;persist();}$('clock').textContent=fmt(left);$('focusClock').textContent=fmt(left);$('focusClock').style.color=left===0?'var(--red)':'';$('focusStart').disabled=state.running||left===0||state.graded;$('focusStart').textContent=state.started?'Resume':'Start';$('focusPause').disabled=!state.running;$('start').disabled=state.running||left===0||state.graded;$('start').textContent=state.started?'Resume':'Start';$('pause').disabled=!state.running;$('timeAlert').hidden=left!==0;$('clock').style.color=left===0?'var(--red)':'';const elapsed=state.duration-left;$('pace').textContent=state.graded?'Score checkpoint · Timer paused':!state.started?'Ready when you are':left===0?'Target: Q100 · Time is up':`Pacing target: Q${Math.max(1,Math.min(100,Math.ceil(elapsed/state.duration*100)))}${state.running?'':' · Paused'}`;document.querySelectorAll('[data-min],#setTime,#minutes,#timerReset').forEach(e=>e.disabled=state.graded);}
@@ -240,7 +241,7 @@ document.addEventListener('click',e=>{
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();
 });
 const archiveKey=STORAGE+'-archived';
-function archivedSheets(){return JSON.parse(localStorage.getItem(archiveKey)||'{}');}
+function archivedSheets(){return JSON.parse(localStorage.getItem(workspace+archiveKey)||'{}');}
 let switching=false;
 function notice(message){$('noticeText').textContent=message;$('noticeDialog').showModal();}
 async function swapSheet(next,exam=null){
@@ -262,10 +263,10 @@ async function swapSheet(next,exam=null){
   if(state.examId&&!pdf)throw Error('The current exam data could not be saved.');
   const snapshotId='snapshot-'+crypto.randomUUID();
   const record={sheet,pdf};
-  try{await examStore(snapshotId,record);}catch{localStorage.setItem('deca-exam-'+snapshotId,JSON.stringify(record));}
+  try{await examStore(snapshotId,record);}catch{localStorage.setItem(workspace+'deca-exam-'+snapshotId,JSON.stringify(record));}
   archive[state.sheetId]={sheetId:state.sheetId,attemptId:state.attemptId,title:state.title,savedAt:sheet.savedAt,count:state.answers.filter(Boolean).length,snapshotId};
-  localStorage.setItem(archiveKey,JSON.stringify(archive));
-  localStorage.setItem(STORAGE,JSON.stringify(next));
+  localStorage.setItem(workspace+archiveKey,JSON.stringify(archive));
+  localStorage.setItem(workspace+STORAGE,JSON.stringify(next));
  }catch(e){notice('Could not switch sheets. Your current sheet is still open. '+e.message);return;}
  finally{switching=false;}
  state=next;pdfExam=exam;pendingPdf=null;active=next.position||0;filter='all';focusMissed=false;chats={};chatGeneration++;
@@ -290,9 +291,9 @@ function showResumableSheets(container){
  }
 }
 $('topNew').onclick=$('historyNew').onclick=()=>swapSheet(fresh());
-function examStore(id,value){
+function examStore(id,value,scope=workspace){
  return new Promise((resolve,reject)=>{
-  const open=indexedDB.open('deca-exams',1);
+  const open=indexedDB.open(scope+'deca-exams',1);
   open.onupgradeneeded=()=>open.result.createObjectStore('exams');
   open.onerror=()=>reject(open.error);
   open.onsuccess=()=>{
@@ -303,14 +304,14 @@ function examStore(id,value){
   };
  });
 }
-function savedNames(){try{return JSON.parse(localStorage.getItem('deca-saved-names'))||{};}catch{return {};}}
+function savedNames(){try{return JSON.parse(localStorage.getItem(workspace+'deca-saved-names'))||{};}catch{return {};}}
 async function saveExam(id,exam){
- try{localStorage.setItem('deca-saved-names',JSON.stringify({...savedNames(),[id]:exam.name}));}catch{$('storageWarning').hidden=false;}
- try{await examStore(id,exam);}catch{try{localStorage.setItem('deca-exam-'+id,JSON.stringify(exam));}catch{$('storageWarning').hidden=false;$('pdfStatus').textContent='Storage is full or unavailable. This exam is available for this session only.';}}
+ try{localStorage.setItem(workspace+'deca-saved-names',JSON.stringify({...savedNames(),[id]:exam.name}));}catch{$('storageWarning').hidden=false;}
+ try{await examStore(id,exam);}catch{try{localStorage.setItem(workspace+'deca-exam-'+id,JSON.stringify(exam));}catch{$('storageWarning').hidden=false;$('pdfStatus').textContent='Storage is full or unavailable. This exam is available for this session only.';}}
 }
 async function readExam(id){
  try{const exam=await examStore(id);if(exam)return exam;}catch{}
- try{return JSON.parse(localStorage.getItem('deca-exam-'+id));}catch{return null;}
+ try{return JSON.parse(localStorage.getItem(workspace+'deca-exam-'+id));}catch{return null;}
 }
 async function restoreExam(id){
  const exam=await readExam(id);if(state.examId!==id)return;
@@ -359,6 +360,72 @@ $('buildTool').onclick=()=>{
  node('strong',a===key[i]?'Correct':'Correct answer: '+key[i]+'. '+q.options[key[i]]);node('p',state.explanations[i+1]||pdfExam.rationales[i+1]||'');node('button',pos+1===usable.length?'Finish':'Next').onclick=()=>{pos++;show();};};}}
  show();
 };
+const savePattern=/^deca-practice-(\d{13})-[a-f0-9-]+\.json$/;
+let accountUser=null;
+function accountMessage(text){$('accountStatus').textContent=text;}
+async function accountTask(action){
+ const controls=$('accountControls');if(controls.disabled)return;
+ controls.disabled=true;
+ try{await action();}catch(error){accountMessage(error.message||'Could not reach your account. Try again.');}
+ finally{controls.disabled=false;}
+}
+async function showAccount(){
+ const sdk=window.puter;
+ accountUser=sdk?.auth.isSignedIn()?await sdk.auth.getUser():null;
+ $('accountLogin').hidden=!!accountUser;
+ $('accountActions').hidden=!accountUser;
+ if(!accountUser){accountMessage('Sign in to save your practice or open it on another device.');return;}
+ accountMessage('Signed in as '+accountUser.username+'.');
+ const entries=await sdk.fs.readdir('./');
+ const saves=entries.map(entry=>entry.name).filter(name=>savePattern.test(name)).sort().reverse();
+ const list=$('accountVersions');list.replaceChildren();
+ for(const name of saves){
+  const date=new Date(Number(name.match(savePattern)[1]));
+  list.add(new Option(date.toLocaleString(),name));
+ }
+ $('accountRestore').disabled=!saves.length;list.hidden=!saves.length;
+ if(!saves.length)accountMessage('Signed in as '+accountUser.username+'. Save your practice to get started.');
+}
+$('accountOpen').onclick=()=>{$('accountDialog').showModal();accountTask(showAccount);};
+$('accountLogin').onclick=()=>accountTask(async()=>{
+ if(!window.puter)throw Error('Sign-in is unavailable. Check your connection and reload.');
+ await puter.auth.signIn();await showAccount();
+});
+async function verifyAccount(){
+ if(!accountUser||!puter.auth.isSignedIn()||(await puter.auth.getUser()).uuid!==accountUser.uuid)
+  throw Error('Your sign-in changed. Close and reopen Account.');
+}
+$('accountSave').onclick=()=>accountTask(async()=>{
+ await verifyAccount();accountMessage('Saving practice…');
+ const sheet={...state,keyDraft:$('answerKey').value,whyDraft:$('explanations').value,position:active};
+ const archive=archivedSheets(),names=savedNames(),records={};
+ const ids=new Set([...Object.keys(names),...Object.values(archive).map(item=>item.snapshotId),sheet.examId].filter(Boolean));
+ for(const id of ids){
+  const record=await readExam(id)||(id===sheet.examId?pdfExam:null);
+  if(!record)throw Error('A saved exam could not be read. Your previous account saves are still available.');
+  records[id]=record;
+ }
+ const name='deca-practice-'+Date.now()+'-'+crypto.randomUUID()+'.json';
+ await puter.fs.write(name,JSON.stringify({version:1,sheet,history,archive,names,records}));
+ await showAccount();accountMessage('Saved to '+accountUser.username+'. You can open this save on another device.');
+});
+$('accountRestore').onclick=()=>accountTask(async()=>{
+ await verifyAccount();const name=$('accountVersions').value;if(!savePattern.test(name))return;
+ accountMessage('Opening saved practice…');
+ const data=JSON.parse(await (await puter.fs.read(name)).text());
+ if(data.version!==1||data.sheet?.answers?.length!==100||!Array.isArray(data.history)||!data.archive||!data.names||!data.records)throw Error('This save could not be opened.');
+ // Stage a complete copy before changing this tab's active workspace.
+ const target='deca-work-'+crypto.randomUUID()+'-';
+ for(const [id,record] of Object.entries(data.records))await examStore(id,record,target);
+ for(const [key,value] of [[STORAGE,data.sheet],[HISTORY,data.history],[archiveKey,data.archive],['deca-saved-names',data.names]])
+  localStorage.setItem(target+key,JSON.stringify(value));
+ sessionStorage.setItem('deca-workspace',target);location.reload();
+});
+$('accountLogout').onclick=()=>accountTask(async()=>{
+ await puter.auth.signOut();sessionStorage.removeItem('deca-workspace');location.reload();
+});
+
+$('answerKey').value=state.keyDraft||'';$('explanations').value=state.whyDraft||'';active=state.position||0;
 if(state.examId)restoreExam(state.examId);
 if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./offline-worker.js').catch(()=>{});
 
