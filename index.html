@@ -76,6 +76,87 @@ a,a:visited{color:var(--blue)}select:focus-visible,a:focus-visible{outline:3px s
 #cloudDialog footer{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}#accountOpen{padding:4px 0;background:transparent;border:0;text-decoration:underline;color:var(--muted);font-weight:500}
 #grid .card.is-reviewed,#focusCard.is-reviewed{border:1px solid #D97706;border-left-width:4px}
 #grid .card.is-reviewed.active{box-shadow:0 0 0 2px #EAB30833}
+
+/* Shared spacing and type for the landing page, workspace and dialogs. */
+:root {
+ --gap:8px; --section:24px; --gutter:clamp(16px,3vw,32px);
+ --panel-pad:clamp(16px,2vw,24px); --control-radius:8px; --panel-radius:12px;
+ --content:1200px; --ui-font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body,#gate {font-family:var(--ui-font);line-height:1.5}
+main,.focus-on main {max-width:var(--content);padding:var(--section) var(--gutter)}
+button,input,select,textarea {font-family:inherit}
+button:not(:disabled),summary {touch-action:manipulation}
+button:not(.badge):not(.plain):not(.review):not(.role-card) {line-height:1.35}
+input:not([type=checkbox]),select,textarea {min-width:0}
+:where(main,dialog) :is(button,select,input:not([type=checkbox])) {min-height:38px}
+:where(main,dialog) :is(button,input,select,textarea) {border-radius:var(--control-radius)}
+:is(h1,h2,h3) {line-height:1.22;letter-spacing:-.025em}
+.clock,#focusClock,.history-score,.qnum,.status,.sheet-meta,.pace,.filters,.sync-pill,#codeLifetime,.landing-stats-inner strong {font-variant-numeric:tabular-nums}
+.app-brandbar,.app-tools,.mode-tabs {row-gap:var(--gap)}
+.mode-tabs,.sheet-meta,.pace,.footer,.dialog-actions,.card-head {flex-wrap:wrap}
+#examWorkspace>.hint[for=examTitle] {display:block;margin-bottom:6px;font-weight:650;letter-spacing:.06em}
+.title-input {background:var(--paper)}
+#pdfStatus:not(:empty) {margin:8px 0 16px}
+.toolbar,.banner,.history,.focus-card {border-radius:var(--panel-radius);padding:var(--panel-pad)}
+.toolbar {margin-bottom:var(--section)}
+.timer-settings :is(button,input) {min-height:36px}
+.grid {gap:12px}
+.card {min-width:0;padding:14px;border-radius:var(--panel-radius)}
+.card-head {gap:6px;margin-bottom:12px}
+.card-head .badge {min-height:26px;padding-inline:6px}
+.choices {gap:var(--gap)}.choice {height:40px}
+.card .review,.card [data-reviewed] {min-height:32px;margin:8px 6px 0 0;padding:5px 8px;font-size:12px}
+.card [data-reviewed][aria-pressed=true] {background:#fff8e8;border-color:#D97706}
+.result-note {margin-top:12px}
+#focusPanel {margin:var(--section) auto}
+#focusStem {line-height:1.4;letter-spacing:-.018em}
+.focus-choice {padding:clamp(12px,2vw,18px);gap:12px}
+.focus-options {gap:var(--gap)}
+.source-block,.chat-message,#pdfStatus,.focus-choice,#focusStem,#toolOutput,.history,dialog p,dialog pre {overflow-wrap:anywhere}
+dialog {padding:var(--panel-pad);max-width:calc(100vw - 24px);overflow:auto;overscroll-behavior:contain}
+.dialog-head {align-items:center;margin-bottom:16px}
+.dialog-head h2 {margin:0;font-size:clamp(20px,3vw,24px)}
+.dialog-head [data-close] {flex:none;width:36px;height:36px;min-height:36px;display:grid;place-items:center;padding:0;font-size:18px}
+.dialog-actions {margin-top:var(--section)}
+#historyDialog {max-width:100vw}
+.history {margin:12px 0}
+#sources label {min-height:38px}#sources input {margin:0}
+#exportSettings {grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+#exportSettings label {margin:0}#exportSettings label:first-child {grid-column:1/-1}
+#toolsDialog :is(input:not([type=checkbox]),select) {width:100%}
+#toolsDialog #buildTool {margin-top:8px}
+#toolOutput>* {min-width:0}
+#cloudForm label,#pickLabel {gap:6px}
+#gate .landing-hero>* {min-width:0}
+#gate .role-card {align-items:center;column-gap:14px}
+.role-card strong {line-height:1.35}
+#gate .landing-stats-inner {padding-block:var(--section)}
+#gate .discovery {align-items:center}
+@media(max-width:600px){
+ main,.focus-on main {padding-top:16px}
+ .app-tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .app-tools button,.focus-choice span:last-child,.landing-nav-inner>* {min-width:0}
+ .app-account {width:100%}#cloudOpen {flex:1;text-align:left}
+ .filters {row-gap:6px}.sheet-meta,.pace {row-gap:4px}
+ #modeStatus {font-size:12px}
+ #gate .landing-nav-inner {column-gap:4px}
+ #gate .discovery {display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+ #gate #examSearch {width:100%}
+ .landing-hero {width:calc(100% - 2 * var(--gutter))}
+ #gate .role-card {padding:14px;gap:10px}
+ #gate .role-card strong,.role-card small {overflow-wrap:anywhere}
+ #gate .landing-brand {gap:4px}
+ .focus-nav {flex-wrap:wrap}
+ dialog {max-height:calc(100dvh - 24px)}
+ #historyDialog {border-radius:var(--panel-radius) 0 0 var(--panel-radius)}
+}
+@media(max-width:420px){
+ #exportSettings {grid-template-columns:1fr}
+ #gate .role-card[data-mode=admin] .role-arrow {font-size:12px}
+ .mode-tabs {gap:6px}
+ .footer {align-items:stretch}
+}
 </style></head><body><section id="gate" aria-labelledby="gateTitle"><aside id="announcement"><span aria-hidden="true">ⓘ</span><span><button data-mode="login">Log in</button> or <button data-mode="signup">Sign up</button> to sync your exam scores across devices. Built for DECA competitors.</span><button id="dismissBanner" aria-label="Dismiss announcement">×</button></aside>
 <header class="landing-nav"><div class="landing-nav-inner"><div class="discovery"><details id="clusters"><summary>Clusters ▾</summary><div class="cluster-menu"><button data-mode="login" data-context="Finance">Finance</button><button data-mode="login" data-context="Hospitality">Hospitality</button><button data-mode="login" data-context="Marketing">Marketing</button><button data-mode="login" data-context="Business Administration">Business Administration</button></div></details><div class="search-wrap"><span aria-hidden="true">⚲</span><input id="examSearch" type="search" aria-label="Search exams or modes" placeholder="Search exams or modes"><div id="searchMatches" class="cluster-menu" hidden></div></div></div><div class="landing-brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#00529B" d="M16 0 32 16 16 32 0 16z"/><path fill="none" stroke="white" stroke-width="2.4" d="m9 17 7-8 7 8-7 7z"/></svg>DECA Prep</div><div id="landingLinks"><button class="plain" id="practiceJump">Practice Modes</button><button class="plain" data-mode="login">Log in</button><button class="solid" data-mode="signup">Sign up</button></div></div></header>
 <div class="landing-hero"><div class="landing-intro"><h1 id="gateTitle">Turn big DECA goals into <em>real results.</em></h1><p>Practice with timed 100-question bubble sheets, single-question Focus Mode, and instant PDF rationales—synced across every device you study on.</p><div class="competition-scene"><svg aria-hidden="true" viewBox="0 0 380 204"><path fill="#E8F1FA" d="m0 187 189-66 188 35-178 46z"/><g transform="rotate(-9 143 105)"><rect x="65" y="29" width="151" height="147" rx="7" fill="#003B73"/><rect x="72" y="36" width="137" height="133" rx="3" fill="white"/><rect x="114" y="23" width="53" height="15" rx="4" fill="#00529B"/><path fill="#00529B" d="m86 52 8-8 8 8-8 8z"/><text x="109" y="57" font-family="Arial" font-size="11" font-weight="bold" fill="#003B73">CLUSTER EXAM</text><path stroke="#00529B" d="M86 66h108"/><text x="88" y="84" fill="#003B73" font-family="Arial" font-size="8">01</text><circle cx="116" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="81" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="158" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="101" fill="#003B73" font-family="Arial" font-size="8">02</text><circle cx="116" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="98" r="2.4" fill="#00529B" stroke="#00529B"/><text x="88" y="118" fill="#003B73" font-family="Arial" font-size="8">03</text><circle cx="116" cy="115" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="137" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="135" fill="#003B73" font-family="Arial" font-size="8">04</text><circle cx="116" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="132" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="179" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="152" fill="#003B73" font-family="Arial" font-size="8">05</text><circle cx="116" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="149" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="158" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/></g><g transform="translate(239 45)"><path d="M10 14H-4q0 29 28 29m40-29h14q0 29-28 29" fill="none" stroke="#00529B" stroke-width="6"/><path fill="#00529B" d="M8 6h58l-5 28q-4 19-20 22v18l13 5v5H20v-5l13-5V56Q16 53 12 34z"/><path fill="white" d="m37 16 12 12-12 12-12-12z"/><path fill="#003B73" d="M15 84h44v10H15z"/></g><g transform="translate(197 151) rotate(22)"><rect x="-3" y="-32" width="6" height="58" fill="#00529B"/><path d="m-3 26 3 8 3-8" fill="#003B73"/></g></svg></div></div><div><div id="roleChoices"><h2>Get started</h2><div id="roleCards"><button class="role-card" data-mode="signup"><span class="deca-thumbnail" aria-hidden="true" data-photo=""><svg viewBox="0 0 64 64"><path fill="#00529B" d="M0 64V22l20-9 12 4 12-4 20 9v42z"/><path fill="white" d="m20 13 12 4 12-4-12 40z"/><path fill="#003B73" d="m32 18 4 5-2 4 3 12-5 14-5-14 3-12-2-4z"/><path fill="#E8F1FA" d="m18 14 14 39-18-22 6-2-7-7zm28 0-14 39 18-22-6-2 7-7z"/><path fill="white" d="m47 35 5 5-5 5-5-5z"/></svg></span><span><strong>Competitor (New Account)</strong><small>Create an account with an invite access code</small></span><span class="role-arrow" aria-hidden="true">›</span></button>
@@ -108,7 +189,7 @@ a,a:visited{color:var(--blue)}select:focus-visible,a:focus-visible{outline:3px s
 </article></section><footer class="footer"><span class="hint" id="saveNote">Progress saves on this browser.</span><button id="newSheet">Restart timer</button></footer>
 </main>
 <dialog id="gradeDialog"><div class="dialog-head"><h2>Grade your exam</h2><button data-close aria-label="Close grading">✕</button></div><p class="muted">Only answered questions count toward your score. Blank questions are excluded and their correct answers stay hidden. You can continue this sheet after checking your score.</p><label for="answerKey">Paste answer key</label><textarea id="answerKey" placeholder="1. A  2. C  3. B ...&#10;or A C B D ..." spellcheck="false"></textarea><p class="hint">Exactly 100 answers, A–D. Numbered entries may be in any order.</p><details><summary>Optional answer explanations</summary><label for="explanations">Paste JSON or numbered text</label><textarea id="explanations" placeholder='{"1":"A is correct because...", "2":"C is correct because..."}'></textarea><label for="explanationFile">Or import a .json / .txt file</label><input id="explanationFile" type="file" accept=".json,.txt,application/json,text/plain"><p class="hint">JSON: question-number keys with explanation strings, or an array of strings. Text: start each explanation with “1. ” or “1) ”; multiline explanations are supported. Partial explanation sets are OK.</p></details><p id="gradeError" class="notice" role="alert"></p><div class="dialog-actions"><button data-close>Cancel</button><button id="gradeSubmit" class="primary">Grade answered questions</button></div></dialog>
-<dialog id="historyDialog"><button id="historyNew">Start New Sheet / New Test</button><div class="dialog-head"><h2>Score history</h2><button data-close aria-label="Close history">✕</button></div><p class="muted">Latest score checkpoint for each sheet, saved in this browser. Regrading updates that sheet’s entry. Click a title to edit it.</p><div id="pendingAttempts"></div><div id="historyList"></div><h3>Saved PDFs</h3><div id="savedTests"></div></dialog>
+<dialog id="historyDialog"><div class="dialog-head"><h2>Score history</h2><button data-close aria-label="Close history">✕</button></div><p class="muted">Latest score checkpoint for each sheet, saved in this browser. Regrading updates that sheet’s entry. Click a title to edit it.</p><button id="historyNew">Start New Sheet / New Test</button><div id="pendingAttempts"></div><div id="historyList"></div><h3>Saved PDFs</h3><div id="savedTests"></div></dialog>
 <dialog id="reviewDialog"><div class="dialog-head"><h2 id="reviewTitle">Question review</h2><button data-close aria-label="Close explanation">✕</button></div><div id="modalReviewed"></div><p id="reviewAnswer"></p><div id="questionText" class="source-block"></div><div id="questionOptions"></div><h3>Official rationale · PDF / imported key</h3><p id="rationale" class="source-block"></p><div id="sharedChat"><h3>Ask your AI tutor</h3><p class="hint">Send shares this question, its rationale, your answer, and this conversation with Puter’s AI service. Puter may ask you to sign in; usage limits or credits may apply. AI explanations can be mistaken.</p><div id="chatLog" role="log" aria-live="polite"></div><form id="chatForm"><label for="chatInput">Follow-up question</label><textarea id="chatInput" maxlength="4000" placeholder="Why isn’t B right? Give me another example…" required></textarea><div class="row"><button id="chatSend" class="primary" type="submit">Send</button><button id="chatClear" type="button">Clear chat</button></div></form><p id="chatStatus" class="notice" role="status"></p></div></dialog>
 <dialog id="noticeDialog"><p id="noticeText"></p><button data-close>Close</button></dialog><dialog id="confirmDialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="dialog-actions"><button data-close>Cancel</button><button id="confirmYes" class="primary">Confirm</button></div></dialog>
 <dialog id="pdfDialog"><div class="dialog-head"><h2>Review PDF extraction</h2><button data-close aria-label="Close import">✕</button></div><p id="importSummary"></p><p class="hint">Check the extracted text against your PDF. Scanned pages require OCR elsewhere. Unusual layouts may need manual corrections in Grade exam.</p><div id="importPreview"></div><div class="dialog-actions"><button data-close>Cancel</button><button id="usePdf" class="primary">Use this exam</button></div></dialog>
