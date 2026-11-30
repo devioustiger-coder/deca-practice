@@ -148,6 +148,7 @@
  let mode='login';
  function showMode(next,message=''){
   mode=next;
+  $('codeHelp').hidden=next==='login';
   const verify=next==='verify',signup=next==='signup';
   $('gateTabs').hidden=verify;$('gateLogout').hidden=!user;
   $('tabLogin').setAttribute('aria-pressed',String(!signup));$('tabSignup').setAttribute('aria-pressed',String(signup));
@@ -182,7 +183,9 @@
   if(error)throw error;
   if(!data){
    generation++;localStorage.removeItem(proofKey);displayWorkspace(false);
-   showMode('verify','Enter the current access code to continue.');return false;
+   const expiry=await client.rpc('deca_code_expired');
+   if(id!==user?.id)return false;
+   showMode('verify',expiry.data?'This access code has expired after 3 hours. Ask the admin for a new one.':'The access code has changed. Enter the new code to continue.');return false;
   }
   localStorage.setItem(proofKey,id);return true;
  }
@@ -204,17 +207,32 @@
  }
  $('cloudLogout').onclick=$('topLogout').onclick=$('gateLogout').onclick=logout;
  $('tabLogin').onclick=()=>showMode('login');$('tabSignup').onclick=()=>showMode('signup');
- $('adminOpen').onclick=guarded(async()=>{
-  const {data,error}=await client.rpc('deca_admin_code');if(error)throw error;
-  $('adminCode').value=data;$('adminForm').hidden=false;
- });
- $('adminForm').onsubmit=async event=>{
-  event.preventDefault();await guarded(async()=>{
-   const {error}=await client.rpc('deca_admin_code',{replacement:$('adminCode').value});if(error)throw error;
-   $('adminForm').hidden=true;$('adminCode').value='';status('Access code saved');
-  })();
- };
- $('cloudDialog').addEventListener('close',()=>{$('adminForm').hidden=true;$('adminCode').value='';});
+ let expires=0,clockOffset=0,managing=false,countdown;
+ function tickCode(){
+  const minutes=Math.max(0,Math.ceil((expires-Date.now()-clockOffset)/60000));
+  $('codeLifetime').textContent=minutes?'Expires in '+Math.floor(minutes/60)+'h '+minutes%60+'m':'Expired';
+  $('copyCode').disabled=!minutes;
+ }
+ async function manageCode(action){
+  if(managing)return;
+  managing=true;
+  try{
+   const {data,error}=await client.rpc('deca_admin_manage',{action,custom_code:action==='custom'?$('customCode').value:null});
+   if(error)throw error;
+   if(!$('cloudDialog').open||$('adminOpen').hidden)return;
+   expires=Date.parse(data.expires_at);clockOffset=Date.parse(data.server_time)-Date.now();
+   $('adminCode').value=data.code;$('customCode').value='';$('adminForm').hidden=false;
+   $('codeDeadline').dateTime=data.expires_at;$('codeDeadline').textContent=new Date(expires).toLocaleString();
+   tickCode();clearInterval(countdown);countdown=setInterval(tickCode,1000);
+   if(action!=='read')status('New access code ready');
+  }finally{managing=false;}
+ }
+ $('adminOpen').onclick=guarded(()=>manageCode('read'));
+ $('generateCode').onclick=guarded(()=>manageCode('generate'));
+ $('adminForm').onsubmit=event=>{event.preventDefault();guarded(()=>manageCode('custom'))();};
+ $('copyCode').onclick=guarded(async()=>{await navigator.clipboard.writeText($('adminCode').value);status('Access code copied');});
+ $('copyAdminEmail').onclick=async()=>{try{await navigator.clipboard.writeText('xiaohu423@outlook.com');$('copyAdminEmail').textContent='Email copied';}catch{$('copyAdminEmail').textContent='xiaohu423@outlook.com';}};
+ $('cloudDialog').addEventListener('close',()=>{clearInterval(countdown);$('adminForm').hidden=true;$('adminCode').value='';$('customCode').value='';});
  $('cloudForm').onsubmit=async event=>{
   event.preventDefault();const button=$('gateSubmit');if(button.disabled)return;
   button.disabled=true;$('gateMessage').textContent='';
