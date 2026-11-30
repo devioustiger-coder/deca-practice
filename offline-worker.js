@@ -1,6 +1,6 @@
 const page = new URL('index.html', self.registration.scope).href;
 const scripts=['cloud-config.js','cloud-sync.js'].map(path=>new URL(path,self.registration.scope).href);
-const cacheName = 'deca-practice-shell-v2';
+const cacheName = 'deca-practice-shell-v3';
 self.addEventListener('install', event => event.waitUntil(caches.open(cacheName).then(cache => cache.addAll([page,...scripts])).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', event => {

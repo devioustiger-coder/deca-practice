@@ -86,14 +86,14 @@
   clearTimeout(timer);timer=setTimeout(()=>sync(),delay);
  }
  async function sync(choice){
-  if(!user||busy||accountOwner!==user.id)return;
+  if(!ready||!user||busy||accountOwner!==user.id)return;
   if(!navigator.onLine){status('Offline / Queued');return;}
   const id=user.id,start=changeCount,token=generation;
   const current=()=>generation===token&&localStorage.getItem('deca-cloud-owner')===id&&localStorage.getItem(cacheKey(id))===workspace;
   if(!current()){status('Reopen this tab','Another tab changed the account workspace. This tab’s local copy is retained.');return;}
   busy=true;
   try{
-   status('Syncing');await migration;
+   status('Syncing');if(!await allowed())return;await migration;
    const base=await examStore('cloud-base')||{},local=await capture(),row=await remote(id);
    if(!current()||start!==changeCount){schedule();return;}
    const other=row?.records||{};
@@ -123,7 +123,7 @@
  }
  async function enter(session){
   user=session?.user||null;
-  $('cloudForm').hidden=!!user;$('cloudActions').hidden=!user;
+  $('cloudActions').hidden=!user;
   if(!user){status(accountOwner?'Sign in to resume sync':'Saved on this device');return;}
   if(accountOwner===user.id){ready=true;await sync();return;}
   const id=user.id,prior=localStorage.getItem(cacheKey(id));
@@ -144,33 +144,129 @@
  $('cloudOpen').onclick=()=>$('cloudDialog').showModal();
  $('syncNow').onclick=guarded(()=>accountOwner===user?.id?sync():enter({user}));
  $('useDevice').onclick=()=>sync('device');$('useCloud').onclick=()=>sync('cloud');
- $('cloudLogout').onclick=guarded(async()=>{
-  generation++;clearTimeout(timer);ready=false;
-  const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;
-  localStorage.removeItem('deca-cloud-owner');location.reload();
+ const authKey='deca-practice-auth',proofKey='deca-verified-user';
+ let mode='login';
+ function showMode(next,message=''){
+  mode=next;
+  const verify=next==='verify',signup=next==='signup';
+  $('gateTabs').hidden=verify;$('gateLogout').hidden=!user;
+  $('tabLogin').setAttribute('aria-pressed',String(!signup));$('tabSignup').setAttribute('aria-pressed',String(signup));
+  for(const key of ['email','password']){
+   $(key+'Label').hidden=verify;
+   $(key==='email'?'cloudEmail':'cloudPassword').disabled=verify;
+  }
+  $('cloudPassword').autocomplete=signup?'new-password':'current-password';
+  $('cloudPassword').minLength=signup?6:1;
+  $('codeLabel').hidden=next==='login';$('gateCode').required=next!=='login';
+  $('gateSubmit').textContent=verify?'Verify Access Code':signup?'Create Account':'Sign In';
+  $('gateMessage').textContent=message;
+ }
+ function displayWorkspace(open){
+  $('gate').hidden=open;$('examWorkspace').hidden=!open;$('examWorkspace').inert=!open;
+  if(!open){
+   ready=false;clearTimeout(timer);$('adminCode').value='';$('adminForm').hidden=true;
+   document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());
+  }
+ }
+ function offlineAccess(){
+  let session;try{session=JSON.parse(localStorage.getItem(authKey));}catch{return false;}
+  if(!session?.refresh_token||!accountOwner||session.user?.id!==accountOwner||localStorage.getItem(proofKey)!==accountOwner)return false;
+  user=session.user;ready=false;displayWorkspace(true);$('cloudActions').hidden=false;
+  $('adminOpen').hidden=true;status('Offline / Queued');return true;
+ }
+ async function allowed(){
+  const id=user?.id;
+  const {data,error,status:httpStatus}=await client.rpc('deca_access');
+  if(id!==user?.id||!id)return false;
+  if(error&&httpStatus===0&&offlineAccess())return false;
+  if(error)throw error;
+  if(!data){
+   generation++;localStorage.removeItem(proofKey);displayWorkspace(false);
+   showMode('verify','Enter the current access code to continue.');return false;
+  }
+  localStorage.setItem(proofKey,id);return true;
+ }
+ async function openSession(session){
+  user=session?.user||null;
+  if(!user){displayWorkspace(false);showMode('login');return;}
+  if(!navigator.onLine&&offlineAccess())return;
+  if(!await allowed())return;
+  if(accountOwner===user.id){
+   displayWorkspace(true);$('adminOpen').hidden=user.email?.toLowerCase()!=='xiaohu423@outlook.com';
+  }
+  await enter(session);
+ }
+ async function logout(){
+  generation++;clearTimeout(timer);ready=false;const previous=user;user=null;displayWorkspace(false);
+  localStorage.removeItem(proofKey);localStorage.removeItem('deca-cloud-owner');
+  try{if(client&&navigator.onLine&&previous)await client.auth.signOut({scope:'local'});}
+  finally{localStorage.removeItem(authKey);location.reload();}
+ }
+ $('cloudLogout').onclick=$('topLogout').onclick=$('gateLogout').onclick=logout;
+ $('tabLogin').onclick=()=>showMode('login');$('tabSignup').onclick=()=>showMode('signup');
+ $('adminOpen').onclick=guarded(async()=>{
+  const {data,error}=await client.rpc('deca_admin_code');if(error)throw error;
+  $('adminCode').value=data;$('adminForm').hidden=false;
  });
- $('cloudForm').onsubmit=async event=>{
-  event.preventDefault();
-  if(!client){status('Saved on this device',config.url?'Sign-in is loading. Try again when online.':'Email accounts are awaiting cloud setup.');return;}
-  const signup=event.submitter?.value==='signup';
-  await guarded(async()=>{
-   const credentials={email:$('cloudEmail').value.trim(),password:$('cloudPassword').value};
-   const {data,error}=signup?await client.auth.signUp({...credentials,options:{emailRedirectTo:location.origin+location.pathname}}):await client.auth.signInWithPassword(credentials);
-   if(error)throw error;$('cloudPassword').value='';
-   if(data.session)await enter(data.session);else status('Check your email','Follow the confirmation link, then sign in.');
+ $('adminForm').onsubmit=async event=>{
+  event.preventDefault();await guarded(async()=>{
+   const {error}=await client.rpc('deca_admin_code',{replacement:$('adminCode').value});if(error)throw error;
+   $('adminForm').hidden=true;$('adminCode').value='';status('Access code saved');
   })();
  };
+ $('cloudDialog').addEventListener('close',()=>{$('adminForm').hidden=true;$('adminCode').value='';});
+ $('cloudForm').onsubmit=async event=>{
+  event.preventDefault();const button=$('gateSubmit');if(button.disabled)return;
+  button.disabled=true;$('gateMessage').textContent='';
+  try{
+   if(!client)throw Error('Connect to the internet to sign in.');
+   if(mode==='verify'){
+    const {data,error}=await client.rpc('deca_verify',{candidate:$('gateCode').value});if(error)throw error;
+    if(!data)throw Error('That access code is incorrect.');
+    $('gateCode').value='';await openSession({user});return;
+   }
+   const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;
+   let result;
+   if(mode==='signup'){
+    const {data,error}=await client.rpc('deca_signup_ticket',{address:email,candidate:$('gateCode').value});
+    if(error)throw error;if(!data)throw Error('That access code is incorrect.');
+    result=await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{deca_ticket:data}}});
+   }else result=await client.auth.signInWithPassword({email,password});
+   if(result.error)throw result.error;$('cloudPassword').value='';$('gateCode').value='';
+   if(result.data.session)await openSession(result.data.session);else showMode('login','Check your email to confirm your account, then sign in.');
+  }catch(error){$('gateMessage').textContent=error.message||'Could not complete sign-in. Please try again.';}
+  finally{button.disabled=false;}
+ };
  window.queueDecaSync=schedule;
- window.addEventListener('online',guarded(()=>user&&accountOwner!==user.id?enter({user}):schedule(0)));window.addEventListener('offline',()=>schedule());
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule(0);});
- setInterval(()=>{if(!document.hidden&&ready)sync();},60000);
- if(!config.url||!config.publishableKey){status('Saved on this device','Email accounts are awaiting cloud setup.');return;}
- const sdk=document.createElement('script');sdk.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
- sdk.onload=guarded(async()=>{
-  client=window.supabase.createClient(config.url,config.publishableKey,{auth:{storageKey:'deca-practice-auth'}});
-  client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&user){generation++;ready=false;user=null;clearTimeout(timer);localStorage.removeItem('deca-cloud-owner');location.reload();}});
-  const {data,error}=await client.auth.getSession();if(error)throw error;await enter(data.session);
+ async function resume(){
+  if(!client)return;
+  try{
+   const {data,error}=await client.auth.getSession();if(error)throw error;
+   await openSession(data.session);
+  }catch(e){
+   if(!navigator.onLine&&offlineAccess())return;
+   $('gateMessage').textContent=e.message||'Could not verify your account.';status('Sync unavailable',e.message);
+  }
+ }
+ window.addEventListener('online',resume);
+ window.addEventListener('offline',()=>{if(!$('examWorkspace').hidden)status('Offline / Queued');});
+ window.addEventListener('storage',event=>{
+  if((event.key===authKey&&!event.newValue)||(event.key===proofKey&&!event.newValue)){
+   displayWorkspace(false);resume();
+  }
  });
- sdk.onerror=()=>{status('Offline / Queued','Account service unavailable. Local practice is available.');sdk.remove();window.addEventListener('online',()=>document.head.append(sdk),{once:true});};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&navigator.onLine)resume();});
+ setInterval(()=>{if(!document.hidden&&user&&navigator.onLine)resume();},30000);
+ if(!navigator.onLine)offlineAccess();
+ const sdk=document.createElement('script');sdk.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+ sdk.onload=async()=>{
+  client=window.supabase.createClient(config.url,config.publishableKey,{auth:{storageKey:authKey,persistSession:true}});
+  client.auth.onAuthStateChange((event,session)=>{
+   if(event==='SIGNED_OUT'&&user){user=null;localStorage.removeItem(proofKey);localStorage.removeItem('deca-cloud-owner');displayWorkspace(false);location.reload();}
+   if(event==='SIGNED_IN'&&user&&user.id!==session?.user.id){displayWorkspace(false);setTimeout(resume,0);}
+  });
+  if(navigator.onLine||!offlineAccess())await resume();
+ };
+ sdk.onerror=()=>{offlineAccess();$('gateMessage').textContent='Account service unavailable. Reconnect and try again.';sdk.remove();const retry=()=>{if(!sdk.isConnected)document.head.append(sdk);};window.addEventListener('online',retry,{once:true});if(navigator.onLine)setTimeout(retry,30000);};
  document.head.append(sdk);
 })();
