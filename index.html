@@ -28,7 +28,7 @@
 <dialog id="gradeDialog"><div class="dialog-head"><h2>Grade your exam</h2><button data-close aria-label="Close grading">✕</button></div><p class="muted">Only answered questions count toward your score. Blank questions are excluded and their correct answers stay hidden. You can continue this sheet after checking your score.</p><label for="answerKey">Paste answer key</label><textarea id="answerKey" placeholder="1. A  2. C  3. B ...&#10;or A C B D ..." spellcheck="false"></textarea><p class="hint">Exactly 100 answers, A–D. Numbered entries may be in any order.</p><details><summary>Optional answer explanations</summary><label for="explanations">Paste JSON or numbered text</label><textarea id="explanations" placeholder='{"1":"A is correct because...", "2":"C is correct because..."}'></textarea><label for="explanationFile">Or import a .json / .txt file</label><input id="explanationFile" type="file" accept=".json,.txt,application/json,text/plain"><p class="hint">JSON: question-number keys with explanation strings, or an array of strings. Text: start each explanation with “1. ” or “1) ”; multiline explanations are supported. Partial explanation sets are OK.</p></details><p id="gradeError" class="notice" role="alert"></p><div class="dialog-actions"><button data-close>Cancel</button><button id="gradeSubmit" class="primary">Grade answered questions</button></div></dialog>
 <dialog id="historyDialog"><div id="savedTests"></div><button id="historyNew">Start New Sheet / New Test</button><div class="dialog-head"><h2>Score history</h2><button data-close aria-label="Close history">✕</button></div><p class="muted">Latest score checkpoint for each sheet, saved in this browser. Regrading updates that sheet’s entry. Click a title to edit it.</p><div id="historyList"></div></dialog>
 <dialog id="reviewDialog"><div class="dialog-head"><h2 id="reviewTitle">Question review</h2><button data-close aria-label="Close explanation">✕</button></div><div id="modalReviewed"></div><p id="reviewAnswer"></p><div id="questionText" class="source-block"></div><div id="questionOptions"></div><h3>Official rationale · PDF / imported key</h3><p id="rationale" class="source-block"></p><div id="sharedChat"><h3>Ask your AI tutor</h3><p class="hint">Send shares this question, its rationale, your answer, and this conversation with Puter’s AI service. Puter may ask you to sign in; usage limits or credits may apply. AI explanations can be mistaken.</p><div id="chatLog" role="log" aria-live="polite"></div><form id="chatForm"><label for="chatInput">Follow-up question</label><textarea id="chatInput" maxlength="4000" placeholder="Why isn’t B right? Give me another example…" required></textarea><div class="row"><button id="chatSend" class="primary" type="submit">Send</button><button id="chatClear" type="button">Clear chat</button></div></form><p id="chatStatus" class="notice" role="status"></p></div></dialog>
-<dialog id="confirmDialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="dialog-actions"><button data-close>Cancel</button><button id="confirmYes" class="primary">Confirm</button></div></dialog>
+<dialog id="noticeDialog"><p id="noticeText"></p><button data-close>Close</button></dialog><dialog id="confirmDialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="dialog-actions"><button data-close>Cancel</button><button id="confirmYes" class="primary">Confirm</button></div></dialog>
 <dialog id="pdfDialog"><div class="dialog-head"><h2>Review PDF extraction</h2><button data-close aria-label="Close import">✕</button></div><p id="importSummary"></p><p class="hint">Check the extracted text against your PDF. Scanned pages require OCR elsewhere. Unusual layouts may need manual corrections in Grade exam.</p><div id="importPreview"></div><div class="dialog-actions"><button data-close>Cancel</button><button id="usePdf" class="primary">Use this exam</button></div></dialog>
 <dialog id="toolsDialog"><div class="dialog-head"><h2 id="toolTitle"></h2><button data-close aria-label="Close">✕</button></div><fieldset id="sources"><legend>Include questions matching any selection</legend><label><input type="checkbox" value="missed" checked> Missed</label> <label><input type="checkbox" value="stars"> Starred</label> <label><input type="checkbox" value="guesses"> Guessed</label></fieldset><label id="pickLabel">Additional question numbers (e.g. 1, 4, 12)<input id="pickNumbers"></label><div id="exportSettings"><label>Definition <select id="definition"><option>Answer and rationale</option><option>Answer only</option></select></label><label>Between term and definition <select id="between"><option>Tab</option><option>Comma</option><option>Pipe</option></select></label><label>Between cards <select id="cards"><option>Newline</option><option>Semicolon</option></select></label></div><p id="toolStatus" role="status"></p><button id="buildTool"></button><section id="toolOutput"></section></dialog><script id="puterSdk" src="https://js.puter.com/v2/" async></script>
 <script>
@@ -64,7 +64,15 @@ function parseExplanations(raw){if(!raw.trim())return{};const out={};function pu
 $('gradeOpen').onclick=()=>{if(pdfLoading)return;$('gradeError').textContent='';if(state.key){$('answerKey').value=state.key.map((a,i)=>`${i+1}. ${a}`).join(' ');$('explanations').value=JSON.stringify(state.explanations,null,2);}else if(pdfExam){$('answerKey').value=pdfExam.key.map((a,i)=>a?`${i+1}. ${a}`:'').filter(Boolean).join(' ');$('explanations').value=JSON.stringify(pdfExam.rationales,null,2);}$('gradeDialog').showModal();};$('explanationFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{$('explanations').value=await file.text();$('gradeError').textContent='';}catch(err){$('gradeError').textContent='Could not read this explanation file.';}};
 $('gradeSubmit').onclick=()=>{try{if(state.graded)return;if(!state.answers.some(Boolean))throw Error('Answer at least one question before grading.');const key=parseKey($('answerKey').value),explanations=parseExplanations($('explanations').value);state.remaining=remaining();state.running=false;state.deadline=null;state.graded=true;state.key=key;state.explanations=explanations;state.attemptId=state.attemptId||(Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));const result=scoreAnswered(state.answers,key,state.guesses);const snapshot={examId:state.examId,id:state.attemptId,title:state.title||'Untitled practice exam',date:new Date().toISOString(),time:state.duration-state.remaining,...result};const existing=history.findIndex(h=>h.id===state.attemptId);if(existing>=0)history.splice(existing,1);history.unshift(snapshot);persist();$('gradeDialog').close();filter='all';render();$('results').scrollIntoView({block:'center',behavior:'smooth'});}catch(e){$('gradeError').textContent=e.message;}};
 function review(i){if(!state.graded||!state.answers[i])return;$('reviewDialog').append($('sharedChat'));reviewIndex=i;$('reviewTitle').textContent=`Q${i+1} · ${state.answers[i]===state.key[i]?'Correct':'Missed'}`;$('modalReviewed').innerHTML=reviewButton(i);$('reviewAnswer').textContent=`Your answer: ${state.answers[i]||'Unanswered'} · Correct answer: ${state.key[i]}`;const q=pdfExam?.questions[i+1];$('questionText').textContent=q?.stem||'Question text unavailable. Upload the matching exam PDF to add it.';$('questionOptions').replaceChildren();for(const a of LETTERS){const div=document.createElement('div');div.className='source-block option'+(a===state.key[i]?' correct-option':'')+(a===state.answers[i]&&a!==state.key[i]?' wrong-option':'');div.textContent=`${a}. ${q?.options[a]||'[Option not extracted]'}${a===state.answers[i]?' · Your pick':''}${a===state.key[i]?' · Correct':''}`;$('questionOptions').append(div);}$('rationale').textContent=cleanRationale(state.explanations[i+1]||pdfExam?.rationales[i+1])||'No official rationale was extracted or imported. The tutor will identify its explanation as AI-generated.';renderChat();$('reviewDialog').showModal();}
-$('historyOpen').onclick=()=>{const saved=$('savedTests');saved.replaceChildren();showResumableSheets(saved);for(const [id,name] of Object.entries(savedNames())){const b=document.createElement('button');b.textContent='New attempt · '+name;b.onclick=()=>restartSaved(id);saved.append(b);}const list=$('historyList');list.replaceChildren();if(!history.length){const p=document.createElement('p');p.className='empty';p.textContent='Your first completed attempt will appear here.';list.append(p);}history.forEach(h=>{const box=document.createElement('div');box.className='history';const input=document.createElement('input');input.value=h.title;input.maxLength=160;input.setAttribute('aria-label','Edit exam title');input.onchange=()=>{h.title=input.value.trim()||'Untitled practice exam';input.value=h.title;if(h.id===state.attemptId){state.title=h.title;$('examTitle').value=h.title;}persist();};const score=document.createElement('div');score.className='history-score';score.textContent=`${h.score} / ${h.total??100}`;const meta=document.createElement('div');meta.className='hint';meta.textContent=`${new Date(h.date).toLocaleString()} · Time: ${fmt(h.time)}`;const guesses=document.createElement('div');guesses.className='hint';guesses.textContent=`Guessed: ${h.guessedRight} right · ${h.guessedWrong} wrong / blank`;box.append(input,score,meta,guesses);if(h.examId){const b=document.createElement("button");b.textContent="Practice this exam again";b.onclick=()=>restartSaved(h.examId);box.append(b);}list.append(box);});$('historyDialog').showModal();};
+$('historyOpen').onclick=()=>{const saved=$('savedTests');saved.replaceChildren();showResumableSheets(saved);for(const [id,name] of Object.entries(savedNames())){const b=document.createElement('button');b.textContent='New attempt · '+name;b.onclick=()=>restartSaved(id);saved.append(b);}const list=$('historyList');list.replaceChildren();if(!history.length){const p=document.createElement('p');p.className='empty';p.textContent='Your first completed attempt will appear here.';list.append(p);}history.forEach(h=>{const box=document.createElement('div');box.className='history';const input=document.createElement('input');input.value=h.title;input.maxLength=160;input.setAttribute('aria-label','Edit exam title');input.onchange=()=>{h.title=input.value.trim()||'Untitled practice exam';input.value=h.title;if(h.id===state.attemptId){state.title=h.title;$('examTitle').value=h.title;}persist();};const score=document.createElement('div');score.className='history-score';score.textContent=`${h.score} / ${h.total??100}`;const meta=document.createElement('div');meta.className='hint';meta.textContent=`${new Date(h.date).toLocaleString()} · Time: ${fmt(h.time)}`;const guesses=document.createElement('div');guesses.className='hint';guesses.textContent=`Guessed: ${h.guessedRight} right · ${h.guessedWrong} wrong / blank`;box.append(input,score,meta,guesses);
+const archived=Object.values(archivedSheets()).find(sheet=>sheet.attemptId===h.id);
+const current=state.attemptId===h.id;
+if(current||archived){
+ const reopen=()=>current?$('historyDialog').close():swapSheet({...archived,title:h.title});
+ const button=document.createElement('button');button.textContent='Open saved sheet';button.onclick=reopen;box.append(button);
+ box.onclick=e=>{if(!e.target.closest('input,button'))reopen();};
+}else{const note=document.createElement('p');note.className='hint';note.textContent='Older score record · no saved sheet available';box.append(note);}
+if(h.examId){const b=document.createElement("button");b.textContent="Practice this exam again";b.onclick=()=>restartSaved(h.examId);box.append(b);}list.append(box);});$('historyDialog').showModal();};
 $('newSheet').onclick=()=>confirmDo('Restart the timer?','Your answers, stars, guesses, and answer key stay on this sheet.',()=>{
  state.remaining=state.duration;
  state.running=false;
@@ -211,23 +219,40 @@ document.addEventListener('click',e=>{
  (state.reviewed??={})[i]=!state.reviewed[i];persist();render();
  if($('reviewDialog').open)$('modalReviewed').innerHTML=reviewButton(i);
 },true);
-$('reviewDialog').onclick=e=>{
- if(e.target!==e.currentTarget)return;
- const r=e.currentTarget.getBoundingClientRect();
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close();
-};
+document.addEventListener('click',e=>{
+ if(!(e.target instanceof HTMLDialogElement)||!e.target.open)return;
+ const r=e.target.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();
+});
 const archiveKey=STORAGE+'-archived';
 function archivedSheets(){return JSON.parse(localStorage.getItem(archiveKey)||'{}');}
-function swapSheet(next,exam=null){
+let switching=false;
+function notice(message){$('noticeText').textContent=message;$('noticeDialog').showModal();}
+async function swapSheet(next,exam=null){
+ if(switching||pdfLoading)return;
+ switching=true;
  try{
   const archive=archivedSheets();
-  if(state.examId||state.title||state.graded||state.started||state.key||state.answers.some(Boolean)||state.stars.some(Boolean)||state.guesses.some(Boolean)||$('answerKey').value||$('explanations').value){
-   state.sheetId??=crypto.randomUUID();
-   archive[state.sheetId]={...state,remaining:remaining(),running:false,deadline:null,position:active,keyDraft:$('answerKey').value,whyDraft:$('explanations').value,savedAt:Date.now()};
+  if(next.snapshotId){
+   const record=await readExam(next.snapshotId);
+   if(!record)throw Error('This snapshot could not be read.');
+   next={...record.sheet,title:next.title||record.sheet.title};exam=record.pdf;
+  }else if(next.examId&&!exam){
+   exam=await readExam(next.examId);
+   if(!exam)throw Error('The saved PDF could not be read.');
   }
+  state.sheetId??=crypto.randomUUID();
+  const sheet={...state,remaining:remaining(),running:false,deadline:null,position:active,keyDraft:$('answerKey').value,whyDraft:$('explanations').value,savedAt:Date.now()};
+  const pdf=pdfExam||(state.examId?await readExam(state.examId):null);
+  if(state.examId&&!pdf)throw Error('The current exam data could not be saved.');
+  const snapshotId='snapshot-'+crypto.randomUUID();
+  const record={sheet,pdf};
+  try{await examStore(snapshotId,record);}catch{localStorage.setItem('deca-exam-'+snapshotId,JSON.stringify(record));}
+  archive[state.sheetId]={sheetId:state.sheetId,attemptId:state.attemptId,title:state.title,savedAt:sheet.savedAt,count:state.answers.filter(Boolean).length,snapshotId};
   localStorage.setItem(archiveKey,JSON.stringify(archive));
   localStorage.setItem(STORAGE,JSON.stringify(next));
- }catch{$('storageWarning').hidden=false;alert('Your sheet could not be saved. Free some browser storage and try again.');return;}
+ }catch(e){notice('Could not switch sheets. Your current sheet is still open. '+e.message);return;}
+ finally{switching=false;}
  state=next;pdfExam=exam;pendingPdf=null;active=next.position||0;filter='all';focusMissed=false;chats={};chatGeneration++;
  $('examTitle').value=state.title;$('minutes').value=state.duration/60000;
  $('answerKey').value=state.keyDraft||'';$('explanations').value=state.whyDraft||'';$('explanationFile').value='';
@@ -238,7 +263,7 @@ function showResumableSheets(container){
  let entries;try{entries=Object.values(archivedSheets());}catch{return;}
  for(const sheet of entries.sort((a,b)=>b.savedAt-a.savedAt)){
   if(sheet.sheetId===state.sheetId)continue;
-  const b=document.createElement('button');b.textContent='Resume · '+(sheet.title||'Untitled exam')+' · '+sheet.answers.filter(Boolean).length+'/100 answered · '+new Date(sheet.savedAt).toLocaleString();
+  const b=document.createElement('button');b.textContent='Resume · '+(sheet.title||'Untitled exam')+' · '+(sheet.count??sheet.answers.filter(Boolean).length)+'/100 answered · '+new Date(sheet.savedAt).toLocaleString();
   b.onclick=()=>swapSheet(sheet);container.append(b);
  }
 }
@@ -270,7 +295,7 @@ async function restoreExam(id){
  pdfExam=exam;$('pdfStatus').textContent=exam?'Saved exam · '+exam.name:'Saved exam unavailable. Upload the PDF to restore its text.';render();
 }
 async function restartSaved(id){
- const exam=await readExam(id);if(!exam){alert('Saved exam unavailable on this browser.');return;}
+ const exam=await readExam(id);if(!exam){notice('Saved exam unavailable on this browser.');return;}
  $('historyDialog').close();confirmDo('Start a fresh attempt?', 'Your current sheet will be saved in Score History.',()=>swapSheet({...fresh(),examId:id,title:exam.name.replace(/\.pdf$/i,'')},exam));
 }
 let tutorFailed=false;
