@@ -46,7 +46,7 @@
 :root{accent-color:var(--blue)}
 a,a:visited{color:var(--blue)}select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .landing-nav{background:var(--bg)}.landing-brand svg{color:var(--blue)}
-.mast{display:block}.app-brandbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:0 0 14px}.app-brandbar .landing-brand,.app-account,.app-summary{display:flex;align-items:center;gap:8px}.app-summary{font-size:14px;font-weight:600}.app-account,.app-tools{justify-content:flex-end}.app-tools{padding:12px 0 0}#cloudOpen{overflow-wrap:anywhere;min-width:0}.app-account #topLogout{flex-shrink:0}
+.mast{display:block}.app-brandbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:0 0 14px}.app-brandbar .landing-brand,.app-account,.app-summary{display:flex;align-items:center;gap:8px}.app-summary{font-size:14px;font-weight:600}.app-account,.app-tools{justify-content:flex-end}.app-tools{padding:12px 0 0}#cloudOpen{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%}#accountStatus[hidden]{display:none}.app-account #topLogout{flex-shrink:0}
 #appNetwork,#networkPill{color:var(--blue);border:1px solid var(--line);background:var(--ice);border-radius:99px;padding:3px 9px;font-size:12px}
 @media(max-width:800px){.app-brandbar{grid-template-columns:1fr auto}.app-account{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap}.app-brandbar .landing-brand{grid-row:1;grid-column:1}.app-summary{grid-column:2;grid-row:1}.app-tools{justify-content:flex-start}}
 @media(max-width:420px){.app-summary{font-size:0}}
