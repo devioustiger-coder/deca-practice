@@ -4,7 +4,7 @@
  const cacheKey=id=>'deca-cache-'+id;
  let client,user,busy=false,timer,ready=false,conflictToken='',generation=0;
  const status=(label,detail='')=>{
-  $('accountEmail').textContent=user?.email||'Guest';
+  $('accountEmail').textContent=user?.email||'';
   $('accountStatus').textContent=label==='Offline / Queued'?'Offline · Local':label;
   $('cloudDetail').textContent=detail;
   $('cloudOpen').textContent=user?user.email+' · '+label:'Account / Sync';
@@ -129,16 +129,14 @@
  async function enter(session){
   user=session?.user||null;
   $('cloudActions').hidden=!user;
-  if(!user){status(accountOwner?'Sign in to resume sync':'Saved on this device');return;}
+  if(!user){displayWorkspace(false);return;}
   if(accountOwner===user.id){ready=true;await sync();return;}
   const id=user.id,prior=localStorage.getItem(cacheKey(id));
   let scope=prior;
   if(!scope){
    const row=await remote(id);await migration;
    const start=changeCount;
-   // First account use starts from guest work. Existing accounts pull their own data.
-   const seed=row?.records||(!accountOwner?await capture():null);
-   const blank=fresh(),data=seed||{active:blank.attemptId,['attempt/'+blank.attemptId]:blank};
+   const blank=fresh(),data=row?.records||{active:blank.attemptId,['attempt/'+blank.attemptId]:blank};
    scope=await stage(id,data);
    if(!row)await examStore('cloud-base',{},scope);
    if(start!==changeCount)throw Error('Practice changed during sign-in. Select Sync Now to retry.');
@@ -179,7 +177,7 @@
  }
  function offlineAccess(){
   let session;try{session=JSON.parse(localStorage.getItem(authKey));}catch{return false;}
-  if(!session?.refresh_token||!accountOwner||session.user?.id!==accountOwner||localStorage.getItem(proofKey)!==accountOwner)return false;
+  if(!(session?.expires_at>Date.now()/1000)||!session.refresh_token||!accountOwner||session.user?.id!==accountOwner||localStorage.getItem(proofKey)!==accountOwner)return false;
   user=session.user;ready=false;displayWorkspace(true);$('cloudActions').hidden=false;
   $('adminOpen').hidden=true;status('Offline / Queued');return true;
  }
