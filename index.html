@@ -758,7 +758,7 @@ function removeTemplate(id){
  const title=examLabel(savedNames()[id]);
  const fromHistory=$('historyDialog').open;
  closeExamPicker();
- confirmDo('Delete '+title+'?', 'This removes the PDF from your exams on this device and synced devices. Previous answers and scores stay in Score history.',async()=>{
+ confirmDo('Delete '+title+'?', 'This permanently deletes this exam and all its attempts, answers, and scores from Score history and Analytics. The deletion syncs across your devices.',async()=>{
   try{
    const names=savedNames();
    if(state.examId===id){
@@ -768,14 +768,17 @@ function removeTemplate(id){
     if(state.examId===id)return;
    }
    const archive=archivedSheets();
-   for(const row of Object.values(archive)){
+   const attempts=new Set(history.filter(h=>h.examId===id).map(h=>h.id));
+   for(const [key,row] of Object.entries(archive)){
     if(row.examId&&row.examId!==id)continue;
-    const record=row.snapshotId?await readExam(row.snapshotId):null;
-    if((record?.sheet?.examId||row.examId)!==id)continue;
-    if(record)await storeRecord(row.snapshotId,{sheet:{...record.sheet,examId:null},pdf:null});
-    row.examId=null;
+    if(row.examId!==id&&!attempts.has(row.attemptId)){
+     const snapshot=row.snapshotId?await readExam(row.snapshotId):null;
+     if(snapshot?.sheet?.examId!==id)continue;
+    }
+    if(row.snapshotId)await eraseRecord(row.snapshotId);
+    attempts.add(row.attemptId);delete archive[key];
    }
-   for(const h of history)if(h.examId===id)h.examId=null;
+   history=history.filter(h=>h.examId!==id&&!attempts.has(h.id));
    localStorage.setItem(workspace+archiveKey,JSON.stringify(archive));
    delete names[id];localStorage.setItem(workspace+'deca-saved-names',JSON.stringify(names));
    await eraseRecord(id);persist();render();
