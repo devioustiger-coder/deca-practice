@@ -40,7 +40,7 @@
    const sheet=snapshot.sheet;
    const id=sheet.attemptId||item.sheetId;
    if(id===state.attemptId||item.sheetId===state.sheetId)continue;
-   data['attempt/'+id]={...sheet,attemptId:id};
+   data['attempt/'+id]={...sheet,title:names[sheet.examId]?.title??sheet.title,attemptId:id};
    if(sheet.examId&&snapshot.pdf)data['pdf/'+sheet.examId]??=snapshot.pdf;
   }
   const analysisReport=JSON.parse(localStorage.getItem(workspace+'deca-pattern-report')||'null');
@@ -63,7 +63,7 @@
    if(kind==='attempt'&&ref!==data.active&&(value.graded||value.answers.some(Boolean))){
     const sheetId=value.sheetId||ref,snapshotId='snapshot-'+sheetId;
     await examStore(snapshotId,{sheet:value,pdf:data['pdf/'+value.examId]||null},scope);
-    archive[sheetId]={sheetId,attemptId:ref,title:value.title,savedAt:value.savedAt||Date.now(),count:value.answers.filter(Boolean).length,snapshotId};
+    archive[sheetId]={sheetId,examId:value.examId,attemptId:ref,title:value.title,savedAt:value.savedAt||Date.now(),count:value.answers.filter(Boolean).length,snapshotId};
    }
   }
   const sheet=data['attempt/'+data.active];if(!sheet)throw Error('Could not load the active attempt.');
