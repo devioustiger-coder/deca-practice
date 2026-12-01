@@ -293,6 +293,7 @@ dialog {scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 .focus-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;margin-top:12px}
 #focusCard{grid-column:1;grid-row:1;min-width:0;margin:0}
 #questionRail{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-height:0;padding:12px;background:white;border:1px solid #c5dcf0;border-radius:12px;color:#003666}
+@media(min-width:900px){#questionRail{contain:size;max-height:min(26rem,68vh);align-self:stretch}#questionRows{min-height:0;overflow-y:auto;overflow-x:hidden}}
 #questionRail[hidden]{display:none}#questionRows{height:0;flex:1;overflow:auto;overscroll-behavior:contain;margin-top:8px}
 #questionRows button{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;text-align:left;border:1px solid transparent;color:#003666}
 #questionRows button[aria-current]{background:#ebf3fa;border-color:#00529b}#questionRows button:hover{border-color:#2b76b9}
@@ -748,7 +749,7 @@ function renderFocus(){hideAnnotationMenu();$('selectionCard').hidden=true;reset
  $('focusStar').setAttribute('aria-pressed',state.stars[i]);$('focusGuess').setAttribute('aria-pressed',state.guesses[i]);$('focusGuess').disabled=state.graded;
  $('focusAnswerStatus').textContent=picked?'Marked: '+picked:'Unanswered';
  $('focusOptions').replaceChildren();
- for(const a of LETTERS){const b=document.createElement('button');b.className='focus-choice'+(picked===a?' selected':'')+(checked&&state.key[i]===a?' right':'')+(checked&&picked===a&&a!==state.key[i]?' wrong':'');b.setAttribute('aria-disabled',String(!!state.graded));b.setAttribute('aria-pressed',picked===a);b.dataset.choice=a;const letter=document.createElement('span'),text=document.createElement('span');letter.className='focus-letter';letter.textContent=a;text.dataset.highlightField=a;text.textContent=(q?.options[a]||'Option text not extracted')+(picked===a?' · Your pick':'')+(checked&&state.key[i]===a?' · Correct':'');b.append(letter,text);b.onclick=()=>{if(!state.graded&&!getSelection().toString().trim())choose(i,a,false);};const row=document.createElement('div');row.className='focus-answer-row';row.append(b);
+ for(const a of LETTERS){const b=document.createElement('button');b.className='focus-choice'+(picked===a?' selected':'')+(checked&&state.key[i]===a?' right':'')+(checked&&picked===a&&a!==state.key[i]?' wrong':'');b.setAttribute('aria-disabled',String(!!state.graded));b.setAttribute('aria-pressed',picked===a);b.dataset.choice=a;const letter=document.createElement('span'),text=document.createElement('span');letter.className='focus-letter';letter.textContent=a;text.dataset.highlightField=a;text.textContent=(q?.options[a]||'Option text not extracted')+(checked&&state.key[i]===a?' · Correct':'');b.append(letter,text);b.onclick=()=>{if(!state.graded&&!getSelection().toString().trim())choose(i,a,false);};const row=document.createElement('div');row.className='focus-answer-row';row.append(b);
  if(!state.graded){
   const crossed=state.eliminated?.[i]?.includes(a)||false;
   text.classList.toggle('crossed-answer',crossed);
