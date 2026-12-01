@@ -288,6 +288,16 @@ dialog {scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 .focus-answer-row{display:flex;align-items:center;gap:8px;min-width:0}.focus-answer-row .focus-choice{flex:1;min-width:0}
 .crossed-answer{text-decoration:line-through;text-decoration-thickness:2px;color:#536575}
 .eliminate-choice{width:44px;height:44px;flex:none;padding:0;border:1px solid #c5dcf0;color:#00529b;background:#fff;text-decoration:line-through;font-weight:700}.eliminate-choice:hover,.eliminate-choice[aria-pressed=true]{background:#ebf3fa;border-color:#2b76b9;color:#003666}.eliminate-choice:focus-visible{outline:2px solid #003666;outline-offset:2px}
+</style><style>
+.focus-on .grid-actions,#pdfStatus:empty{display:none}#focusPanel{max-width:980px}
+.focus-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;margin-top:12px}
+#focusCard{grid-column:1;grid-row:1;min-width:0;margin:0}
+#questionRail{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-height:0;padding:12px;background:white;border:1px solid #c5dcf0;border-radius:12px;color:#003666}
+#questionRail[hidden]{display:none}#questionRows{height:0;flex:1;overflow:auto;overscroll-behavior:contain;margin-top:8px}
+#questionRows button{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;text-align:left;border:1px solid transparent;color:#003666}
+#questionRows button[aria-current]{background:#ebf3fa;border-color:#00529b}#questionRows button:hover{border-color:#2b76b9}
+.rail-answer,.rail-blank{margin-left:auto;padding:1px 6px;border-radius:12px;font-size:.8rem}.rail-answer{background:#ebf3fa}.rail-blank{color:var(--muted)}
+@media(max-width:899px){.focus-layout{display:flex;flex-direction:column;gap:12px}#questionRows{height:auto;flex:auto;display:flex;gap:4px;overflow-x:auto}#questionRows button{flex:none;width:auto;white-space:nowrap}#questionRail{padding:8px 10px}}
 </style></head><body><section id="gate" aria-labelledby="gateTitle"><aside id="announcement"><span aria-hidden="true">ⓘ</span><span><button data-mode="login">Log in</button> or <button data-mode="signup">Sign up</button> to sync your exam scores across devices. Built for DECA competitors.</span><button id="dismissBanner" aria-label="Dismiss announcement">×</button></aside>
 <header class="landing-nav"><div class="landing-nav-inner"><div class="discovery"><details id="clusters"><summary>Clusters ▾</summary><div class="cluster-menu"><button data-mode="login" data-context="Finance">Finance</button><button data-mode="login" data-context="Hospitality">Hospitality</button><button data-mode="login" data-context="Marketing">Marketing</button><button data-mode="login" data-context="Business Administration">Business Administration</button></div></details><div class="search-wrap"><span aria-hidden="true">⚲</span><input id="examSearch" type="search" aria-label="Search exams or modes" placeholder="Search exams or modes"><div id="searchMatches" class="cluster-menu" hidden></div></div></div><div class="landing-brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#00529B" d="M16 0 32 16 16 32 0 16z"/><path fill="none" stroke="white" stroke-width="2.4" d="m9 17 7-8 7 8-7 7z"/></svg>DECA Prep</div><div id="landingLinks"><button class="plain" id="practiceJump">Account Options</button><button class="plain" data-mode="login">Log in</button><button class="solid" data-mode="signup">Sign up</button></div></div></header>
 <div class="landing-hero"><div class="landing-intro"><h1 id="gateTitle">Turn big DECA goals into <em>real results.</em></h1><p>Practice with timed 100-question bubble sheets, single-question Focus Mode, and instant PDF rationales—synced across every device you study on.</p><div class="competition-scene"><svg aria-hidden="true" viewBox="0 0 380 204"><path fill="#E8F1FA" d="m0 187 189-66 188 35-178 46z"/><g transform="rotate(-9 143 105)"><rect x="65" y="29" width="151" height="147" rx="7" fill="#003B73"/><rect x="72" y="36" width="137" height="133" rx="3" fill="white"/><rect x="114" y="23" width="53" height="15" rx="4" fill="#00529B"/><path fill="#00529B" d="m86 52 8-8 8 8-8 8z"/><text x="109" y="57" font-family="Arial" font-size="11" font-weight="bold" fill="#003B73">CLUSTER EXAM</text><path stroke="#00529B" d="M86 66h108"/><text x="88" y="84" fill="#003B73" font-family="Arial" font-size="8">01</text><circle cx="116" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="81" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="158" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="101" fill="#003B73" font-family="Arial" font-size="8">02</text><circle cx="116" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="98" r="2.4" fill="#00529B" stroke="#00529B"/><text x="88" y="118" fill="#003B73" font-family="Arial" font-size="8">03</text><circle cx="116" cy="115" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="137" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="135" fill="#003B73" font-family="Arial" font-size="8">04</text><circle cx="116" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="132" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="179" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="152" fill="#003B73" font-family="Arial" font-size="8">05</text><circle cx="116" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="149" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="158" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/></g><g transform="translate(239 45)"><path d="M10 14H-4q0 29 28 29m40-29h14q0 29-28 29" fill="none" stroke="#00529B" stroke-width="6"/><path fill="#00529B" d="M8 6h58l-5 28q-4 19-20 22v18l13 5v5H20v-5l13-5V56Q16 53 12 34z"/><path fill="white" d="m37 16 12 12-12 12-12-12z"/><path fill="#003B73" d="M15 84h44v10H15z"/></g><g transform="translate(197 151) rotate(22)"><rect x="-3" y="-32" width="6" height="58" fill="#00529B"/><path d="m-3 26 3 8 3-8" fill="#003B73"/></g></svg></div></div><div><div id="roleChoices"><h2>Get started</h2><div id="roleCards"><button class="role-card" data-mode="signup"><span class="deca-thumbnail" aria-hidden="true" data-photo=""><svg viewBox="0 0 64 64"><path fill="#00529B" d="M0 64V22l20-9 12 4 12-4 20 9v42z"/><path fill="white" d="m20 13 12 4 12-4-12 40z"/><path fill="#003B73" d="m32 18 4 5-2 4 3 12-5 14-5-14 3-12-2-4z"/><path fill="#E8F1FA" d="m18 14 14 39-18-22 6-2-7-7zm28 0-14 39 18-22-6-2 7-7z"/><path fill="white" d="m47 35 5 5-5 5-5-5z"/></svg></span><span><strong>Competitor (New Account)</strong><small>Create an account with an invite access code</small></span><span class="role-arrow" aria-hidden="true">›</span></button>
@@ -305,20 +315,20 @@ dialog {scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 <div class="row" style="margin-bottom:12px"><button id="uploadPdf">Upload DECA Exam PDF</button><input id="pdfFile" type="file" accept="application/pdf,.pdf" hidden><span class="hint">Grade your answers to unlock review.</span></div><div id="pdfStatus" class="hint" role="status"></div><section class="toolbar" aria-label="Exam timer"><div class="timer-row"><div><div class="clock-label">Time remaining</div><div id="clock" class="clock" role="timer">75:00</div></div><div class="row"><button id="start" class="primary">Start</button><button id="pause" disabled>Pause</button><button id="timerReset">Reset timer</button></div></div><div class="row timer-settings"><button data-min="75" title="ICDC">75 min · ICDC</button><label for="minutes" class="hint">Custom min</label><input id="minutes" type="number" min="1" max="300" value="75"><button id="setTime">Set</button></div><div class="pace"><span id="pace">Ready when you are</span><span id="answered">0 / 100 answered</span></div><progress id="progress" max="100" value="0" aria-label="Questions answered"></progress><div id="timeAlert" class="notice" role="alert" hidden>Time is up. You can keep reviewing or grade your exam.</div></section>
 <div id="storageWarning" class="notice" role="status" hidden>Your browser blocked local saving. Keep this tab open; history will not survive closing it.</div>
 <section id="results" class="banner" hidden aria-live="polite"></section><button id="continueSheet" hidden>Continue answering</button>
-<div class="timer-row"><nav id="filters" class="filters" aria-label="Filter questions"></nav><button id="gradeOpen" class="primary">Grade exam</button></div><div class="sheet-meta"><span id="viewLabel">All questions</span><span class="hint keyboard">A–D answer · S star · G guess · Arrows move</span></div>
+<div class="timer-row grid-actions"><nav id="filters" class="filters" aria-label="Filter questions"></nav><button id="gradeOpen" class="primary">Grade exam</button></div><div class="sheet-meta"><span id="viewLabel">All questions</span><span class="hint keyboard">A–D answer · S star · G guess · Arrows move</span></div>
 <section id="grid" class="grid" aria-label="Answer sheet"></section>
 <section id="focusPanel" hidden aria-label="Focus Mode">
-<div class="focus-top"><strong id="focusProgress"></strong><div class="row"><label for="focusJump">Jump to</label><select id="focusJump" aria-label="Jump to question"></select></div><div class="row"><span id="focusClock" role="timer"></span><button id="focusStart">Start</button><button id="focusPause">Pause</button></div></div>
+<div class="focus-top"><strong id="focusProgress"></strong><div class="row"><span id="focusClock" role="timer"></span><button id="focusStart">Start</button><button id="focusPause">Pause</button><button id="newSheet">Restart timer</button></div></div>
 <div class="row"><button id="focusMissed" aria-pressed="false" hidden>Missed only</button><span id="focusCounts" class="hint"></span></div>
 <p id="focusEmpty" hidden>No missed questions. Turn off “Missed only” to review the full exam.</p>
-<article id="focusCard" class="focus-card" tabindex="0" aria-label="Current question">
+<div class="focus-layout"><aside id="questionRail" aria-label="Questions"><strong>Questions</strong><div id="questionRows"></div></aside><article id="focusCard" class="focus-card" tabindex="0" aria-label="Current question">
 <div class="row"><button id="focusStar" class="focus-flag" aria-pressed="false">Star <kbd aria-hidden="true">S</kbd></button><button id="focusGuess" class="focus-flag" aria-pressed="false">Guess <kbd aria-hidden="true">G</kbd></button><span id="focusAnswerStatus" class="hint"></span></div>
 <h2 id="focusStem"></h2><kbd aria-hidden="true">A–D</kbd><div id="focusOptions" class="focus-options"></div>
 
 <section id="focusReview" hidden><div id="focusReviewed"></div><h3 id="focusVerdict"></h3><h3>Official rationale</h3><p id="focusRationale" class="source-block"></p><div id="focusChat"></div></section>
 <div class="focus-nav"><button id="focusPrev">Previous <kbd aria-hidden="true">←</kbd></button><button id="spotButton" aria-controls="spotFeedback">Check</button><button id="focusSubmit" class="primary">Submit / Grade Exam</button><button id="focusNext">Next <kbd aria-hidden="true">→</kbd></button></div><div id="spotFeedback" role="status"></div>
 <div class="focus-note">A–D or 1–4 select · Left/Right navigate · S star · G guess</div>
-</article></section><footer class="footer"><span class="hint" id="saveNote"></span><button id="newSheet">Restart timer</button></footer>
+</article></div></section>
 </main>
 <dialog id="gradeDialog"><div class="dialog-head"><h2>Grade your exam</h2><button data-close aria-label="Close grading">✕</button></div><p class="muted">Only answered questions count toward your score. Blank questions are excluded and their correct answers stay hidden. You can continue this sheet after checking your score.</p><label for="answerKey">Paste answer key</label><textarea id="answerKey" placeholder="1. A  2. C  3. B ...&#10;or A C B D ..." spellcheck="false"></textarea><p class="hint">Exactly 100 answers, A–D. Numbered entries may be in any order.</p><details><summary>Optional answer explanations</summary><label for="explanations">Paste JSON or numbered text</label><textarea id="explanations" placeholder='{"1":"A is correct because...", "2":"C is correct because..."}'></textarea><label for="explanationFile">Or import a .json / .txt file</label><input id="explanationFile" type="file" accept=".json,.txt,application/json,text/plain"><p class="hint">JSON: question-number keys with explanation strings, or an array of strings. Text: start each explanation with “1. ” or “1) ”; multiline explanations are supported. Partial explanation sets are OK.</p></details><p id="gradeError" class="notice" role="alert"></p><div class="dialog-actions"><button data-close>Cancel</button><button id="gradeSubmit" class="primary">Grade answered questions</button></div></dialog>
 <dialog id="historyDialog"><div class="dialog-head"><h2>Score history</h2><button data-close aria-label="Close history">✕</button></div><p class="muted">Latest score checkpoint for each sheet, saved in this browser. Regrading updates that sheet’s entry. Click a title to edit it.</p><button id="historyNew">Start New Sheet / New Test</button><div id="pendingAttempts"></div><div id="historyList"></div></dialog>
@@ -386,7 +396,7 @@ $('examTitle').value=state.title;$('minutes').value=state.duration/60000;functio
  if(id&&Object.hasOwn(names,id)){
   names[id]={title};localStorage.setItem(workspace+'deca-saved-names',JSON.stringify(names));
  }
- if(matches(state)){state.title=title;$('examTitle').value=title;if(pdfExam)$('pdfStatus').textContent=title;}
+ if(matches(state)){state.title=title;$('examTitle').value=title;}
  history.forEach(row=>{if(matches(row))row.title=title;});
  const archive=archivedSheets();for(const row of Object.values(archive))if(matches(row))row.title=title;
  localStorage.setItem(workspace+archiveKey,JSON.stringify(archive));persist();refreshExamChoices();
@@ -477,7 +487,7 @@ $('pdfFile').onchange=async e=>{
  const text=pages.join('\n');if(text.trim().length<100)throw Error('No usable PDF text found. Scanned PDFs need OCR before upload.');pendingPdf={...parseExamText(text),name:file.name};const q=Object.keys(pendingPdf.questions).length,k=pendingPdf.key.filter(Boolean).length,r=Object.keys(pendingPdf.rationales).length;if(!q&&!k)throw Error('Could not identify numbered questions or answers in this layout. Use manual answer-key entry.');$('importSummary').textContent=`Found ${q}/100 complete questions, ${k}/100 answers, and ${r}/100 rationales.${pendingPdf.conflicts.length?' Conflicting key entries: '+pendingPdf.conflicts.join(', ')+'.':''}${k<100?' Grading requires correcting the incomplete key.':''}`;$('importPreview').replaceChildren();for(const [n,question] of Object.entries(pendingPdf.questions)){const detail=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('pre');summary.textContent=`Q${n} · ${question.stem.slice(0,90)}`;body.textContent=question.stem+'\n'+LETTERS.map(a=>a+'. '+question.options[a]).join('\n');detail.append(summary,body);$('importPreview').append(detail);}$('pdfStatus').textContent='Extraction ready for review.';$('pdfDialog').showModal();
  }catch(err){$('pdfStatus').textContent=err.message||'Unable to read PDF. Try an unlocked, text-based PDF.';}finally{await doc?.destroy();pdfLoading=false;$('newSheet').disabled=false;$('uploadPdf').disabled=false;$('gradeOpen').disabled=state.graded;}
 };
-$('usePdf').onclick=async()=>{if(!pendingPdf||pdfLoading)return;if(state.graded&&(!pendingPdf.key.every((a,i)=>a===state.key[i]))){$('importSummary').textContent='This PDF does not contain a complete key matching the graded attempt. Cancel and start a new sheet for a different exam.';return;}pdfLoading=true;try{await migration;const id=await templateId(pendingPdf);await saveExam(id,pendingPdf,state.examId?null:state.title);pdfExam=pendingPdf;state.examId=id;persist();}catch(e){$('importSummary').textContent='Could not save this PDF. '+e.message;return;}finally{pdfLoading=false;}pendingPdf=null;viewMode='focus';chats={};chatGeneration++;if(state.graded){state.explanations={...pdfExam.rationales,...state.explanations};persist();}$('pdfDialog').close();if(customTitle(state.examId)!=null||!state.title){state.title=customTitle(state.examId)??examLabel(pdfExam.name);$('examTitle').value=state.title;persist();}$('pdfStatus').textContent=`${customTitle(state.examId)??examLabel(pdfExam.name)} · ${Object.keys(pdfExam.questions).length} questions · ${pdfExam.key.filter(Boolean).length}/100 answers.`;render();};
+$('usePdf').onclick=async()=>{if(!pendingPdf||pdfLoading)return;if(state.graded&&(!pendingPdf.key.every((a,i)=>a===state.key[i]))){$('importSummary').textContent='This PDF does not contain a complete key matching the graded attempt. Cancel and start a new sheet for a different exam.';return;}pdfLoading=true;try{await migration;const id=await templateId(pendingPdf);await saveExam(id,pendingPdf,state.examId?null:state.title);pdfExam=pendingPdf;state.examId=id;persist();}catch(e){$('importSummary').textContent='Could not save this PDF. '+e.message;return;}finally{pdfLoading=false;}pendingPdf=null;viewMode='focus';chats={};chatGeneration++;if(state.graded){state.explanations={...pdfExam.rationales,...state.explanations};persist();}$('pdfDialog').close();if(customTitle(state.examId)!=null||!state.title){state.title=customTitle(state.examId)??examLabel(pdfExam.name);$('examTitle').value=state.title;persist();}$('pdfStatus').textContent=`${Object.keys(pdfExam.questions).length} questions · ${pdfExam.key.filter(Boolean).length}/100 answers.`;render();};
 function renderChat(){const thread=chats[reviewIndex]||{messages:[],busy:false,error:'',draft:''};$('chatLog').replaceChildren();for(const m of thread.messages){const div=document.createElement('div'),label=document.createElement('span');div.className='chat-message '+m.role;label.className='chat-label';label.textContent=m.role==='user'?'You':'AI tutor';div.append(label,document.createTextNode(m.content));$('chatLog').append(div);}$('chatSend').disabled=thread.busy||!tutorReady();$('chatSend').textContent=thread.busy?'Thinking…':'Send';$('chatClear').disabled=thread.busy;$('chatInput').value=thread.draft||'';$('chatStatus').textContent=thread.error||'';}
 $('chatInput').oninput=()=>{const t=chats[reviewIndex]??={messages:[],busy:false,error:'',draft:''};t.draft=$('chatInput').value;};
 $('chatClear').onclick=()=>{delete chats[reviewIndex];renderChat();};
@@ -584,6 +594,27 @@ $('spotButton').onclick=()=>{
  feedback.dataset.result=right?'right':'wrong';
  feedback.textContent=(right?'Correct.':'Incorrect. You chose '+picked+'.')+' Correct answer: '+correct+'.'+(why?'\n'+why:'');
 };
+function renderQuestionRows(ids){
+ const list=$('questionRows');$('questionRail').hidden=!ids.length;
+ list.replaceChildren(...ids.map(i=>{
+  const row=document.createElement('button');row.type='button';row.dataset.index=i;
+  if(i===active)row.setAttribute('aria-current','step');
+  const number=document.createElement('strong');number.textContent='Q'+(i+1);
+  const pill=document.createElement('span');pill.className=state.answers[i]?'rail-answer':'rail-blank';pill.textContent=state.answers[i]||'Blank';
+  row.append(number,pill);
+  const flags=[state.stars[i]&&['★','Starred'],state.guesses[i]&&['?','Guessed'],state.graded&&state.answers[i]&&(state.answers[i]===state.key[i]?['✓','Correct']:['×','Missed'])].filter(Boolean);
+  for(const [symbol,label] of flags){const flag=document.createElement('span');flag.textContent=symbol;flag.title=label;flag.setAttribute('aria-label',label);row.append(flag);}
+  return row;
+ }));
+ requestAnimationFrame(()=>{
+  const row=list.querySelector('[aria-current]');if(!row||!list.clientWidth)return;
+  const r=row.getBoundingClientRect(),b=list.getBoundingClientRect();
+  const dx=r.left<b.left?r.left-b.left:Math.max(0,r.right-b.right);
+  const dy=r.top<b.top?r.top-b.top:Math.max(0,r.bottom-b.bottom);
+  if(dx||dy)list.scrollBy({left:dx,top:dy,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+ });
+}
+$('questionRows').onclick=e=>{const row=e.target.closest('button');if(row){active=Number(row.dataset.index);renderFocus();$('focusCard').focus({preventScroll:true});}};
 function renderFocus(){resetSpotCheck();
  const analytics=viewMode==='analytics';$('examWorkspace').classList.toggle('analytics-on',analytics);$('analyticsPanel').hidden=!analytics;$('analyticsMode').setAttribute('aria-pressed',analytics);if(analytics)drawAnalytics().catch(()=>{$('analyticsPanel').textContent='Unable to read saved attempts. Reopen Analytics to retry.';});
  document.body.classList.toggle('focus-on',viewMode==='focus');$('focusPanel').hidden=viewMode!=='focus';$('grid').hidden=viewMode==='focus';
@@ -593,9 +624,7 @@ function renderFocus(){resetSpotCheck();
  const ids=focusIds();if(ids.length&&!ids.includes(active))active=ids[0];
  $('focusMissed').hidden=!state.graded;$('focusMissed').setAttribute('aria-pressed',focusMissed);
  $('focusCounts').textContent=(100-counts().unanswered)+' / 100 answered'+(focusMissed?' · '+ids.length+' missed':'');
- $('focusJump').replaceChildren();
- for(const i of ids){const opt=document.createElement('option');opt.value=i;opt.textContent='Q'+(i+1)+(state.answers[i]?' · '+state.answers[i]:' · Blank');opt.selected=i===active;$('focusJump').append(opt);}
- $('focusJump').disabled=!ids.length;$('focusEmpty').hidden=!!ids.length;$('focusCard').hidden=!ids.length;
+ renderQuestionRows(ids);$('focusEmpty').hidden=!!ids.length;$('focusCard').hidden=!ids.length;
  $('focusProgress').textContent=ids.length?'Question '+(active+1)+' of 100':'No missed questions';
  if(!ids.length)return;
  const i=active,q=pdfExam?.questions[i+1],picked=state.answers[i],checked=state.graded&&!!picked;
@@ -638,7 +667,7 @@ function setView(mode){viewMode=mode;renderFocus();if(mode==='grid'){$('reviewDi
 function moveFocus(step){const ids=focusIds(),position=ids.indexOf(active);if(!ids.length)return;active=ids[Math.max(0,Math.min(ids.length-1,position+step))];renderFocus();$('focusCard').focus({preventScroll:true});}
 $('analyticsMode').onclick=()=>setView('analytics');
 $('gridMode').onclick=()=>setView('grid');$('focusMode').onclick=()=>setView('focus');
-$('focusJump').onchange=e=>{active=+e.target.value;renderFocus();$('focusCard').focus({preventScroll:true});};
+
 $('focusMissed').onclick=()=>{focusMissed=!focusMissed;renderFocus();};
 $('focusPrev').onclick=()=>moveFocus(-1);$('focusNext').onclick=()=>moveFocus(1);
 $('focusStar').onclick=()=>flag(active,'stars');$('focusGuess').onclick=()=>flag(active,'guesses');
@@ -717,7 +746,7 @@ async function swapSheet(next,exam=null){
  changed();state=next;pdfExam=exam;viewMode='focus';$('reviewDialog').append($('sharedChat'));$('pdfFile').value='';pendingPdf=null;active=next.position||0;filter='all';focusMissed=false;chats={};chatGeneration++;
  $('examTitle').value=state.title;$('minutes').value=state.duration/60000;
  $('answerKey').value=state.keyDraft||'';$('explanations').value=state.whyDraft||'';$('explanationFile').value='';
- $('pdfStatus').textContent=exam?(customTitle(state.examId)??examLabel(exam.name)):'';$('historyDialog').close();render();window.scrollTo({top:0});
+ $('pdfStatus').textContent='';$('historyDialog').close();render();window.scrollTo({top:0});
  if(state.examId&&!exam)restoreExam(state.examId);
 }
 function customTitle(id){return savedNames()[id]?.title;}
@@ -851,7 +880,7 @@ async function readExam(id){
 }
 async function restoreExam(id){
  const exam=await readExam(id);if(state.examId!==id)return;
- pdfExam=exam;$('pdfStatus').textContent=exam?(customTitle(id)??examLabel(exam.name)):'Exam unavailable. Upload the PDF to restore its text.';render();
+ pdfExam=exam;$('pdfStatus').textContent=exam?'':'Exam unavailable. Upload the PDF to restore its text.';render();
 }
 async function restartSaved(id){
  const exam=await readExam(id);if(!exam){notice('Saved exam unavailable on this browser.');return;}
