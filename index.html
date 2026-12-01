@@ -293,7 +293,7 @@ dialog {scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 .focus-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;margin-top:12px}
 #focusCard{grid-column:1;grid-row:1;min-width:0;margin:0}
 #questionRail{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-height:0;padding:12px;background:white;border:1px solid #c5dcf0;border-radius:12px;color:#003666}
-@media(min-width:900px){#questionRail{contain:size;max-height:min(26rem,68vh);align-self:stretch}#questionRows{min-height:0;overflow-y:auto;overflow-x:hidden}}
+@media(min-width:900px){.focus-layout{align-items:stretch}#questionRail{contain:size}#questionRail>strong{flex:none}#questionRows{min-height:0;overflow-y:auto;overflow-x:hidden}}
 #questionRail[hidden]{display:none}#questionRows{height:0;flex:1;overflow:auto;overscroll-behavior:contain;margin-top:8px}
 #questionRows button{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;text-align:left;border:1px solid transparent;color:#003666}
 #questionRows button[aria-current]{background:#ebf3fa;border-color:#00529b}#questionRows button:hover{border-color:#2b76b9}
@@ -317,14 +317,14 @@ dialog {scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media(min-width:768px){
  #focusReview{grid-column:1;contain:size;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 }
-@media(min-width:1200px){
+@media(min-width:1100px){
  .focus-on #examWorkspace{width:100%;max-width:1560px;padding-inline:clamp(24px,2vw,32px);box-sizing:border-box}
  .focus-on #focusPanel{width:100%;max-width:none}
  .focus-layout{grid-template-columns:minmax(0,1fr) 230px;gap:clamp(20px,1.5vw,24px)}
  .review-layout .focus-layout{grid-template-columns:clamp(360px,32vw,480px) minmax(0,1fr) 230px;gap:clamp(20px,1.5vw,24px)}
  .review-layout #focusReview{grid-row:1}.review-layout #focusCard{grid-column:2}.review-layout #questionRail{grid-column:3}
 }
-@media(min-width:768px) and (max-width:1199px){
+@media(min-width:768px) and (max-width:1099px){
  .review-layout .focus-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
  .review-layout #questionRail{grid-column:1/-1;grid-row:1;padding:8px 10px;contain:none;max-height:none}
  .review-layout #questionRows{display:flex;gap:4px;height:auto;overflow-x:auto;overflow-y:hidden}
