@@ -6,20 +6,9 @@
 .mode-tabs{display:flex;gap:8px;align-items:center;margin:0 0 18px}.mode-tabs [aria-pressed="true"]{background:var(--blue);color:white;border-color:var(--blue)}#modeStatus{margin-left:auto}
 #focusPanel{max-width:880px;margin:18px auto;min-height:70vh}.focus-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.focus-top select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--paper)}#focusClock{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}.focus-card{padding:clamp(18px,4vw,36px);background:var(--paper);border:1px solid var(--line);border-radius:18px;outline:none}.focus-card:focus-visible{outline:2px solid var(--blue)}#focusStem{font-size:clamp(21px,2.4vw,29px);line-height:1.5;white-space:pre-wrap;margin:20px 0 26px;font-weight:550}.focus-options{display:grid;gap:12px}.focus-choice{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;padding:18px;font-size:18px;line-height:1.5;font-weight:400}.focus-letter{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid currentColor;border-radius:8px;font-weight:700}.focus-choice span:last-child{white-space:pre-wrap}.focus-choice.selected{background:var(--blue);color:white;border-color:var(--blue)}.focus-choice.right{background:#e3f0e7;border-color:var(--green);color:var(--green)}.focus-choice.wrong{background:#fae5df;border-color:var(--red);color:var(--red)}.focus-choice:disabled{opacity:1;cursor:default}.focus-nav{display:flex;gap:10px;justify-content:space-between;margin-top:24px}.focus-flag[aria-pressed="true"]{background:#E8F1FA;border-color:#00529B;color:#003B73}#focusRationale{white-space:pre-wrap}.focus-on .toolbar,.focus-on #filters,.focus-on .sheet-meta{display:none}.focus-on #grid{display:none}.focus-on main{max-width:1100px}#focusChat textarea{width:100%}#focusEmpty{padding:30px;text-align:center}.focus-note{color:var(--muted);font-size:13px;margin-top:14px}
 .mast{justify-content:flex-end;margin-bottom:10px}
-#savedTests,#toolOutput{display:grid;gap:8px;min-width:0}
-#savedTests button,#toolOutput button{text-align:left;overflow-wrap:anywhere}
+#savedTests{display:grid;gap:8px;min-width:0}
+#savedTests button{text-align:left;overflow-wrap:anywhere}
 #savedTests small{display:block;color:var(--muted);font-weight:500}
-#sources{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:16px 0;padding:0}
-#sources legend{font-weight:650;margin-bottom:8px}
-#sources label{display:flex;align-items:center;gap:6px;margin:0;padding:7px 12px;border:1px solid var(--line);border-radius:8px}
-#sources label:has(:checked){background:#E8F1FA;border-color:#00529B}
-#toolsDialog input{accent-color:var(--blue)}
-#exportSettings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px;margin:14px 0}
-#toolsDialog [hidden]{display:none}
-#exportSettings label,#pickLabel{display:grid;gap:4px;font-size:14px}
-#toolsDialog select{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0}
-#toolOutput:not(:empty){margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-#toolOutput textarea{width:100%}
 #cloudForm label{display:grid;gap:4px;margin:12px 0}#cloudActions[hidden],#cloudForm[hidden]{display:none}#cloudDetail{margin:12px 0}
 
 #gate{color:var(--ink);background:var(--bg);min-height:100dvh;display:flex;flex-direction:column}
@@ -113,7 +102,7 @@ input:not([type=checkbox]),select,textarea {min-width:0}
 #focusStem {line-height:1.4;letter-spacing:-.018em}
 .focus-choice {padding:clamp(12px,2vw,18px);gap:12px}
 .focus-options {gap:var(--gap)}
-.source-block,.chat-message,#pdfStatus,.focus-choice,#focusStem,#toolOutput,.history,dialog p,dialog pre {overflow-wrap:anywhere}
+.source-block,.chat-message,#pdfStatus,.focus-choice,#focusStem,.history,dialog p,dialog pre {overflow-wrap:anywhere}
 dialog {padding:var(--panel-pad);max-width:calc(100vw - 24px);overflow:auto;overscroll-behavior:contain}
 .dialog-head {align-items:center;margin-bottom:16px}
 .dialog-head h2 {margin:0;font-size:clamp(20px,3vw,24px)}
@@ -121,13 +110,7 @@ dialog {padding:var(--panel-pad);max-width:calc(100vw - 24px);overflow:auto;over
 .dialog-actions {margin-top:var(--section)}
 #historyDialog {max-width:100vw}
 .history {margin:12px 0}
-#sources label {min-height:38px}#sources input {margin:0}
-#exportSettings {grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
-#exportSettings label {margin:0}#exportSettings label:first-child {grid-column:1/-1}
-#toolsDialog :is(input:not([type=checkbox]),select) {width:100%}
-#toolsDialog #buildTool {margin-top:8px}
-#toolOutput>* {min-width:0}
-#cloudForm label,#pickLabel {gap:6px}
+#cloudForm label {gap:6px}
 #gate .landing-hero>* {min-width:0}
 #gate .role-card {align-items:center;column-gap:14px}
 .role-card strong {line-height:1.35}
@@ -152,7 +135,7 @@ dialog {padding:var(--panel-pad);max-width:calc(100vw - 24px);overflow:auto;over
  #historyDialog {border-radius:var(--panel-radius) 0 0 var(--panel-radius)}
 }
 @media(max-width:420px){
- #exportSettings {grid-template-columns:1fr}
+
  #gate .role-card[data-mode=admin] .role-arrow {font-size:12px}
  .mode-tabs {gap:6px}
  .footer {align-items:stretch}
@@ -199,7 +182,7 @@ dialog {padding:var(--panel-pad);max-width:calc(100vw - 24px);overflow:auto;over
 #vocabForm>.primary{margin-top:12px}#deckEmpty{padding:16px;background:var(--bg);border-radius:10px}
 @media(max-width:640px){.term-row{grid-template-columns:1fr auto}.term-row strong,.term-row>span{grid-column:1/-1}.term-row small{justify-self:start}.term-tools{justify-self:end}}
 @media(prefers-reduced-motion:reduce){#flipInner{transition:none}}
-</style></head><body><section id="gate" aria-labelledby="gateTitle"><aside id="announcement"><span aria-hidden="true">ⓘ</span><span><button data-mode="login">Log in</button> or <button data-mode="signup">Sign up</button> to sync your exam scores across devices. Built for DECA competitors.</span><button id="dismissBanner" aria-label="Dismiss announcement">×</button></aside>
+#questionFilters button{border-radius:24px;padding-inline:16px}#questionCount{font-weight:650;margin:4px 0}#questionSource{margin:0}#drillStem{margin:0}#drillChoices button{white-space:normal;overflow-wrap:anywhere}#drillChoices button:disabled{opacity:1}#drillChoices .drill-picked{border-color:var(--blue);background:#E8F1FA}#questionsView .row{gap:8px}</style></head><body><section id="gate" aria-labelledby="gateTitle"><aside id="announcement"><span aria-hidden="true">ⓘ</span><span><button data-mode="login">Log in</button> or <button data-mode="signup">Sign up</button> to sync your exam scores across devices. Built for DECA competitors.</span><button id="dismissBanner" aria-label="Dismiss announcement">×</button></aside>
 <header class="landing-nav"><div class="landing-nav-inner"><div class="discovery"><details id="clusters"><summary>Clusters ▾</summary><div class="cluster-menu"><button data-mode="login" data-context="Finance">Finance</button><button data-mode="login" data-context="Hospitality">Hospitality</button><button data-mode="login" data-context="Marketing">Marketing</button><button data-mode="login" data-context="Business Administration">Business Administration</button></div></details><div class="search-wrap"><span aria-hidden="true">⚲</span><input id="examSearch" type="search" aria-label="Search exams or modes" placeholder="Search exams or modes"><div id="searchMatches" class="cluster-menu" hidden></div></div></div><div class="landing-brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#00529B" d="M16 0 32 16 16 32 0 16z"/><path fill="none" stroke="white" stroke-width="2.4" d="m9 17 7-8 7 8-7 7z"/></svg>DECA Prep</div><div id="landingLinks"><button class="plain" id="practiceJump">Practice Modes</button><button class="plain" data-mode="login">Log in</button><button class="solid" data-mode="signup">Sign up</button></div></div></header>
 <div class="landing-hero"><div class="landing-intro"><h1 id="gateTitle">Turn big DECA goals into <em>real results.</em></h1><p>Practice with timed 100-question bubble sheets, single-question Focus Mode, and instant PDF rationales—synced across every device you study on.</p><div class="competition-scene"><svg aria-hidden="true" viewBox="0 0 380 204"><path fill="#E8F1FA" d="m0 187 189-66 188 35-178 46z"/><g transform="rotate(-9 143 105)"><rect x="65" y="29" width="151" height="147" rx="7" fill="#003B73"/><rect x="72" y="36" width="137" height="133" rx="3" fill="white"/><rect x="114" y="23" width="53" height="15" rx="4" fill="#00529B"/><path fill="#00529B" d="m86 52 8-8 8 8-8 8z"/><text x="109" y="57" font-family="Arial" font-size="11" font-weight="bold" fill="#003B73">CLUSTER EXAM</text><path stroke="#00529B" d="M86 66h108"/><text x="88" y="84" fill="#003B73" font-family="Arial" font-size="8">01</text><circle cx="116" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="81" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="158" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="101" fill="#003B73" font-family="Arial" font-size="8">02</text><circle cx="116" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="98" r="2.4" fill="#00529B" stroke="#00529B"/><text x="88" y="118" fill="#003B73" font-family="Arial" font-size="8">03</text><circle cx="116" cy="115" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="137" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="135" fill="#003B73" font-family="Arial" font-size="8">04</text><circle cx="116" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="132" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="179" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="152" fill="#003B73" font-family="Arial" font-size="8">05</text><circle cx="116" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="149" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="158" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/></g><g transform="translate(239 45)"><path d="M10 14H-4q0 29 28 29m40-29h14q0 29-28 29" fill="none" stroke="#00529B" stroke-width="6"/><path fill="#00529B" d="M8 6h58l-5 28q-4 19-20 22v18l13 5v5H20v-5l13-5V56Q16 53 12 34z"/><path fill="white" d="m37 16 12 12-12 12-12-12z"/><path fill="#003B73" d="M15 84h44v10H15z"/></g><g transform="translate(197 151) rotate(22)"><rect x="-3" y="-32" width="6" height="58" fill="#00529B"/><path d="m-3 26 3 8 3-8" fill="#003B73"/></g></svg></div></div><div><div id="roleChoices"><h2>Get started</h2><div id="roleCards"><button class="role-card" data-mode="signup"><span class="deca-thumbnail" aria-hidden="true" data-photo=""><svg viewBox="0 0 64 64"><path fill="#00529B" d="M0 64V22l20-9 12 4 12-4 20 9v42z"/><path fill="white" d="m20 13 12 4 12-4-12 40z"/><path fill="#003B73" d="m32 18 4 5-2 4 3 12-5 14-5-14 3-12-2-4z"/><path fill="#E8F1FA" d="m18 14 14 39-18-22 6-2-7-7zm28 0-14 39 18-22-6-2 7-7z"/><path fill="white" d="m47 35 5 5-5 5-5-5z"/></svg></span><span><strong>Competitor (New Account)</strong><small>Create an account with an invite access code</small></span><span class="role-arrow" aria-hidden="true">›</span></button>
 <button class="role-card" data-mode="login"><span class="deca-thumbnail" aria-hidden="true" data-photo=""><svg viewBox="0 0 64 64"><path fill="#003B73" d="M5 18h17l5 5h30v31H5z"/><g transform="rotate(6 32 32)"><rect x="15" y="7" width="34" height="44" rx="2" fill="white" stroke="#00529B"/><path stroke="#00529B" stroke-width="3" d="M20 15h21"/><circle cx="22" cy="22" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="30" cy="22" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="38" cy="22" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="22" cy="30" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="30" cy="30" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="38" cy="30" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="22" cy="38" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="30" cy="38" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="38" cy="38" r="2.4" fill="#00529B" stroke="#00529B"/></g><path fill="#00529B" d="m5 39 54-6-4 22H10z"/></svg></span><span><strong>Returning Member</strong><small>Sign in to access saved exams &amp; score history</small></span><span class="role-arrow" aria-hidden="true">›</span></button>
@@ -211,7 +194,7 @@ dialog {padding:var(--panel-pad);max-width:calc(100vw - 24px);overflow:auto;over
 <div id="codeHelp" hidden><p class="hint">Request a fresh code from xiaohu423@outlook.com.</p><button type="button" id="copyAdminEmail">Copy admin email</button></div><p id="gateMessage" role="status"></p><button id="gateSubmit" class="solid">Sign In</button></form>
 <button id="gateLogout" hidden>Sign Out</button><p id="gateToggle">Already have an account? <button class="plain" data-mode="login">Log in</button></p></div></div></div><footer class="landing-stats"><div class="landing-stats-inner" id="practiceHighlights" tabindex="-1"><div><strong>100 Qs</strong><span>Full Cluster Exams</span></div><div><strong>60 / 75m</strong><span>Official DECA Timers</span></div><div><strong>Offline</strong><span>Local PDF Sync</span></div><div><strong>AI + PDF</strong><span>Instant Rationales</span></div></div></footer></section>
 <main id="examWorkspace" hidden inert>
-<header class="mast"><div class="app-brandbar"><div class="app-summary">Exam workspace <span id="appNetwork"></span></div><div class="landing-brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19 12 3l9 16h-6l-3-5-3 5z" fill="currentColor" stroke="none"/></svg>DECA Exam Prep</div><div class="app-account"><button id="cloudOpen">Account / Sync</button><button id="topLogout">Sign Out</button></div></div><div class="row app-tools"><button id="topNew">New Test</button><button id="deckOpen">Practice Deck</button><button id="flashOpen">Flashcards</button><button id="historyOpen">Score history</button></div></header><div id="offline" role="status" hidden>Offline Mode · Live tutor unavailable. <button id="retryTutor">Retry tutor</button></div><nav class="mode-tabs" aria-label="Answer sheet mode"><button id="gridMode" aria-pressed="true">Grid Sheet</button><button id="focusMode" aria-pressed="false">Focus Mode</button><span id="modeStatus" class="hint">Practice</span></nav>
+<header class="mast"><div class="app-brandbar"><div class="app-summary">Exam workspace <span id="appNetwork"></span></div><div class="landing-brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19 12 3l9 16h-6l-3-5-3 5z" fill="currentColor" stroke="none"/></svg>DECA Exam Prep</div><div class="app-account"><button id="cloudOpen">Account / Sync</button><button id="topLogout">Sign Out</button></div></div><div class="row app-tools"><button id="topNew">New Test</button><button id="testOpen">Test Questions</button><button id="flashOpen">Flashcards</button><button id="historyOpen">Score history</button></div></header><div id="offline" role="status" hidden>Offline Mode · Live tutor unavailable. <button id="retryTutor">Retry tutor</button></div><nav class="mode-tabs" aria-label="Answer sheet mode"><button id="gridMode" aria-pressed="true">Grid Sheet</button><button id="focusMode" aria-pressed="false">Focus Mode</button><span id="modeStatus" class="hint">Practice</span></nav>
 <label class="hint" for="examTitle">EXAM TITLE</label><input id="examTitle" class="title-input" placeholder="e.g., 2024 Finance Cluster Exam" maxlength="160" aria-label="Exam title">
 <div class="row" style="margin-bottom:12px"><button id="uploadPdf">Upload DECA Exam PDF</button><button id="sameAttempt" hidden>New Attempt</button><input id="pdfFile" type="file" accept="application/pdf,.pdf" hidden><span class="hint">PDF text stays in this browser.</span></div><div id="pdfStatus" class="hint" role="status"></div><section class="toolbar" aria-label="Exam timer"><div class="timer-row"><div><div class="clock-label">Time remaining</div><div id="clock" class="clock" role="timer">75:00</div></div><div class="row"><button id="start" class="primary">Start</button><button id="pause" disabled>Pause</button><button id="timerReset">Reset timer</button></div></div><div class="row timer-settings"><button data-min="75" title="ICDC">75 min · ICDC</button><label for="minutes" class="hint">Custom min</label><input id="minutes" type="number" min="1" max="300" value="75"><button id="setTime">Set</button></div><div class="pace"><span id="pace">Ready when you are</span><span id="answered">0 / 100 answered</span></div><progress id="progress" max="100" value="0" aria-label="Questions answered"></progress><div id="timeAlert" class="notice" role="alert" hidden>Time is up. You can keep reviewing or grade your exam.</div></section>
 <div id="storageWarning" class="notice" role="status" hidden>Your browser blocked local saving. Keep this tab open; history will not survive closing it.</div>
@@ -257,11 +240,11 @@ dialog {padding:var(--panel-pad);max-width:calc(100vw - 24px);overflow:auto;over
 <p id="deckEmpty"></p><div id="studioStage"><div class="stage-tools"><button id="cardEdit" title="Edit" aria-label="Edit card"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4zM14 6l4 4"/></svg></button><button id="cardDelete" title="Delete" aria-label="Delete card"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button></div><button id="cardFace" aria-label="Flip flashcard"><span id="flipInner"><span class="card-side"><small>TERM</small><strong id="termSide"></strong><span class="card-origin"></span></span><span class="card-side reverse"><small>DEFINITION</small><strong id="backSide"></strong><span class="card-origin"></span></span></span></button></div>
 <div id="studyControls"><button id="cardPrev" aria-label="Previous card">←</button><button id="cardLearning">Still Learning</button><button id="cardKnow">✓ Know</button><button id="cardNext" aria-label="Next card">→</button></div>
 <section id="listSection"><div class="studio-head"><h3>Terms in this deck</h3><input id="termSearch" type="search" placeholder="Search terms or definitions" aria-label="Search terms or definitions"></div><div id="termList"></div></section></div>
-<div id="questionsView" hidden><label>Practice <select id="questionFilter"><option value="missed">Missed</option><option value="stars">Starred</option><option value="guesses">Guessed</option></select></label><p id="questionSource" class="hint"></p><h3 id="drillStem"></h3><div id="drillChoices"></div><p id="drillAnswer" role="status"></p><div class="row"><button id="drillPrev">Previous</button><button id="drillNext">Next</button></div></div>
+<div id="questionsView" hidden><div id="questionFilters" class="row" role="group" aria-label="Include questions matching any selected filter"><button data-flag="missed" aria-pressed="true">Missed</button><button data-flag="stars" aria-pressed="false">Starred</button><button data-flag="guesses" aria-pressed="false">Guessed</button></div><p id="questionCount" role="status"></p><p id="questionSource" class="hint"></p><h3 id="drillStem"></h3><div id="drillChoices"></div><p id="drillAnswer" role="status"></p><div class="row"><button id="drillPrev">Previous</button><button id="drillNext">Next</button><button id="drillRestart" hidden>Practice again</button></div></div>
 <p id="studyMessage" role="status"></p></dialog>
 <dialog id="cardEditor" aria-labelledby="editorTitle"><div class="dialog-head"><h2 id="editorTitle">Add flashcard</h2><button data-close aria-label="Close editor">×</button></div><form id="vocabForm"><label>Front (Term)<textarea id="termField" required></textarea></label><div class="definition-label"><label for="definitionField">Back (Definition)</label><button type="button" id="restoreDefinition" hidden>Restore suggestion</button></div><div id="definitionBox"><div id="splitDefinition" hidden><button type="button" id="adoptDefinition"><small>Suggested definition · Tap to adopt &amp; edit</small><span id="suggestionText"></span></button><button type="button" id="customDefinition">Click here to clear suggestion and write your own...</button></div><textarea id="definitionField" required></textarea></div><p id="editorError" role="status"></p><button class="primary">Save Card</button></form></dialog>
 <button id="selectionCard" class="primary" hidden>Add to Flashcards</button>
-<dialog id="toolsDialog"><div class="dialog-head"><h2 id="toolTitle"></h2><button data-close aria-label="Close">✕</button></div><fieldset id="sources"><legend>Include questions marked</legend><label><input type="checkbox" value="missed" checked> Missed</label> <label><input type="checkbox" value="stars"> Starred</label> <label><input type="checkbox" value="guesses"> Guessed</label></fieldset><p id="toolStatus" role="status"></p><button class="primary" id="buildTool"></button><section id="toolOutput"></section></dialog><script id="puterSdk" src="https://js.puter.com/v2/" async></script>
+<script id="puterSdk" src="https://js.puter.com/v2/" async></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), LETTERS=['A','B','C','D'], STORAGE='deca-sheet-v1', HISTORY='deca-history-v1';
@@ -624,25 +607,6 @@ $('retryTutor').onclick=()=>{if(!navigator.onLine)return;tutorFailed=false;if(!w
 for(const event of ['online','offline'])window.addEventListener(event,syncTutor);
 $('puterSdk').onload=$('puterSdk').onerror=syncTutor;syncTutor();
 
-$('deckOpen').onclick=()=>{
- $('toolTitle').textContent='Practice Deck';$('toolStatus').textContent='';$('toolOutput').replaceChildren();
- $('buildTool').textContent='Start practice';$('toolsDialog').showModal();
-};
-$('buildTool').onclick=()=>{
- const flags=[...$('sources').querySelectorAll(':checked')].map(el=>el.value);
- const ids=state.answers.map((_,i)=>i).filter(i=>flags.some(f=>f==='missed'?missed(i):state[f][i]));
- const key=state.key||pdfExam?.key,out=$('toolOutput');out.replaceChildren();
- const usable=ids.filter(i=>pdfExam?.questions[i+1]&&key?.[i]);
- $('toolStatus').textContent=usable.length+' questions ready.'+(ids.length>usable.length?' Questions missing text or an answer key were skipped.':'');if(!usable.length)return;
- const node=(tag,txt)=>{const el=document.createElement(tag);el.textContent=txt;out.append(el);return el;};
- let pos=0,right=0;
- function show(){out.replaceChildren();if(pos===usable.length){node('h3','Finished · '+right+' / '+usable.length+' correct');return;}
- const i=usable[pos],q=pdfExam.questions[i+1];node('p',(pos+1)+' of '+usable.length+' · Q'+(i+1));node('h3',q.stem);
- for(const a of LETTERS){const b=node('button',a+'. '+q.options[a]);b.style.display='block';b.onclick=()=>{
- out.querySelectorAll('button').forEach(el=>el.disabled=true);if(a===key[i])right++;
- node('strong',a===key[i]?'Correct':'Correct answer: '+key[i]+'. '+q.options[key[i]]);node('p',state.explanations[i+1]||pdfExam.rationales[i+1]||'');node('button',pos+1===usable.length?'Finish':'Next').onclick=()=>{pos++;show();};};}}
- show();
-};
 const flashKey='deca-flashcards';
 function readFlashcards(){return JSON.parse(localStorage.getItem(workspace+flashKey)||'{}');}
 (()=>{
@@ -732,28 +696,68 @@ function readFlashcards(){return JSON.parse(localStorage.getItem(workspace+flash
  }catch(err){$('editorError').textContent=err.message;}};
  function removeCard(id){if(!confirm('Delete this flashcard from your account deck?'))return;try{const cards=readFlashcards();delete cards[id];saveDeck(cards);back=false;draw();}catch(err){$('studyMessage').textContent=err.message;}};
  $('cardDelete').onclick=()=>removeCard(order[pos]);
+ const drillFlags=new Set(['missed']),picks=new Map();
+ let questionPool=[],currentQuestion='',loading=false;
  function showDrill(){
-  const item=questions[qi];$('drillChoices').replaceChildren();$('drillAnswer').textContent='';
-  $('drillStem').textContent=item?.stem||'';$('questionSource').textContent=item?(qi+1)+' / '+questions.length+' · '+item.source:'No matching test questions.';
+  const item=questions[qi],picked=item&&picks.get(item.id);
+  $('drillChoices').replaceChildren();$('drillAnswer').textContent='';
+  $('drillStem').textContent=item?.stem||'';
+  $('questionSource').textContent=item?(qi+1)+' / '+questions.length+' · '+item.source:'';
   $('drillPrev').disabled=!item||qi===0;$('drillNext').disabled=!item||qi===questions.length-1;
+  $('drillRestart').hidden=!questions.length||!questions.every(q=>picks.has(q.id));
   if(!item)return;
-  for(const a of LETTERS){const b=document.createElement('button');b.textContent=a+(item.options?.[a]?'. '+item.options[a]:'');b.onclick=()=>{for(const opt of $('drillChoices').children)opt.disabled=true;
-   $('drillAnswer').textContent=[item.key?(a===item.key?'Correct.':'Correct answer: '+item.key+'.'):'Answer key unavailable.',item.why].filter(Boolean).join(' ');};$('drillChoices').append(b);}
- }
- async function loadQuestions(){
-  const token=++loadId,filter=$('questionFilter').value,items=[],seen=new Set(),pdfs=new Map();
-  questions=[];qi=0;showDrill();$('questionSource').textContent='Loading questions…';
-  async function add(sheet,pdf){
-   if(!sheet||seen.has(sheet.attemptId))return;seen.add(sheet.attemptId);
-   const ids=sheet.answers.flatMap((a,i)=>(filter==='missed'?sheet.graded&&a&&a!==sheet.key?.[i]:sheet[filter]?.[i])?[i]:[]);
-   if(ids.length&&!pdf&&sheet.examId){if(!pdfs.has(sheet.examId))pdfs.set(sheet.examId,await readExam(sheet.examId));pdf=pdfs.get(sheet.examId);}
-   for(const i of ids){const q=pdf?.questions?.[i+1];items.push({source:(sheet.title||pdf?.name||'Untitled exam')+' · Q'+(i+1),stem:q?.stem||'Question text unavailable for this saved attempt.',options:q?.options,key:(sheet.key||pdf?.key)?.[i],why:sheet.explanations?.[i+1]||pdf?.rationales?.[i+1]});}
+  currentQuestion=item.id;
+  for(const a of LETTERS){
+   const button=document.createElement('button');
+   button.textContent=a+'. '+(item.options[a]||'Option text unavailable');
+   button.disabled=!!picked;button.classList.toggle('drill-picked',picked===a);
+   button.onclick=()=>{picks.set(item.id,a);showDrill();};$('drillChoices').append(button);
   }
-  try{await add(state,pdfExam);for(const item of Object.values(archivedSheets())){if(token!==loadId)return;const snap=item.snapshotId?await readExam(item.snapshotId):null;await add(snap?.sheet||item.sheet,snap?.pdf||item.pdf);}
-   if(token===loadId){questions=items;showDrill();}
-  }catch{if(token===loadId)$('questionSource').textContent='Could not read saved questions. Reopen Test Questions to retry.';}
+  if(picked)$('drillAnswer').textContent=[picked===item.key?'Correct.':'You chose '+picked+'. Correct answer: '+item.key+'.',item.why].filter(Boolean).join(' ');
  }
- $('drillPrev').onclick=()=>{qi--;showDrill();};$('drillNext').onclick=()=>{qi++;showDrill();};$('questionFilter').onchange=loadQuestions;
+ function filterQuestions(){
+  const matching=questionPool.filter(q=>q.flags.some(flag=>drillFlags.has(flag)));
+  questions=matching.filter(q=>q.stem&&q.options&&LETTERS.includes(q.key));
+  qi=Math.max(0,questions.findIndex(q=>q.id===currentQuestion));
+  const omitted=matching.length-questions.length;
+  $('questionCount').textContent=loading?'Loading questions…':questions.length+' question'+(questions.length===1?'':'s')+' ready'+(omitted?' · '+omitted+' missing exam text or key':'')+(!drillFlags.size?' · Select a filter':'');
+  showDrill();
+ }
+ $('questionFilters').onclick=e=>{
+  const button=e.target.closest('[data-flag]');if(!button)return;
+  const flag=button.dataset.flag;
+  if(drillFlags.has(flag))drillFlags.delete(flag);else drillFlags.add(flag);
+  button.setAttribute('aria-pressed',String(drillFlags.has(flag)));filterQuestions();
+ };
+ async function loadQuestions(){
+  const token=++loadId,items=[],seen=new Set(),pdfs=new Map();
+  loading=true;questionPool=[];filterQuestions();
+  async function add(sheet,pdf){
+   if(!sheet?.answers||seen.has(sheet.attemptId))return;seen.add(sheet.attemptId);
+   for(const [i,answer] of sheet.answers.entries()){
+    const flags=[];
+    if(sheet.graded&&answer&&sheet.key?.[i]&&answer!==sheet.key[i])flags.push('missed');
+    if(sheet.stars?.[i])flags.push('stars');if(sheet.guesses?.[i])flags.push('guesses');
+    if(!flags.length)continue;
+    if(!pdf&&sheet.examId){if(!pdfs.has(sheet.examId))pdfs.set(sheet.examId,await readExam(sheet.examId));pdf=pdfs.get(sheet.examId);}
+    const q=pdf?.questions?.[i+1];
+    items.push({id:sheet.attemptId+'/'+i,flags,source:(sheet.title||pdf?.name||'Untitled exam')+' · Q'+(i+1),
+     stem:q?.stem,options:q?.options,key:(sheet.key||pdf?.key)?.[i],why:sheet.explanations?.[i+1]||pdf?.rationales?.[i+1]});
+   }
+  }
+  try{
+   await add(state,pdfExam);
+   for(const item of Object.values(archivedSheets())){
+    if(token!==loadId)return;if(seen.has(item.attemptId))continue;
+    const snap=item.snapshotId?await readExam(item.snapshotId):null;
+    await add(snap?.sheet||item.sheet||item,snap?.pdf||item.pdf);
+   }
+   if(token===loadId){loading=false;questionPool=items;filterQuestions();}
+  }catch{if(token===loadId){loading=false;$('questionCount').textContent='Could not load saved questions. Reopen Test Questions to retry.';}}
+ }
+ $('drillRestart').onclick=()=>{for(const q of questions)picks.delete(q.id);qi=0;showDrill();};
+ $('drillPrev').onclick=()=>{qi--;showDrill();};$('drillNext').onclick=()=>{qi++;showDrill();};
+ $('testOpen').onclick=()=>{study.showModal();section(false);$('studyMessage').textContent='';};
  function section(vocab){$('vocabView').hidden=!vocab;$('questionsView').hidden=vocab;
   $('vocabTab').setAttribute('aria-pressed',String(vocab));$('questionsTab').setAttribute('aria-pressed',String(!vocab));
   if(vocab)draw();else loadQuestions();}
@@ -878,6 +882,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
   const choice=event.target.closest('[data-mode]');if(!choice||byId('gateTabs').hidden)return;
   panel.hidden=false;byId('clusters').open=false;byId('searchMatches').hidden=true;
   const context=choice.dataset.context||(choice.dataset.mode==='focus'?'Focus Mode':'');
+  if(context==='Test Questions')sessionStorage.setItem('deca-study-destination','questions');else sessionStorage.removeItem('deca-study-destination');
   byId('landingContext').textContent=context?'Sign in to practice '+context+'.':'';byId('landingContext').hidden=!context;
   byId('roleChoices').hidden=true;byId(choice.dataset.mode==='signup'?'tabSignup':'tabLogin').click();
   byId('cloudEmail').focus({preventScroll:true});
@@ -888,10 +893,13 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
  byId('dismissBanner').onclick=()=>byId('announcement').hidden=true;
  const search=byId('examSearch'),matches=byId('searchMatches');
  search.oninput=()=>{const q=search.value.trim().toLowerCase();matches.replaceChildren();matches.hidden=!q;if(!q)return;
- for(const name of ["Finance","Hospitality","Marketing","Business Administration","Grid Sheet","Focus Mode","Practice Deck"].filter(name=>name.toLowerCase().includes(q))){const b=document.createElement('button');b.dataset.mode='login';b.dataset.context=name;b.textContent=name;matches.append(b);}if(!matches.childElementCount)matches.textContent='No matching cluster or mode';};search.onfocus=search.oninput;
+ for(const name of ["Finance","Hospitality","Marketing","Business Administration","Grid Sheet","Focus Mode","Test Questions"].filter(name=>name.toLowerCase().includes(q))){const b=document.createElement('button');b.dataset.mode='login';b.dataset.context=name;b.textContent=name;matches.append(b);}if(!matches.childElementCount)matches.textContent='No matching cluster or mode';};search.onfocus=search.oninput;
  gate.addEventListener('focusout',e=>{if(!e.relatedTarget?.closest('.search-wrap'))matches.hidden=true;});
  gate.addEventListener('keydown',e=>{if(e.key==='Escape'){matches.hidden=true;byId('clusters').open=false;}});
  
+ const workspaceView=byId('examWorkspace');
+ new MutationObserver(()=>{if(!workspaceView.hidden&&sessionStorage.getItem('deca-study-destination')==='questions'){
+ sessionStorage.removeItem('deca-study-destination');byId('testOpen').click();}}).observe(workspaceView,{attributes:true,attributeFilter:['hidden']});
  const network=()=>{const label=navigator.onLine?'Online':'Offline';byId('appNetwork').textContent=label;};
  window.addEventListener('online',network);window.addEventListener('offline',network);network();update();
 })();
