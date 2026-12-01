@@ -5,9 +5,10 @@
  let client,user,busy=false,timer,ready=false,conflictToken='',generation=0;
  const status=(label,detail='')=>{
   $('accountEmail').textContent=user?.email||'';
+  $('accountStatus').hidden=!label;
   $('accountStatus').textContent=label==='Offline / Queued'?'Offline · Local':label;
   $('cloudDetail').textContent=detail;
-  $('cloudOpen').textContent=user?user.email+' · '+label:'Account / Sync';
+  $('cloudOpen').textContent=user?.email||'Account / Sync';
  };
  function same(a,b){
   if(a===b)return true;
@@ -109,7 +110,7 @@
    const {records,conflicts}=merge(base,local,other,decision);
    if(conflicts.length&&!decision){
     conflictToken=tokenNow;$('syncConflict').hidden=false;
-    status('Changes need review','Both devices changed '+conflicts.length+' matching records. Choose which version of those records to keep. Other changes merge automatically.');return;
+    status('','Both devices changed '+conflicts.length+' matching records. Choose which version of those records to keep. Other changes merge automatically.');return;
    }
    $('syncConflict').hidden=true;
    if(!same(other,records))await publish(id,row,records);
