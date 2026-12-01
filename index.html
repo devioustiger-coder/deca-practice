@@ -298,6 +298,9 @@ dialog {scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 #questionRows button[aria-current]{background:#ebf3fa;border-color:#00529b}#questionRows button:hover{border-color:#2b76b9}
 .rail-answer,.rail-blank{margin-left:auto;padding:1px 6px;border-radius:12px;font-size:.8rem}.rail-answer{background:#ebf3fa}.rail-blank{color:var(--muted)}
 @media(max-width:899px){.focus-layout{display:flex;flex-direction:column;gap:12px}#questionRows{height:auto;flex:auto;display:flex;gap:4px;overflow-x:auto}#questionRows button{flex:none;width:auto;white-space:nowrap}#questionRail{padding:8px 10px}}
+</style><style>
+#focusCard mark,#focusCard [data-highlight-field]::selection,#focusCard mark::selection{background:#D6E8FA;color:#003666}
+#clearHighlights{margin-top:8px;min-height:44px;color:#00529b}#drillChoices button{user-select:text;-webkit-user-select:text}
 </style></head><body><section id="gate" aria-labelledby="gateTitle"><aside id="announcement"><span aria-hidden="true">ⓘ</span><span><button data-mode="login">Log in</button> or <button data-mode="signup">Sign up</button> to sync your exam scores across devices. Built for DECA competitors.</span><button id="dismissBanner" aria-label="Dismiss announcement">×</button></aside>
 <header class="landing-nav"><div class="landing-nav-inner"><div class="discovery"><details id="clusters"><summary>Clusters ▾</summary><div class="cluster-menu"><button data-mode="login" data-context="Finance">Finance</button><button data-mode="login" data-context="Hospitality">Hospitality</button><button data-mode="login" data-context="Marketing">Marketing</button><button data-mode="login" data-context="Business Administration">Business Administration</button></div></details><div class="search-wrap"><span aria-hidden="true">⚲</span><input id="examSearch" type="search" aria-label="Search exams or modes" placeholder="Search exams or modes"><div id="searchMatches" class="cluster-menu" hidden></div></div></div><div class="landing-brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#00529B" d="M16 0 32 16 16 32 0 16z"/><path fill="none" stroke="white" stroke-width="2.4" d="m9 17 7-8 7 8-7 7z"/></svg>DECA Prep</div><div id="landingLinks"><button class="plain" id="practiceJump">Account Options</button><button class="plain" data-mode="login">Log in</button><button class="solid" data-mode="signup">Sign up</button></div></div></header>
 <div class="landing-hero"><div class="landing-intro"><h1 id="gateTitle">Turn big DECA goals into <em>real results.</em></h1><p>Practice with timed 100-question bubble sheets, single-question Focus Mode, and instant PDF rationales—synced across every device you study on.</p><div class="competition-scene"><svg aria-hidden="true" viewBox="0 0 380 204"><path fill="#E8F1FA" d="m0 187 189-66 188 35-178 46z"/><g transform="rotate(-9 143 105)"><rect x="65" y="29" width="151" height="147" rx="7" fill="#003B73"/><rect x="72" y="36" width="137" height="133" rx="3" fill="white"/><rect x="114" y="23" width="53" height="15" rx="4" fill="#00529B"/><path fill="#00529B" d="m86 52 8-8 8 8-8 8z"/><text x="109" y="57" font-family="Arial" font-size="11" font-weight="bold" fill="#003B73">CLUSTER EXAM</text><path stroke="#00529B" d="M86 66h108"/><text x="88" y="84" fill="#003B73" font-family="Arial" font-size="8">01</text><circle cx="116" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="81" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="158" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="101" fill="#003B73" font-family="Arial" font-size="8">02</text><circle cx="116" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="98" r="2.4" fill="#00529B" stroke="#00529B"/><text x="88" y="118" fill="#003B73" font-family="Arial" font-size="8">03</text><circle cx="116" cy="115" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="137" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="135" fill="#003B73" font-family="Arial" font-size="8">04</text><circle cx="116" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="132" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="179" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="152" fill="#003B73" font-family="Arial" font-size="8">05</text><circle cx="116" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="149" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="158" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/></g><g transform="translate(239 45)"><path d="M10 14H-4q0 29 28 29m40-29h14q0 29-28 29" fill="none" stroke="#00529B" stroke-width="6"/><path fill="#00529B" d="M8 6h58l-5 28q-4 19-20 22v18l13 5v5H20v-5l13-5V56Q16 53 12 34z"/><path fill="white" d="m37 16 12 12-12 12-12-12z"/><path fill="#003B73" d="M15 84h44v10H15z"/></g><g transform="translate(197 151) rotate(22)"><rect x="-3" y="-32" width="6" height="58" fill="#00529B"/><path d="m-3 26 3 8 3-8" fill="#003B73"/></g></svg></div></div><div><div id="roleChoices"><h2>Get started</h2><div id="roleCards"><button class="role-card" data-mode="signup"><span class="deca-thumbnail" aria-hidden="true" data-photo=""><svg viewBox="0 0 64 64"><path fill="#00529B" d="M0 64V22l20-9 12 4 12-4 20 9v42z"/><path fill="white" d="m20 13 12 4 12-4-12 40z"/><path fill="#003B73" d="m32 18 4 5-2 4 3 12-5 14-5-14 3-12-2-4z"/><path fill="#E8F1FA" d="m18 14 14 39-18-22 6-2-7-7zm28 0-14 39 18-22-6-2 7-7z"/><path fill="white" d="m47 35 5 5-5 5-5-5z"/></svg></span><span><strong>Competitor (New Account)</strong><small>Create an account with an invite access code</small></span><span class="role-arrow" aria-hidden="true">›</span></button>
@@ -323,7 +326,7 @@ dialog {scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 <p id="focusEmpty" hidden>No missed questions. Turn off “Missed only” to review the full exam.</p>
 <div class="focus-layout"><aside id="questionRail" aria-label="Questions"><strong>Questions</strong><div id="questionRows"></div></aside><article id="focusCard" class="focus-card" tabindex="0" aria-label="Current question">
 <div class="row"><button id="focusStar" class="focus-flag" aria-pressed="false">Star <kbd aria-hidden="true">S</kbd></button><button id="focusGuess" class="focus-flag" aria-pressed="false">Guess <kbd aria-hidden="true">G</kbd></button><span id="focusAnswerStatus" class="hint"></span></div>
-<h2 id="focusStem"></h2><kbd aria-hidden="true">A–D</kbd><div id="focusOptions" class="focus-options"></div>
+<button id="clearHighlights" hidden>Clear question highlights</button><h2 id="focusStem" data-highlight-field="stem"></h2><kbd aria-hidden="true">A–D</kbd><div id="focusOptions" class="focus-options"></div>
 
 <section id="focusReview" hidden><div id="focusReviewed"></div><h3 id="focusVerdict"></h3><h3>Official rationale</h3><p id="focusRationale" class="source-block"></p><div id="focusChat"></div></section>
 <div class="focus-nav"><button id="focusPrev">Previous <kbd aria-hidden="true">←</kbd></button><button id="spotButton" aria-controls="spotFeedback">Check</button><button id="focusSubmit" class="primary">Submit / Grade Exam</button><button id="focusNext">Next <kbd aria-hidden="true">→</kbd></button></div><div id="spotFeedback" role="status"></div>
@@ -615,7 +618,42 @@ function renderQuestionRows(ids){
  });
 }
 $('questionRows').onclick=e=>{const row=e.target.closest('button');if(row){active=Number(row.dataset.index);renderFocus();$('focusCard').focus({preventScroll:true});}};
-function renderFocus(){resetSpotCheck();
+let highlightGesture=null;
+function paintHighlights(){
+ const question=state.highlights?.[active]||{};
+ for(const field of $('focusCard').querySelectorAll('[data-highlight-field]')){
+  const text=field.textContent,ranges=question[field.dataset.highlightField]||[];
+  let cursor=0;field.replaceChildren();
+  for(const [start,end] of ranges){
+   if(start<cursor||end>text.length||start>=end)continue;
+   const mark=document.createElement('mark');mark.textContent=text.slice(start,end);
+   field.append(text.slice(cursor,start),mark);cursor=end;
+  }
+  field.append(text.slice(cursor));
+ }
+ $('clearHighlights').hidden=state.graded||!Object.keys(question).length;
+}
+function captureHighlight(){
+ if(state.graded||viewMode!=='focus'||$('examWorkspace').hidden||document.querySelector('dialog[open]'))return;
+ const sel=getSelection(),range=sel.rangeCount&&sel.getRangeAt(0);
+ const node=range&&range.commonAncestorContainer;
+ const field=node&&(node.nodeType===1?node:node.parentElement)?.closest('[data-highlight-field]');
+ if(!field||!range.toString().trim()){
+  if(highlightGesture){highlightGesture=null;paintHighlights();}
+  return;
+ }
+ const key=field.dataset.highlightField;
+ const prefix=range.cloneRange();prefix.selectNodeContents(field);prefix.setEnd(range.startContainer,range.startOffset);
+ const start=prefix.toString().length,end=start+range.toString().length;
+ if(!highlightGesture||highlightGesture.field!==field)highlightGesture={field,base:state.highlights?.[active]?.[key]||[]};
+ const sorted=[...highlightGesture.base,[start,end]].sort((a,b)=>a[0]-b[0]),merged=[];
+ for(const [lo,hi] of sorted){const last=merged.at(-1);if(last&&lo<=last[1])last[1]=Math.max(last[1],hi);else merged.push([lo,hi]);}
+ const all=state.highlights??={};(all[active]??={})[key]=merged;
+ $('clearHighlights').hidden=false;persist();
+}
+document.addEventListener('selectionchange',captureHighlight);
+$('clearHighlights').onclick=()=>{highlightGesture=null;getSelection().removeAllRanges();delete state.highlights[active];persist();paintHighlights();};
+function renderFocus(){highlightGesture=null;$('selectionCard').hidden=true;resetSpotCheck();
  const analytics=viewMode==='analytics';$('examWorkspace').classList.toggle('analytics-on',analytics);$('analyticsPanel').hidden=!analytics;$('analyticsMode').setAttribute('aria-pressed',analytics);if(analytics)drawAnalytics().catch(()=>{$('analyticsPanel').textContent='Unable to read saved attempts. Reopen Analytics to retry.';});
  document.body.classList.toggle('focus-on',viewMode==='focus');$('focusPanel').hidden=viewMode!=='focus';$('grid').hidden=viewMode==='focus';
  $('gridMode').setAttribute('aria-pressed',viewMode==='grid');$('focusMode').setAttribute('aria-pressed',viewMode==='focus');$('modeStatus').textContent=state.graded?'Review Mode · Locked':'';$('modeStatus').hidden=!state.graded;
@@ -636,7 +674,7 @@ function renderFocus(){resetSpotCheck();
  $('focusStar').setAttribute('aria-pressed',state.stars[i]);$('focusGuess').setAttribute('aria-pressed',state.guesses[i]);$('focusGuess').disabled=state.graded;
  $('focusAnswerStatus').textContent=picked?'Marked: '+picked:'Unanswered';
  $('focusOptions').replaceChildren();
- for(const a of LETTERS){const b=document.createElement('button');b.className='focus-choice'+(picked===a?' selected':'')+(checked&&state.key[i]===a?' right':'')+(checked&&picked===a&&a!==state.key[i]?' wrong':'');b.setAttribute('aria-disabled',String(!!state.graded));b.setAttribute('aria-pressed',picked===a);b.dataset.choice=a;const letter=document.createElement('span'),text=document.createElement('span');letter.className='focus-letter';letter.textContent=a;text.textContent=(q?.options[a]||'Option text not extracted')+(picked===a?' · Your pick':'')+(checked&&state.key[i]===a?' · Correct':'');b.append(letter,text);b.onclick=()=>{if(!state.graded&&!getSelection().toString().trim())choose(i,a,false);};const row=document.createElement('div');row.className='focus-answer-row';row.append(b);
+ for(const a of LETTERS){const b=document.createElement('button');b.className='focus-choice'+(picked===a?' selected':'')+(checked&&state.key[i]===a?' right':'')+(checked&&picked===a&&a!==state.key[i]?' wrong':'');b.setAttribute('aria-disabled',String(!!state.graded));b.setAttribute('aria-pressed',picked===a);b.dataset.choice=a;const letter=document.createElement('span'),text=document.createElement('span');letter.className='focus-letter';letter.textContent=a;text.dataset.highlightField=a;text.textContent=(q?.options[a]||'Option text not extracted')+(picked===a?' · Your pick':'')+(checked&&state.key[i]===a?' · Correct':'');b.append(letter,text);b.onclick=()=>{if(!state.graded&&!getSelection().toString().trim())choose(i,a,false);};const row=document.createElement('div');row.className='focus-answer-row';row.append(b);
  if(!state.graded){
   const crossed=state.eliminated?.[i]?.includes(a)||false;
   text.classList.toggle('crossed-answer',crossed);
@@ -653,7 +691,7 @@ function renderFocus(){resetSpotCheck();
   row.append(toggle);
  }
  $('focusOptions').append(row);}
- $('focusPrev').disabled=ids.indexOf(i)<=0;$('focusNext').disabled=ids.indexOf(i)>=ids.length-1;
+ paintHighlights();$('focusPrev').disabled=ids.indexOf(i)<=0;$('focusNext').disabled=ids.indexOf(i)>=ids.length-1;
  $('focusSubmit').disabled=state.graded||pdfLoading;$('focusSubmit').textContent=state.graded?'Review Mode':'Submit / Grade Exam';
  $('focusReview').hidden=!state.graded;
  if(state.graded){
@@ -962,7 +1000,7 @@ function readFlashcards(){return JSON.parse(localStorage.getItem(workspace+flash
   $('cardProgress').max=order.length||1;$('cardProgress').value=c?pos+1:0;
   $('studioStage').hidden=$('studyControls').hidden=!c;
   $('cardNew').textContent=all.length?'+ New Card':'Create First Flashcard';$('deckEmpty').hidden=!!c;$('listSection').hidden=!all.length;
-  $('deckEmpty').textContent=all.length?'No cards in this filter. Choose All Cards to keep studying.':'No flashcards yet. Highlight a term in Focus Mode or a Grid Sheet question’s Explain dialog and tap Add to Flashcards. Tap a dimmed definition to edit it, or tap below the dotted line to write your own. You can also choose + New Card.';
+  $('deckEmpty').textContent=all.length?'No cards in this filter. Choose All Cards to keep studying.':'No flashcards yet. After grading, highlight a term in Focus Mode or a Grid Sheet question’s Explain dialog and tap Add to Flashcards. Tap a dimmed definition to edit it, or tap below the dotted line to write your own. You can also choose + New Card.';
   $('cardShuffle').disabled=!shuffled&&order.length<2;$('cardShuffle').setAttribute('aria-pressed',String(shuffled));
   $('cardPrev').disabled=$('cardNext').disabled=order.length<2;
   $('cardFace').classList.toggle('turned',back);
@@ -1025,7 +1063,7 @@ function readFlashcards(){return JSON.parse(localStorage.getItem(workspace+flash
    const button=document.createElement('button');
    button.textContent=a+'. '+(item.options[a]||'Option text unavailable');
    button.disabled=!!picked;button.classList.toggle('drill-picked',picked===a);
-   button.onclick=()=>{picks.set(item.id,a);showDrill();};$('drillChoices').append(button);
+   button.onclick=()=>{if(getSelection().toString().trim())return;picks.set(item.id,a);showDrill();};$('drillChoices').append(button);
   }
   if(picked)$('drillAnswer').textContent=[picked===item.key?'Correct.':'You chose '+picked+'. Correct answer: '+item.key+'.',item.why].filter(Boolean).join(' ');
  }
@@ -1152,26 +1190,26 @@ function readFlashcards(){return JSON.parse(localStorage.getItem(workspace+flash
  };
  $('copyTerms').onclick=async()=>{try{await navigator.clipboard.writeText(report.terms.join('\n'));$('patternStatus').textContent='Suggested terms copied.';}catch{$('patternStatus').textContent='Select the suggested terms below the report to copy them.';}};
 
- const regions='#focusStem,#focusOptions .focus-choice,#focusRationale,#questionText,#questionOptions .option,#rationale';
+ const regions='#drillStem,#drillAnswer,#drillChoices button,#focusStem,#focusOptions .focus-choice,#focusRationale,#questionText,#questionOptions .option,#rationale';
  const glossary={'opportunity cost':'The value of the next-best alternative given up when making a choice.','target market':'The specific group of customers a business aims to reach.','revenue':'Income earned from selling goods or services.'};
- function suggest(term,i){
-  const q=pdfExam?.questions?.[i+1],why=state.explanations?.[i+1]||pdfExam?.rationales?.[i+1]||'';
+ function suggest(term,i,item){
+  const q=item||pdfExam?.questions?.[i+1],why=item?(item.why||''):(state.explanations?.[i+1]||pdfExam?.rationales?.[i+1]||'');
   const lower=term.toLowerCase(),sentences=t=>String(t||'').match(/[^.!?]+(?:[.!?]+|$)/g)?.map(v=>v.trim())||[];
   return sentences(why).find(v=>v.toLowerCase().includes(lower)&&v.toLowerCase()!==lower)||glossary[lower]||sentences(q?.stem).find(v=>v.toLowerCase().includes(lower)&&!v.endsWith('?')&&v.toLowerCase()!==lower)||'';
  }
  function track(){
-  if(editor.open||study.open||$('examWorkspace').hidden){popup.hidden=true;return;}
+  if(editor.open||$('examWorkspace').hidden){popup.hidden=true;return;}
   const sel=getSelection(),term=sel.toString().trim();
   if(!term||!sel.rangeCount){popup.hidden=true;return;}
   const range=sel.getRangeAt(0),node=range.commonAncestorContainer,region=(node.nodeType===1?node:node.parentElement)?.closest(regions);
-  if(!region){popup.hidden=true;return;}
+  if(!region||(!study.open&&!region.closest('#reviewDialog')&&!state.graded)){selection=null;popup.hidden=true;return;}
   const i=region.closest('#reviewDialog')?reviewIndex:active,r=range.getBoundingClientRect();
-  selection={term,i};const parent=region.closest('dialog')||document.body;if(popup.parentNode!==parent)parent.append(popup);
+  selection={term,i,item:study.open?questions[qi]:null};const parent=region.closest('dialog')||document.body;if(popup.parentNode!==parent)parent.append(popup);
   popup.hidden=false;popup.style.left=Math.max(6,Math.min(innerWidth-popup.offsetWidth-6,r.left))+'px';
   popup.style.top=Math.max(6,Math.min(innerHeight-popup.offsetHeight-6,r.top>popup.offsetHeight+8?r.top-popup.offsetHeight-6:r.bottom+6))+'px';
  }
  document.addEventListener('selectionchange',track);document.addEventListener('scroll',()=>{if(!popup.hidden)track();},true);
- popup.onpointerdown=e=>e.preventDefault();popup.onclick=()=>{if(!selection)return;const {term,i}=selection;popup.hidden=true;getSelection().removeAllRanges();edit(null,term,suggest(term,i),(state.title||pdfExam?.name||'Untitled exam')+' · Q'+(i+1));};
+ popup.onpointerdown=e=>e.preventDefault();popup.onclick=()=>{if(!selection)return;const {term,i,item}=selection;popup.hidden=true;getSelection().removeAllRanges();edit(null,term,suggest(term,i,item),item?.source||(state.title||pdfExam?.name||'Untitled exam')+' · Q'+(i+1));};
 })();
 const savePattern=/^deca-practice-(\d{13})-[a-f0-9-]+\.json$/;
 let accountUser=null;
@@ -1296,7 +1334,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
 <div id="tourLayer" hidden><svg id="tourShade" aria-hidden="true"><path id="tourMask" fill="rgba(0,54,102,.48)" fill-rule="evenodd" style="pointer-events:visiblePainted"/><g id="tourExtra"></g><rect id="tourRing" fill="none" stroke="#00529B" stroke-width="2" rx="10"/></svg><section id="tourCard" role="dialog" aria-labelledby="tourTitle" tabindex="-1"><span id="tourStep"></span><h2 id="tourTitle"></h2><p id="tourBody"></p><strong id="tourExample" hidden>Selected term → Add to Flashcards</strong><p id="tourTip"></p><footer><button id="tourSkip">Skip Tour</button><button id="tourBack">Back</button><button id="tourNext" class="primary"></button></footer></section></div><div id="tourToast" role="status" hidden></div>
 <script>
 (()=>{
- const steps=[["Welcome to Your DECA Exam Workspace","Built specifically for DECA cluster exam prep. Practice real 100-question PDFs, flag tricky items while testing, build zero-quota flashcards from official rationales, and track your score climb toward ICDC.","Everything saves automatically to your device and syncs to your account when online."],["Start Here: Focus Mode","Focus Mode is your main exam environment. It presents one question at a time without distractions so you can read carefully, eliminate distractors, and simulate real competition pacing.","Desktop shortcuts: Press A–D (or 1–4) to pick an answer, and ← / → arrow keys to move between questions."],["Flag Unsure Items with Star & Guess","Not 100% sure on a question? Mark it with Star to revisit before grading, or tag it as a Guess so you can separate lucky guesses from true mastery later.","Press S to Star or G to mark Guess without lifting your hands from the keyboard."],["Scan & Jump Fast with Grid Sheet","Need a bird's-eye view of all 100 questions? Switch to Grid Sheet anytime to spot unanswered blanks, see color-coded Missed, Starred, and Guessed items at a glance, and click any number to jump straight there.","Before submitting your exam, check Grid Sheet to make sure zero bubbles were left blank."],["Load Exams, Rename Titles & Switch Fast","Upload any DECA cluster exam PDF—if the answer key and rationales are at the back of the PDF, they are extracted automatically. You can rename any exam title directly in the box, and switch between your saved exams anytime using the Exams ▾ menu.","Use the Exams menu to switch between your uploaded PDFs."],["Train Under Real DECA Time Limits","Simulate official conference timing with one-click presets like 75 min · ICDC or enter a custom duration for quick 25-question drills. Pause anytime if you're studying untimed.","Aim to finish 100 questions with 10 minutes left to review your Starred and Guessed bubbles."],["Grade Your Sheet to Unlock Review Mode","When you finish answering, click Grade Exam to score your responses. Grading unlocks Review Mode, revealing the correct answers and official DECA rationales right inside Focus Mode and Grid Sheet.","Filter by \"Missed only\" after grading to walk through every mistake with its official rationale."],["Turn Tricky Terms into Flashcards Instantly","Highlight any business term or phrase in Focus Mode or an Explain dialog and tap \"Add to Flashcards.\" Our zero-quota local glossary automatically checks the exam text for a definition.","When a suggestion appears above the dotted line, tap it to tweak the wording—or click below the dotted line to clear it and write your own."],["Drill Weak Spots in the Review Hub","Click Review anytime to open two study modes in one place: flip through your personal Flashcards deck (sorting cards into Still Learning or Know), or re-drill Missed, Starred, and Guessed multiple-choice questions.","In Flashcards, press Spacebar to flip and 1 or 2 to sort cards rapidly."],["Spot Patterns with On-Demand Analysis","Click Analysis whenever you want a deep-dive diagnostic of your Missed, Starred, and Guessed questions. Nothing runs automatically—you click \"Run Pattern Analysis\" only when you're ready, identifying DECA Performance Indicator gaps and trap patterns.","Your report is cached locally so reopening Analysis never re-spends usage unless you flag new questions and click Re-analyze."],["Measure Progress Over Time","Open the Analytics tab for instant, zero-AI charts showing your score progression by date taken and accuracy across Q1–25, Q26–50, Q51–75, and Q76–100. Use Score History anytime to inspect or resume past test checkpoints.","Watch your Q76–100 accuracy—building late-exam stamina is one of the fastest ways to place at SCDC and ICDC."]];
+ const steps=[["Welcome to Your DECA Exam Workspace","Built specifically for DECA cluster exam prep. Practice real 100-question PDFs, flag tricky items while testing, build zero-quota flashcards from official rationales, and track your score climb toward ICDC.","Everything saves automatically to your device and syncs to your account when online."],["Start Here: Focus Mode","Focus Mode is your main exam environment. It presents one question at a time without distractions so you can read carefully, eliminate distractors, and simulate real competition pacing.","Desktop shortcuts: Press A–D (or 1–4) to pick an answer, and ← / → arrow keys to move between questions."],["Flag Unsure Items with Star & Guess","Not 100% sure on a question? Mark it with Star to revisit before grading, or tag it as a Guess so you can separate lucky guesses from true mastery later.","Press S to Star or G to mark Guess without lifting your hands from the keyboard."],["Scan & Jump Fast with Grid Sheet","Need a bird's-eye view of all 100 questions? Switch to Grid Sheet anytime to spot unanswered blanks, see color-coded Missed, Starred, and Guessed items at a glance, and click any number to jump straight there.","Before submitting your exam, check Grid Sheet to make sure zero bubbles were left blank."],["Load Exams, Rename Titles & Switch Fast","Upload any DECA cluster exam PDF—if the answer key and rationales are at the back of the PDF, they are extracted automatically. You can rename any exam title directly in the box, and switch between your saved exams anytime using the Exams ▾ menu.","Use the Exams menu to switch between your uploaded PDFs."],["Train Under Real DECA Time Limits","Simulate official conference timing with one-click presets like 75 min · ICDC or enter a custom duration for quick 25-question drills. Pause anytime if you're studying untimed.","Aim to finish 100 questions with 10 minutes left to review your Starred and Guessed bubbles."],["Grade Your Sheet to Unlock Review Mode","When you finish answering, click Grade Exam to score your responses. Grading unlocks Review Mode, revealing the correct answers and official DECA rationales right inside Focus Mode and Grid Sheet.","Filter by \"Missed only\" after grading to walk through every mistake with its official rationale."],["Turn Tricky Terms into Flashcards Instantly","After grading, highlight a business term in Focus Mode or an Explain dialog and tap \"Add to Flashcards.\" Our zero-quota local glossary automatically checks the exam text for a definition.","When a suggestion appears above the dotted line, tap it to tweak the wording—or click below the dotted line to clear it and write your own."],["Drill Weak Spots in the Review Hub","Click Review anytime to open two study modes in one place: flip through your personal Flashcards deck (sorting cards into Still Learning or Know), or re-drill Missed, Starred, and Guessed multiple-choice questions.","In Flashcards, press Spacebar to flip and 1 or 2 to sort cards rapidly."],["Spot Patterns with On-Demand Analysis","Click Analysis whenever you want a deep-dive diagnostic of your Missed, Starred, and Guessed questions. Nothing runs automatically—you click \"Run Pattern Analysis\" only when you're ready, identifying DECA Performance Indicator gaps and trap patterns.","Your report is cached locally so reopening Analysis never re-spends usage unless you flag new questions and click Re-analyze."],["Measure Progress Over Time","Open the Analytics tab for instant, zero-AI charts showing your score progression by date taken and accuracy across Q1–25, Q26–50, Q51–75, and Q76–100. Use Score History anytime to inspect or resume past test checkpoints.","Watch your Q76–100 accuracy—building late-exam stamina is one of the fastest ways to place at SCDC and ICDC."]];
  const targets=['','#focusCard','#focusCard .row','#grid .card','.exam-selector','.toolbar','#focusSubmit','#focusStem','#reviewOpen','#analysisOpen','#analyticsMode'];
  const layer=$('tourLayer'),card=$('tourCard'),space=$('examWorkspace'),doneKey='deca-tutorial-'+accountOwner;
  let step=0,target,frame=0,delay;
