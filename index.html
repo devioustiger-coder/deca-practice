@@ -301,6 +301,15 @@ dialog {scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 </style><style>
 #focusCard mark,#focusCard [data-highlight-field]::selection,#focusCard mark::selection{background:#D6E8FA;color:#003666}
 #clearHighlights{margin-top:8px;min-height:44px;color:#00529b}#drillChoices button{user-select:text;-webkit-user-select:text}
+</style><style>::highlight(exam-yellow){background-color:#FFE992;color:#003666}
+#focusCard mark[data-annotation=yellow],#annotationMenu [data-style=yellow]{background:#FFE992;color:#003666;}
+::highlight(exam-blue){background-color:#D6E8FA;color:#003666}
+#focusCard mark[data-annotation=blue],#annotationMenu [data-style=blue]{background:#D6E8FA;color:#003666;}
+::highlight(exam-pink){background-color:#FFD5E7;color:#003666}
+#focusCard mark[data-annotation=pink],#annotationMenu [data-style=pink]{background:#FFD5E7;color:#003666;}
+::highlight(exam-underline){text-decoration:underline 2px #003666;background-color:#fff;color:#003666}
+#focusCard mark[data-annotation=underline],#annotationMenu [data-style=underline]{background:#fff;color:#003666;text-decoration:underline}
+#annotationMenu{position:fixed;z-index:45;display:flex;flex-wrap:wrap;gap:3px;padding:4px;border:1px solid #c5dcf0;border-radius:10px;background:white;max-width:calc(100vw - 12px);box-shadow:0 4px 16px #00366622}#annotationMenu[hidden]{display:none}#annotationMenu button{min-height:44px;padding:5px 8px}#annotationList button{overflow-wrap:anywhere;max-width:100%}#annotationTools summary{cursor:pointer}
 </style></head><body><section id="gate" aria-labelledby="gateTitle"><aside id="announcement"><span aria-hidden="true">ⓘ</span><span><button data-mode="login">Log in</button> or <button data-mode="signup">Sign up</button> to sync your exam scores across devices. Built for DECA competitors.</span><button id="dismissBanner" aria-label="Dismiss announcement">×</button></aside>
 <header class="landing-nav"><div class="landing-nav-inner"><div class="discovery"><details id="clusters"><summary>Clusters ▾</summary><div class="cluster-menu"><button data-mode="login" data-context="Finance">Finance</button><button data-mode="login" data-context="Hospitality">Hospitality</button><button data-mode="login" data-context="Marketing">Marketing</button><button data-mode="login" data-context="Business Administration">Business Administration</button></div></details><div class="search-wrap"><span aria-hidden="true">⚲</span><input id="examSearch" type="search" aria-label="Search exams or modes" placeholder="Search exams or modes"><div id="searchMatches" class="cluster-menu" hidden></div></div></div><div class="landing-brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#00529B" d="M16 0 32 16 16 32 0 16z"/><path fill="none" stroke="white" stroke-width="2.4" d="m9 17 7-8 7 8-7 7z"/></svg>DECA Prep</div><div id="landingLinks"><button class="plain" id="practiceJump">Account Options</button><button class="plain" data-mode="login">Log in</button><button class="solid" data-mode="signup">Sign up</button></div></div></header>
 <div class="landing-hero"><div class="landing-intro"><h1 id="gateTitle">Turn big DECA goals into <em>real results.</em></h1><p>Practice with timed 100-question bubble sheets, single-question Focus Mode, and instant PDF rationales—synced across every device you study on.</p><div class="competition-scene"><svg aria-hidden="true" viewBox="0 0 380 204"><path fill="#E8F1FA" d="m0 187 189-66 188 35-178 46z"/><g transform="rotate(-9 143 105)"><rect x="65" y="29" width="151" height="147" rx="7" fill="#003B73"/><rect x="72" y="36" width="137" height="133" rx="3" fill="white"/><rect x="114" y="23" width="53" height="15" rx="4" fill="#00529B"/><path fill="#00529B" d="m86 52 8-8 8 8-8 8z"/><text x="109" y="57" font-family="Arial" font-size="11" font-weight="bold" fill="#003B73">CLUSTER EXAM</text><path stroke="#00529B" d="M86 66h108"/><text x="88" y="84" fill="#003B73" font-family="Arial" font-size="8">01</text><circle cx="116" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="81" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="158" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="81" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="101" fill="#003B73" font-family="Arial" font-size="8">02</text><circle cx="116" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="98" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="98" r="2.4" fill="#00529B" stroke="#00529B"/><text x="88" y="118" fill="#003B73" font-family="Arial" font-size="8">03</text><circle cx="116" cy="115" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="137" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="115" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="135" fill="#003B73" font-family="Arial" font-size="8">04</text><circle cx="116" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="158" cy="132" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="179" cy="132" r="2.4" fill="#FFFFFF" stroke="#00529B"/><text x="88" y="152" fill="#003B73" font-family="Arial" font-size="8">05</text><circle cx="116" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="137" cy="149" r="2.4" fill="#00529B" stroke="#00529B"/><circle cx="158" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/><circle cx="179" cy="149" r="2.4" fill="#FFFFFF" stroke="#00529B"/></g><g transform="translate(239 45)"><path d="M10 14H-4q0 29 28 29m40-29h14q0 29-28 29" fill="none" stroke="#00529B" stroke-width="6"/><path fill="#00529B" d="M8 6h58l-5 28q-4 19-20 22v18l13 5v5H20v-5l13-5V56Q16 53 12 34z"/><path fill="white" d="m37 16 12 12-12 12-12-12z"/><path fill="#003B73" d="M15 84h44v10H15z"/></g><g transform="translate(197 151) rotate(22)"><rect x="-3" y="-32" width="6" height="58" fill="#00529B"/><path d="m-3 26 3 8 3-8" fill="#003B73"/></g></svg></div></div><div><div id="roleChoices"><h2>Get started</h2><div id="roleCards"><button class="role-card" data-mode="signup"><span class="deca-thumbnail" aria-hidden="true" data-photo=""><svg viewBox="0 0 64 64"><path fill="#00529B" d="M0 64V22l20-9 12 4 12-4 20 9v42z"/><path fill="white" d="m20 13 12 4 12-4-12 40z"/><path fill="#003B73" d="m32 18 4 5-2 4 3 12-5 14-5-14 3-12-2-4z"/><path fill="#E8F1FA" d="m18 14 14 39-18-22 6-2-7-7zm28 0-14 39 18-22-6-2 7-7z"/><path fill="white" d="m47 35 5 5-5 5-5-5z"/></svg></span><span><strong>Competitor (New Account)</strong><small>Create an account with an invite access code</small></span><span class="role-arrow" aria-hidden="true">›</span></button>
@@ -326,7 +335,7 @@ dialog {scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 <p id="focusEmpty" hidden>No missed questions. Turn off “Missed only” to review the full exam.</p>
 <div class="focus-layout"><aside id="questionRail" aria-label="Questions"><strong>Questions</strong><div id="questionRows"></div></aside><article id="focusCard" class="focus-card" tabindex="0" aria-label="Current question">
 <div class="row"><button id="focusStar" class="focus-flag" aria-pressed="false">Star <kbd aria-hidden="true">S</kbd></button><button id="focusGuess" class="focus-flag" aria-pressed="false">Guess <kbd aria-hidden="true">G</kbd></button><span id="focusAnswerStatus" class="hint"></span></div>
-<button id="clearHighlights" hidden>Clear question highlights</button><h2 id="focusStem" data-highlight-field="stem"></h2><kbd aria-hidden="true">A–D</kbd><div id="focusOptions" class="focus-options"></div>
+<details id="annotationTools" hidden><summary>Edit highlights</summary><div id="annotationList"></div></details><h2 id="focusStem" data-highlight-field="stem"></h2><kbd aria-hidden="true">A–D</kbd><div id="focusOptions" class="focus-options"></div>
 
 <section id="focusReview" hidden><div id="focusReviewed"></div><h3 id="focusVerdict"></h3><h3>Official rationale</h3><p id="focusRationale" class="source-block"></p><div id="focusChat"></div></section>
 <div class="focus-nav"><button id="focusPrev">Previous <kbd aria-hidden="true">←</kbd></button><button id="spotButton" aria-controls="spotFeedback">Check</button><button id="focusSubmit" class="primary">Submit / Grade Exam</button><button id="focusNext">Next <kbd aria-hidden="true">→</kbd></button></div><div id="spotFeedback" role="status"></div>
@@ -363,7 +372,7 @@ dialog {scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 <div id="questionsView" hidden><div id="questionFilters" class="row" role="group" aria-label="Include questions matching any selected filter"><button data-flag="missed" aria-pressed="true">Missed</button><button data-flag="stars" aria-pressed="false">Starred</button><button data-flag="guesses" aria-pressed="false">Guessed</button></div><p id="questionCount" role="status"></p><p id="questionSource" class="hint"></p><h3 id="drillStem"></h3><div id="drillChoices"></div><p id="drillAnswer" role="status"></p><div class="row"><button id="drillPrev">Previous</button><button id="drillNext">Next</button><button id="drillRestart" hidden>Practice again</button></div></div>
 <p id="studyMessage" role="status"></p></dialog>
 <dialog id="cardEditor" aria-labelledby="editorTitle"><div class="dialog-head"><h2 id="editorTitle">Add flashcard</h2><button data-close aria-label="Close editor">×</button></div><form id="vocabForm"><label>Front (Term)<textarea id="termField" required></textarea></label><div class="definition-label"><label for="definitionField">Back (Definition)</label><button type="button" id="restoreDefinition" hidden>Restore suggestion</button></div><div id="definitionBox"><div id="splitDefinition" hidden><button type="button" id="adoptDefinition"><small>Suggested definition · Tap to adopt &amp; edit</small><span id="suggestionText"></span></button><button type="button" id="customDefinition">Click here to clear suggestion and write your own...</button></div><textarea id="definitionField" required></textarea></div><p id="editorError" role="status"></p><button class="primary">Save Card</button></form></dialog>
-<button id="selectionCard" class="primary" hidden>Add to Flashcards</button>
+<div id="annotationMenu" role="group" aria-label="Text annotation" hidden><button type="button" data-style="yellow">Yellow</button><button type="button" data-style="blue">Blue</button><button type="button" data-style="pink">Pink</button><button type="button" data-style="underline">Underline</button><button type="button" data-style="remove">Remove</button></div><button id="selectionCard" class="primary" hidden>Add to Flashcards</button>
 <script id="puterSdk" src="https://js.puter.com/v2/" async></script>
 <script>
 'use strict';
@@ -618,42 +627,107 @@ function renderQuestionRows(ids){
  });
 }
 $('questionRows').onclick=e=>{const row=e.target.closest('button');if(row){active=Number(row.dataset.index);renderFocus();$('focusCard').focus({preventScroll:true});}};
-let highlightGesture=null;
-function paintHighlights(){
- const question=state.highlights?.[active]||{};
- for(const field of $('focusCard').querySelectorAll('[data-highlight-field]')){
-  const text=field.textContent,ranges=question[field.dataset.highlightField]||[];
-  let cursor=0;field.replaceChildren();
-  for(const [start,end] of ranges){
-   if(start<cursor||end>text.length||start>=end)continue;
-   const mark=document.createElement('mark');mark.textContent=text.slice(start,end);
-   field.append(text.slice(cursor,start),mark);cursor=end;
+
+const passageStore={
+ read(id){const [attempt,q,field]=id.split('/');if(attempt!==state.attemptId)return [];
+  return (state.highlights?.[q]?.[field]||[]).map(h=>Array.isArray(h)?{id:id+'-'+h[0],passageId:id,start:h[0],end:h[1],color:'blue',type:'highlight'}:h);},
+ write(id,items){const [attempt,q,field]=id.split('/');if(attempt!==state.attemptId)return;
+  const fields=(state.highlights??={})[q]??={};fields[field]=items;persist();}
+};
+function useHighlights(passageId,storage=passageStore){
+ const getHighlights=()=>storage.read(passageId);
+ function replace(start,end,style,id=crypto.randomUUID()){
+  const next=[];
+  for(const h of getHighlights()){
+   if(h.end<=start||h.start>=end){next.push({...h});continue;}
+   if(h.start<start)next.push({...h,end:start});
+   if(h.end>end)next.push({...h,start:end,id:h.start<start?crypto.randomUUID():h.id});
   }
-  field.append(text.slice(cursor));
+  if(style)next.push({id,passageId,start,end,color:style==='underline'?'navy':style,type:style==='underline'?'underline':'highlight'});
+  const merged=[];
+  for(const h of next.sort((a,b)=>a.start-b.start)){const last=merged.at(-1);
+   if(last&&last.end===h.start&&last.color===h.color&&last.type===h.type)last.end=h.end;else merged.push(h);
+  }
+  storage.write(passageId,merged);
  }
- $('clearHighlights').hidden=state.graded||!Object.keys(question).length;
+ return {getHighlights,addHighlight:replace,removeHighlight:(start,end)=>replace(start,end,null),
+  updateColor:(id,style)=>{const h=getHighlights().find(x=>x.id===id);if(h)replace(h.start,h.end,style,id);}};
 }
-function captureHighlight(){
+const annotationStyles=['yellow','blue','pink','underline'];
+const nativeMarks=!!window.CSS?.highlights&&!!window.Highlight;
+let pendingAnnotation=null,painted=[];
+function fieldId(field){return state.attemptId+'/'+active+'/'+field.dataset.highlightField;}
+function textNodes(field){const walk=document.createTreeWalker(field,NodeFilter.SHOW_TEXT),nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);return nodes;}
+function annotationRange(field,start,end){
+ const range=document.createRange();let pos=0,started=false;
+ for(const node of textNodes(field)){const limit=pos+node.length;
+  if(!started&&start<limit){range.setStart(node,start-pos);started=true;}
+  if(started&&end<=limit){range.setEnd(node,end-pos);return range;}pos=limit;
+ }
+}
+function hideAnnotationMenu(){pendingAnnotation=null;$('annotationMenu').hidden=true;}
+function openAnnotationMenu(field,start,end,id,rect){
+ if(state.graded||viewMode!=='focus')return;
+ pendingAnnotation={field,start,end,id};const menu=$('annotationMenu');menu.hidden=false;
+ menu.style.left=Math.max(6,Math.min(innerWidth-menu.offsetWidth-6,rect.left))+'px';
+ menu.style.top=Math.max(6,Math.min(innerHeight-menu.offsetHeight-6,rect.top>menu.offsetHeight+8?rect.top-menu.offsetHeight-6:rect.bottom+6))+'px';
+}
+function paintHighlights(){
+ painted=[];const groups=Object.fromEntries(annotationStyles.map(k=>[k,[]]));
+ const list=$('annotationList');list.replaceChildren();
+ for(const field of $('focusCard').querySelectorAll('[data-highlight-field]')){
+  for(const mark of field.querySelectorAll('mark[data-annotation]'))mark.replaceWith(...mark.childNodes);
+  field.normalize();
+  const records=useHighlights(fieldId(field)).getHighlights();
+  for(const h of records){const range=annotationRange(field,h.start,h.end);if(!range)continue;
+   const style=h.type==='underline'?'underline':h.color;if(!groups[style])continue;
+   if(nativeMarks)groups[style].push(range);
+   else{let pos=0;for(const node of textNodes(field)){const limit=pos+node.length,lo=Math.max(0,h.start-pos),hi=Math.min(node.length,h.end-pos);
+    if(lo<hi){const part=node.splitText(lo);part.splitText(hi-lo);const mark=document.createElement('mark');mark.dataset.annotation=style;part.replaceWith(mark);mark.append(part);}pos=limit;}}
+   painted.push({field,h});
+   const b=document.createElement('button');b.textContent=style+' · '+field.textContent.slice(h.start,h.end);
+   b.onclick=()=>{openAnnotationMenu(field,h.start,h.end,h.id,field.getBoundingClientRect());$('annotationMenu').querySelector('button').focus();};list.append(b);
+  }
+ }
+ if(nativeMarks)for(const style of annotationStyles)CSS.highlights.set('exam-'+style,new Highlight(...groups[style]));
+ $('annotationTools').hidden=state.graded||!painted.length;
+}
+function captureAnnotation(){
  if(state.graded||viewMode!=='focus'||$('examWorkspace').hidden||document.querySelector('dialog[open]'))return;
- const sel=getSelection(),range=sel.rangeCount&&sel.getRangeAt(0);
- const node=range&&range.commonAncestorContainer;
- const field=node&&(node.nodeType===1?node:node.parentElement)?.closest('[data-highlight-field]');
- if(!field||!range.toString().trim()){
-  if(highlightGesture){highlightGesture=null;paintHighlights();}
-  return;
- }
- const key=field.dataset.highlightField;
+ const sel=getSelection();if(!sel.rangeCount||sel.isCollapsed)return;
+ const range=sel.getRangeAt(0),node=range.commonAncestorContainer,field=(node.nodeType===1?node:node.parentElement)?.closest('[data-highlight-field]');
+ if(!field){hideAnnotationMenu();return;}
  const prefix=range.cloneRange();prefix.selectNodeContents(field);prefix.setEnd(range.startContainer,range.startOffset);
- const start=prefix.toString().length,end=start+range.toString().length;
- if(!highlightGesture||highlightGesture.field!==field)highlightGesture={field,base:state.highlights?.[active]?.[key]||[]};
- const sorted=[...highlightGesture.base,[start,end]].sort((a,b)=>a[0]-b[0]),merged=[];
- for(const [lo,hi] of sorted){const last=merged.at(-1);if(last&&lo<=last[1])last[1]=Math.max(last[1],hi);else merged.push([lo,hi]);}
- const all=state.highlights??={};(all[active]??={})[key]=merged;
- $('clearHighlights').hidden=false;persist();
+ const raw=range.toString(),trimmed=raw.trim();if(!trimmed){hideAnnotationMenu();return;}
+ const start=prefix.toString().length+raw.length-raw.trimStart().length;
+ openAnnotationMenu(field,start,start+trimmed.length,null,range.getBoundingClientRect());
 }
-document.addEventListener('selectionchange',captureHighlight);
-$('clearHighlights').onclick=()=>{highlightGesture=null;getSelection().removeAllRanges();delete state.highlights[active];persist();paintHighlights();};
-function renderFocus(){highlightGesture=null;$('selectionCard').hidden=true;resetSpotCheck();
+for(const event of ['selectionchange','mouseup','touchend'])document.addEventListener(event,captureAnnotation);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#annotationMenu'))hideAnnotationMenu();});
+$('focusCard').addEventListener('click',e=>{
+ if(state.graded||!getSelection().isCollapsed)return;
+ const field=e.target.closest('[data-highlight-field]');if(!field)return;
+ for(const item of painted){if(item.field!==field)continue;const h=item.h;
+  const range=annotationRange(field,h.start,h.end);
+  if(range&&[...range.getClientRects()].some(r=>e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)){
+   e.preventDefault();e.stopPropagation();openAnnotationMenu(field,h.start,h.end,h.id,range.getBoundingClientRect());return;}
+ }
+},true);
+$('annotationMenu').onpointerdown=e=>e.preventDefault();
+$('annotationMenu').onclick=e=>{
+ const button=e.target.closest('button');if(!button||!pendingAnnotation)return;
+ const {field,start,end,id}=pendingAnnotation,api=useHighlights(fieldId(field)),style=button.dataset.style;
+ if(style==='remove')api.removeHighlight(start,end);else if(id)api.updateColor(id,style);else api.addHighlight(start,end,style);
+ hideAnnotationMenu();getSelection().removeAllRanges();paintHighlights();$('focusCard').focus({preventScroll:true});
+};
+document.addEventListener('keydown',e=>{
+ if(!pendingAnnotation)return;
+ if(e.key==='Escape'){hideAnnotationMenu();$('focusCard').focus({preventScroll:true});e.preventDefault();e.stopImmediatePropagation();}
+ else if(e.key==='Tab'&&!$('annotationMenu').contains(document.activeElement)){e.preventDefault();$('annotationMenu').querySelector('button').focus();}
+ else if($('annotationMenu').contains(document.activeElement))e.stopImmediatePropagation();
+},true);
+
+function renderFocus(){hideAnnotationMenu();$('selectionCard').hidden=true;resetSpotCheck();
  const analytics=viewMode==='analytics';$('examWorkspace').classList.toggle('analytics-on',analytics);$('analyticsPanel').hidden=!analytics;$('analyticsMode').setAttribute('aria-pressed',analytics);if(analytics)drawAnalytics().catch(()=>{$('analyticsPanel').textContent='Unable to read saved attempts. Reopen Analytics to retry.';});
  document.body.classList.toggle('focus-on',viewMode==='focus');$('focusPanel').hidden=viewMode!=='focus';$('grid').hidden=viewMode==='focus';
  $('gridMode').setAttribute('aria-pressed',viewMode==='grid');$('focusMode').setAttribute('aria-pressed',viewMode==='focus');$('modeStatus').textContent=state.graded?'Review Mode · Locked':'';$('modeStatus').hidden=!state.graded;
