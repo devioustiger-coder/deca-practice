@@ -44,6 +44,7 @@
    if(sheet.examId&&snapshot.pdf)data['pdf/'+sheet.examId]??=snapshot.pdf;
   }
   const analysisReport=JSON.parse(localStorage.getItem(workspace+'deca-pattern-report')||'null');
+  if(accountOwner&&localStorage.getItem('deca-tutorial-'+accountOwner)==='true')data['study/has_completed_tutorial']=true;
   if(analysisReport)data['study/report']=analysisReport;
   for(const [id,card] of Object.entries(JSON.parse(localStorage.getItem(workspace+'deca-flashcards')||'{}')))data['flashcard/'+id]=card;
   for(const row of history)data['score/'+row.id]=row;
@@ -53,6 +54,7 @@
   return data;
  }
  async function stage(id,data){
+  if(data['study/has_completed_tutorial']===true)localStorage.setItem('deca-tutorial-'+id,'true');
   const scope='deca-user-'+id+'-'+crypto.randomUUID()+'-',names={},archive={},scores=[],flashcards={};
   for(const [key,value] of Object.entries(data)){
    const [kind,ref]=key.split('/');
