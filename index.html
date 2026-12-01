@@ -317,12 +317,14 @@ dialog {scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media(min-width:768px){
  #focusReview{grid-column:1;contain:size;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 }
-@media(min-width:1100px){
- #examWorkspace.review-layout{max-width:calc(1280px + 2 * var(--gutter))}.review-layout #focusPanel{max-width:1280px}
- .review-layout .focus-layout{grid-template-columns:clamp(320px,26vw,350px) minmax(0,1fr) 225px;gap:16px}
+@media(min-width:1200px){
+ .focus-on #examWorkspace{width:100%;max-width:1560px;padding-inline:clamp(24px,2vw,32px);box-sizing:border-box}
+ .focus-on #focusPanel{width:100%;max-width:none}
+ .focus-layout{grid-template-columns:minmax(0,1fr) 230px;gap:clamp(20px,1.5vw,24px)}
+ .review-layout .focus-layout{grid-template-columns:clamp(360px,32vw,480px) minmax(0,1fr) 230px;gap:clamp(20px,1.5vw,24px)}
  .review-layout #focusReview{grid-row:1}.review-layout #focusCard{grid-column:2}.review-layout #questionRail{grid-column:3}
 }
-@media(min-width:768px) and (max-width:1099px){
+@media(min-width:768px) and (max-width:1199px){
  .review-layout .focus-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
  .review-layout #questionRail{grid-column:1/-1;grid-row:1;padding:8px 10px;contain:none;max-height:none}
  .review-layout #questionRows{display:flex;gap:4px;height:auto;overflow-x:auto;overflow-y:hidden}
@@ -350,8 +352,7 @@ dialog {scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 <div class="timer-row grid-actions"><nav id="filters" class="filters" aria-label="Filter questions"></nav><button id="gradeOpen" class="primary">Grade exam</button></div><div class="sheet-meta"><span id="viewLabel">All questions</span><span class="hint keyboard">A–D answer · S star · G guess · Arrows move</span></div>
 <section id="grid" class="grid" aria-label="Answer sheet"></section>
 <section id="focusPanel" hidden aria-label="Focus Mode">
-<div class="focus-top"><strong id="focusProgress"></strong><div class="row"><span id="focusClock" role="timer"></span><button id="focusStart">Start</button><button id="focusPause">Pause</button><button id="newSheet">Restart timer</button></div></div>
-<div class="row"><button id="focusMissed" aria-pressed="false" hidden>Missed only</button><span id="focusCounts" class="hint"></span></div>
+<div class="focus-top"><div class="row"><strong id="focusProgress"></strong><button id="focusMissed" aria-pressed="false" hidden>Missed only</button><span id="focusCounts" class="hint"></span></div><div class="row"><span id="focusClock" role="timer"></span><button id="focusStart">Start</button><button id="focusPause">Pause</button><button id="newSheet">Restart timer</button></div></div>
 <p id="focusEmpty" hidden>No missed questions. Turn off “Missed only” to review the full exam.</p>
 <div class="focus-layout"><section id="focusReview" aria-label="Explanation and AI tutor" tabindex="0" hidden><h3 id="focusVerdict"></h3><h3>Official rationale</h3><p id="focusRationale" class="source-block"></p><div id="focusChat"></div></section><aside id="questionRail" aria-label="Questions"><strong>Questions</strong><div id="questionRows"></div></aside><article id="focusCard" class="focus-card" tabindex="0" aria-label="Current question">
 <div class="row"><button id="focusStar" class="focus-flag" aria-label="Star question (S)" title="Star question (S)" aria-keyshortcuts="S" aria-pressed="false"><span aria-hidden="true">★</span></button><button id="focusGuess" class="focus-flag" aria-label="Mark as guess (G)" title="Mark as guess (G)" aria-keyshortcuts="G" aria-pressed="false"><span aria-hidden="true">?</span></button><span id="focusAnswerStatus" class="hint"></span></div>
