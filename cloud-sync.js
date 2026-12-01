@@ -43,6 +43,8 @@
    data['attempt/'+id]={...sheet,attemptId:id};
    if(sheet.examId&&snapshot.pdf)data['pdf/'+sheet.examId]??=snapshot.pdf;
   }
+  const analysisReport=JSON.parse(localStorage.getItem(workspace+'deca-pattern-report')||'null');
+  if(analysisReport)data['study/report']=analysisReport;
   for(const [id,card] of Object.entries(JSON.parse(localStorage.getItem(workspace+'deca-flashcards')||'{}')))data['flashcard/'+id]=card;
   for(const row of history)data['score/'+row.id]=row;
   data.active=state.attemptId;
@@ -66,7 +68,7 @@
   }
   const sheet=data['attempt/'+data.active];if(!sheet)throw Error('Could not load the active attempt.');
   scores.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
-  for(const [key,value] of [['deca-flashcards',flashcards],[STORAGE,sheet],[HISTORY,scores],[archiveKey,archive],['deca-saved-names',names]])
+  for(const [key,value] of [['deca-pattern-report',data['study/report']||null],['deca-flashcards',flashcards],[STORAGE,sheet],[HISTORY,scores],[archiveKey,archive],['deca-saved-names',names]])
    localStorage.setItem(scope+key,JSON.stringify(value));
   await examStore('cloud-base',data,scope);
   return scope;
