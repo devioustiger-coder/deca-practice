@@ -466,9 +466,38 @@ $('newSheet').onclick=()=>confirmDo('Restart the timer?','Your answers, stars, g
 });
 let pdfExam=null,pendingPdf=null,pdfLoading=false,reviewIndex=0,chats={},chatGeneration=0,pdfLibPromise=null;
 // Imported PDF data and chats are intentionally memory-only; re-upload after a reload.
+function cleanExamProse(value){
+ return String(value??'').replace(/\r\n?/g,'\n')
+  .replace(/\u00ad[ \t]*(?:\n[ \t]*)?/g,'')
+  .replace(/([A-Za-z]+)-[ \t]*\n[ \t]*([a-z]+)/g,(whole,left,right)=>{
+   // Keep productive compound prefixes and common compound endings at a wrap.
+   const compound=/^(?:well|self|non|long|short|full|part|high|low|cost|risk|just|in|day|user|customer|decision|real|co|pre|post|re)$/i.test(left)
+    || /^(?:based|driven|focused|friendly|term|time|making|free|owned|related|specific|effective|the|of)$/.test(right);
+   return left+(compound?'-':'')+right;
+  })
+  .replace(/([A-Za-z])[ \t]*-[ \t]*(?=[A-Za-z])/g,'$1-')
+  .replace(/[ \t]*([–—])[ \t]*/g,'$1')
+  .replace(/\s+/g,' ')
+  .replace(/\b([A-Za-z]{2,}) s\b/g,'$1s')
+  .replace(/\bs erve\b/gi,match=>match.replace(' ',''))
+  .replace(/\s*(_{2,})\s*/g,' $1 ')
+  .replace(/\s+([,.;:!?)”’])/g,'$1')
+  .replace(/([(“])\s+/g,'$1')
+  .replace(/([A-Za-z]’)\s+(s|t|re|ve|ll|d|m)\b/g,'$1$2')
+  .trim();
+}
+function cleanExamRecord(record){
+ const exam=record?.pdf||record;
+ if(!exam?.questions)return record;
+ for(const question of Object.values(exam.questions)){
+  question.stem=cleanExamProse(question.stem);
+  for(const letter of Object.keys(question.options||{}))question.options[letter]=cleanExamProse(question.options[letter]);
+ }
+ for(const number of Object.keys(exam.rationales||{}))exam.rationales[number]=cleanRationale(exam.rationales[number]);
+ return record;
+}
 function cleanRationale(raw){
- let text=String(raw||'').replace(/\r/g,'').replace(/([A-Za-z])-\s*\n\s*([a-z])/g,'$1$2').replace(/\s*\n\s*/g,' ').replace(/[ \t]+/g,' ').replace(/\s+([,.;:!?])/g,'$1').trim();
- text=text.replace(/\bs\s+erve\b/gi,'serve');
+ let text=cleanExamProse(raw);
  const citation=text.search(/\b(?:Retrieved\s+(?:on\s+)?(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:SOURCE|SOURCES|REFERENCES|Works cited)\s*:|https?:\/\/)/i);
  if(citation>=0)text=text.slice(0,citation).trim();
  text=text.replace(/(\bindustry\.)\s+hospitality\.$/i,'$1').trim();
@@ -502,13 +531,33 @@ function parseExamText(text){
  const section=clean.search(/(?:ANSWER\s+KEY|KEY\s+AND\s+RATIONALES|ANSWERS\s+AND\s+EXPLANATIONS)/i);
  if(section>=0){const tail=clean.slice(section);for(const m of tail.matchAll(/(?:^|\s)(\d{1,3})[.)]?\s+([ABCD])(?=\s|$)/g)){const n=+m[1];if(n<1||n>100)continue;if(key[n-1]&&key[n-1]!==m[2])conflicts.add(n);else key[n-1]=m[2];}}
  for(const n of conflicts){key[n-1]=null;delete rationales[n];}
- return {questions,key,rationales,conflicts:[...conflicts]};
+ return cleanExamRecord({questions,key,rationales,conflicts:[...conflicts]});
 }
 function pdfLines(items){
  const rows=[];
- for(const item of items){if(!item.str?.trim())continue;const y=item.transform[5],x=item.transform[4];let row=rows.find(r=>Math.abs(r.y-y)<2);if(!row){row={y,items:[]};rows.push(row);}row.items.push({text:item.str,x,width:item.width||0});}
+ for(const item of items){
+  if(!item.str||!item.transform)continue;
+  const [,,c,d,x,y]=item.transform,font=Math.hypot(c,d)||item.height||10;
+  let row=rows.find(r=>Math.abs(r.y-y)<Math.max(1,Math.min(font,r.font)*0.2));
+  if(!row){row={y,font,items:[]};rows.push(row);}
+  row.items.push({text:item.str,x,end:x+item.width,font});
+ }
  rows.sort((a,b)=>b.y-a.y);
- return rows.map(r=>{r.items.sort((a,b)=>a.x-b.x);let line='';for(let i=0;i<r.items.length;i++){const it=r.items[i],prev=r.items[i-1];line+=(i?(it.x-(prev.x+prev.width)>8?'  ':' '):'')+it.text;}return line;}).join('\n');
+ return rows.map(row=>{
+  row.items.sort((a,b)=>a.x-b.x);
+  let line='',previous;
+  for(const span of row.items){
+   if(previous){
+    const gap=span.x-previous.end,font=Math.min(previous.font,span.font);
+    if(gap>font*0.75)line+='  ';
+    else if(gap>font*0.22&&!/\s$/.test(line)&&!/^\s/.test(span.text))line+=' ';
+    // Some PDFs position the first word flush against a separate list marker.
+    else if(/^\s*(?:\d{1,3}|[A-D])[.)]$/.test(line)&&/^[A-Za-z]/.test(span.text))line+=' ';
+   }
+   line+=span.text;previous=span;
+  }
+  return line;
+ }).join('\n');
 }
 function loadPdfLibrary(){if(!pdfLibPromise)pdfLibPromise=import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs').then(lib=>{lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';return lib;}).catch(e=>{pdfLibPromise=null;throw Error('PDF.js could not load. Check your internet connection and CDN access.');});return pdfLibPromise;}
 $('uploadPdf').onclick=()=>$('pdfFile').click();
@@ -520,7 +569,7 @@ $('pdfFile').onchange=async e=>{
  const text=pages.join('\n');if(text.trim().length<100)throw Error('No usable PDF text found. Scanned PDFs need OCR before upload.');pendingPdf={...parseExamText(text),name:file.name};const q=Object.keys(pendingPdf.questions).length,k=pendingPdf.key.filter(Boolean).length,r=Object.keys(pendingPdf.rationales).length;if(!q&&!k)throw Error('Could not identify numbered questions or answers in this layout. Use manual answer-key entry.');$('importSummary').textContent=`Found ${q}/100 complete questions, ${k}/100 answers, and ${r}/100 rationales.${pendingPdf.conflicts.length?' Conflicting key entries: '+pendingPdf.conflicts.join(', ')+'.':''}${k<100?' Grading requires correcting the incomplete key.':''}`;$('importPreview').replaceChildren();for(const [n,question] of Object.entries(pendingPdf.questions)){const detail=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('pre');summary.textContent=`Q${n} · ${question.stem.slice(0,90)}`;body.textContent=question.stem+'\n'+LETTERS.map(a=>a+'. '+question.options[a]).join('\n');detail.append(summary,body);$('importPreview').append(detail);}$('pdfStatus').textContent='Extraction ready for review.';$('pdfDialog').showModal();
  }catch(err){$('pdfStatus').textContent=err.message||'Unable to read PDF. Try an unlocked, text-based PDF.';}finally{await doc?.destroy();pdfLoading=false;$('newSheet').disabled=false;$('uploadPdf').disabled=false;$('gradeOpen').disabled=state.graded;}
 };
-$('usePdf').onclick=async()=>{if(!pendingPdf||pdfLoading)return;if(state.graded&&(!pendingPdf.key.every((a,i)=>a===state.key[i]))){$('importSummary').textContent='This PDF does not contain a complete key matching the graded attempt. Cancel and start a new sheet for a different exam.';return;}pdfLoading=true;try{await migration;const id=await templateId(pendingPdf);await saveExam(id,pendingPdf,state.examId?null:state.title);pdfExam=pendingPdf;state.examId=id;persist();}catch(e){$('importSummary').textContent='Could not save this PDF. '+e.message;return;}finally{pdfLoading=false;}pendingPdf=null;viewMode='focus';chats={};chatGeneration++;if(state.graded){state.explanations={...pdfExam.rationales,...state.explanations};persist();}$('pdfDialog').close();if(customTitle(state.examId)!=null||!state.title){state.title=customTitle(state.examId)??examLabel(pdfExam.name);$('examTitle').value=state.title;persist();}$('pdfStatus').textContent=`${Object.keys(pdfExam.questions).length} questions · ${pdfExam.key.filter(Boolean).length}/100 answers.`;render();};
+$('usePdf').onclick=async()=>{if(!pendingPdf||pdfLoading)return;if(state.graded&&(!pendingPdf.key.every((a,i)=>a===state.key[i]))){$('importSummary').textContent='This PDF does not contain a complete key matching the graded attempt. Cancel and start a new sheet for a different exam.';return;}pdfLoading=true;try{await migration;const id=await uploadedExamId(pendingPdf);await saveExam(id,pendingPdf,state.examId?null:state.title);pdfExam=pendingPdf;state.examId=id;persist();}catch(e){$('importSummary').textContent='Could not save this PDF. '+e.message;return;}finally{pdfLoading=false;}pendingPdf=null;viewMode='focus';chats={};chatGeneration++;if(state.graded){state.explanations={...pdfExam.rationales,...state.explanations};persist();}$('pdfDialog').close();if(customTitle(state.examId)!=null||!state.title){state.title=customTitle(state.examId)??examLabel(pdfExam.name);$('examTitle').value=state.title;persist();}$('pdfStatus').textContent=`${Object.keys(pdfExam.questions).length} questions · ${pdfExam.key.filter(Boolean).length}/100 answers.`;render();};
 function renderChat(){const thread=chats[reviewIndex]||{messages:[],busy:false,error:'',draft:''};$('chatLog').replaceChildren();for(const m of thread.messages){const div=document.createElement('div'),label=document.createElement('span');div.className='chat-message '+m.role;label.className='chat-label';label.textContent=m.role==='user'?'You':'AI tutor';div.append(label,document.createTextNode(m.content));$('chatLog').append(div);}$('chatSend').disabled=thread.busy||!tutorReady();$('chatSend').textContent=thread.busy?'Thinking…':'Send';$('chatClear').disabled=thread.busy;$('chatInput').value=thread.draft||'';$('chatStatus').textContent=thread.error||'';}
 $('chatInput').oninput=()=>{const t=chats[reviewIndex]??={messages:[],busy:false,error:'',draft:''};t.draft=$('chatInput').value;};
 $('chatClear').onclick=()=>{delete chats[reviewIndex];renderChat();};
@@ -974,6 +1023,18 @@ function removeTemplate(id){
   }catch(error){notice('Could not finish deleting this exam. '+error.message);}
  },'Delete Exam');
 }
+async function uploadedExamId(exam){
+ const id=await templateId(exam),names=savedNames();
+ if(Object.hasOwn(names,id))return id;
+ // Older PDFs were fingerprinted before word spacing was repaired.
+ const signature=value=>JSON.stringify([value.questions,value.key,value.rationales]).replace(/\s/g,'');
+ const incoming=signature(exam);
+ for(const savedId of Object.keys(names)){
+  const saved=await readExam(savedId);
+  if(saved?.questions&&signature(saved)===incoming)return savedId;
+ }
+ return id;
+}
 async function templateId(exam){
  const bytes=new TextEncoder().encode(JSON.stringify([exam.questions,exam.key,exam.rationales]));
  const digest=await crypto.subtle.digest('SHA-256',bytes);
@@ -1006,8 +1067,8 @@ async function saveExam(id,exam,sheetTitle=null){
  localStorage.setItem(workspace+'deca-saved-names',JSON.stringify(names));
 }
 async function readExam(id){
- try{const fallback=JSON.parse(localStorage.getItem(workspace+'deca-exam-'+id));if(fallback)return fallback;}catch{}
- try{return await examStore(id);}catch{return null;}
+ try{const fallback=JSON.parse(localStorage.getItem(workspace+'deca-exam-'+id));if(fallback)return cleanExamRecord(fallback);}catch{}
+ try{return cleanExamRecord(await examStore(id));}catch{return null;}
 }
 async function restoreExam(id){
  const exam=await readExam(id);if(state.examId!==id)return;
