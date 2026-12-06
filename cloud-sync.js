@@ -8,6 +8,8 @@
   $('accountStatus').hidden=!label;
   $('accountStatus').textContent=label==='Offline / Queued'?'Offline · Local':label;
   $('cloudDetail').textContent=detail;
+  $('cloudOpen').title=detail||label;
+  $('cloudOpen').classList.toggle('sync-attention',label==='Sync delayed'||label==='Offline / Queued'||!!detail);
   $('cloudOpen').textContent=user?.email||'Account / Sync';
  };
  function same(a,b){
@@ -16,17 +18,49 @@
   const keys=Object.keys(a);
   return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&same(a[k],b[k]));
  }
+ function mergeAttempt(base,device,cloud){
+  const result={},preferDevice=(device.updatedAt||0)>(cloud.updatedAt||0);
+  const pick=(before,left,right)=>same(left,before)?right:same(right,before)?left:preferDevice?left:right;
+  const timerFields=['duration','remaining','deadline','running','started'];
+  const timerState=sheet=>timerFields.map(key=>sheet?.[key]);
+  const timer=pick(timerState(base),timerState(device),timerState(cloud));
+  timerFields.forEach((key,i)=>{if(timer[i]!==undefined)result[key]=timer[i];});
+  for(const key of new Set([...Object.keys(device),...Object.keys(cloud)])){
+   if(timerFields.includes(key))continue;
+   let value;
+   if(['answers','stars','guesses','reviewed'].includes(key)&&Array.isArray(device[key])&&Array.isArray(cloud[key])){
+    value=device[key].map((item,i)=>pick(base?.[key]?.[i]??(key==='answers'?null:false),item,cloud[key][i]));
+   }else value=pick(base?.[key],device[key],cloud[key]);
+   if(value!==undefined)result[key]=value;
+  }
+  return result;
+ }
  function merge(base,local,remote,choice){
   const records={},conflicts=[];
   for(const key of new Set([...Object.keys(base),...Object.keys(local),...Object.keys(remote)])){
-   let value=remote[key];
-   if(!same(local[key],base[key])){
-    if(!same(remote[key],base[key])&&!same(local[key],remote[key])){
+   const old=base[key],device=local[key],cloud=remote[key];
+   let value=cloud;
+   if(old!==undefined&&(device===undefined||cloud===undefined))continue;
+   if(!same(device,old)){
+    if(same(cloud,old)||same(device,cloud))value=device;
+    else if(key.startsWith('attempt/')&&device&&cloud)value=mergeAttempt(old,device,cloud);
+    else if(key==='active'){
+     const current=remote['attempt/'+cloud],candidate=local['attempt/'+device];
+     if(candidate&&(old!==undefined||candidate.answers.some(Boolean))&&(candidate.updatedAt||0)>(current?.updatedAt||0))value=device;
+    }else{
      conflicts.push(key);
-     if(choice==='device')value=local[key];
-    }else value=local[key];
+     if(choice==='device')value=device;
+    }
    }
    if(value!==undefined)records[key]=value;
+  }
+  for(const [key,value] of Object.entries(records)){
+   if((key.startsWith('score/')||key.startsWith('attempt/'))&&value.examId&&base['name/'+value.examId]&&!records['name/'+value.examId])delete records[key];
+  }
+  if(!records['attempt/'+records.active]){
+   const candidates=Object.entries(records).filter(([key])=>key.startsWith('attempt/'));
+   candidates.sort((a,b)=>(b[1].updatedAt||0)-(a[1].updatedAt||0));
+   if(candidates.length)records.active=candidates[0][1].attemptId;
   }
   return {records,conflicts};
  }
@@ -50,9 +84,9 @@
   for(const [id,card] of Object.entries(JSON.parse(localStorage.getItem(workspace+'deca-flashcards')||'{}')))data['flashcard/'+id]=card;
   for(const row of history)data['score/'+row.id]=row;
   data.active=state.attemptId;
-  data['attempt/'+state.attemptId]={...state};
+  data['attempt/'+state.attemptId]=structuredClone(state);
   if(state.examId&&!data['pdf/'+state.examId])data['pdf/'+state.examId]=pdfExam||await get(state.examId);
-  return data;
+  return JSON.parse(JSON.stringify(data));
  }
  async function stage(id,data){
   if(data['study/has_completed_tutorial']===true)localStorage.setItem('deca-tutorial-'+id,'true');
@@ -61,11 +95,11 @@
    const [kind,ref]=key.split('/');
    if(kind==='flashcard')flashcards[ref]=value;
    if(kind==='name')names[ref]=value;
-   if(kind==='pdf')await examStore(ref,value,scope);
+   if(kind==='pdf')await storeRecord(ref,value,scope);
    if(kind==='score')scores.push(value);
-   if(kind==='attempt'&&ref!==data.active&&(value.graded||value.answers.some(Boolean))){
+   if(kind==='attempt'&&ref!==data.active){
     const sheetId=value.sheetId||ref,snapshotId='snapshot-'+sheetId;
-    await examStore(snapshotId,{sheet:value,pdf:data['pdf/'+value.examId]||null},scope);
+    await storeRecord(snapshotId,{sheet:value,pdf:data['pdf/'+value.examId]||null},scope);
     archive[sheetId]={sheetId,examId:value.examId,attemptId:ref,title:value.title,savedAt:value.savedAt||Date.now(),count:value.answers.filter(Boolean).length,snapshotId};
    }
   }
@@ -73,7 +107,7 @@
   scores.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
   for(const [key,value] of [['deca-pattern-report',data['study/report']||null],['deca-flashcards',flashcards],[STORAGE,sheet],[HISTORY,scores],[archiveKey,archive],['deca-saved-names',names]])
    localStorage.setItem(scope+key,JSON.stringify(value));
-  await examStore('cloud-base',data,scope);
+  await storeRecord('cloud-base',data,scope);
   return scope;
  }
  async function remote(id){
@@ -88,12 +122,18 @@
   if(error&&error.code!=='23505')throw error;
   if(!data)throw Error('Another device just saved. Retrying.');
  }
- function schedule(delay=1500){
-  if(!ready||!user||accountOwner!==user.id)return;
-  status(navigator.onLine?'Queued':'Offline / Queued');
-  clearTimeout(timer);timer=setTimeout(()=>sync(),delay);
+ let retryDelay=1000,inFlight=null;
+ function sync(choice){
+  if(inFlight)return inFlight;
+  inFlight=syncOnce(choice).finally(()=>{inFlight=null;});
+  return inFlight;
  }
- async function sync(choice){
+ function schedule(delay=450){
+  if(!user||accountOwner!==user.id)return;
+  if(!navigator.onLine){status('Offline / Queued');return;}
+  if(ready){clearTimeout(timer);timer=setTimeout(()=>sync(),delay);}
+ }
+ async function syncOnce(choice){
   if(!ready||!user||busy||accountOwner!==user.id)return;
   if(!navigator.onLine){status('Offline / Queued');return;}
   const id=user.id,start=changeCount,token=generation;
@@ -101,8 +141,9 @@
   if(!current()){status('Reopen this tab','Another tab changed the account workspace. This tab’s local copy is retained.');return;}
   busy=true;
   try{
-   status('Syncing');if(!await allowed())return;await migration;
-   const base=await examStore('cloud-base')||{},local=await capture(),row=await remote(id);
+   await migration;
+   const fallbackBase=localStorage.getItem(workspace+'deca-exam-cloud-base');
+   const base=(fallbackBase?JSON.parse(fallbackBase):await examStore('cloud-base'))||{},local=await capture(),row=await remote(id);
    if(!current()||start!==changeCount){schedule();return;}
    const other=row?.records||{};
    const tokenNow=JSON.stringify([row?.revision||0,start]);
@@ -114,7 +155,11 @@
    }
    $('syncConflict').hidden=true;
    if(!same(other,records))await publish(id,row,records);
-   if(!current()||start!==changeCount){schedule();return;}
+   if(!current())return;
+   if(start!==changeCount){
+    // Replay edits made during publication against the local snapshot just sent.
+    await storeRecord('cloud-base',local);schedule(0);return;
+   }
    if(!same(local,records)){
     if(document.querySelector('dialog[open]:not(#cloudDialog)')){
      status('Cloud changes ready','Your saved changes will load after you close the current dialog.');return;
@@ -123,10 +168,10 @@
     if(!current()||start!==changeCount){schedule();return;}
     localStorage.setItem(cacheKey(id),scope);location.reload();return;
    }
-   await examStore('cloud-base',records);
-   if(start!==changeCount)schedule();else status('Synced');
-  }catch(error){status('Offline / Queued',error.message||'Cloud unavailable. Your local work is saved.');
-   clearTimeout(timer);timer=setTimeout(()=>sync(),30000);
+   await storeRecord('cloud-base',records);
+   retryDelay=1000;if(start!==changeCount)schedule();else status('');
+  }catch(error){status(navigator.onLine?'Sync delayed':'Offline / Queued',error.message||'Cloud unavailable. Your local work is saved.');
+   clearTimeout(timer);timer=setTimeout(()=>sync(),retryDelay);retryDelay=Math.min(60000,retryDelay*2);
   }finally{busy=false;}
  }
  async function enter(session){
@@ -141,7 +186,7 @@
    const start=changeCount;
    const blank=fresh(),data=row?.records||{active:blank.attemptId,['attempt/'+blank.attemptId]:blank};
    scope=await stage(id,data);
-   if(!row)await examStore('cloud-base',{},scope);
+   if(!row)await storeRecord('cloud-base',{},scope);
    if(start!==changeCount)throw Error('Practice changed during sign-in. Select Sync Now to retry.');
   }
   localStorage.setItem(cacheKey(id),scope);localStorage.setItem('deca-cloud-owner',id);location.reload();
@@ -203,12 +248,13 @@
   if(!user){displayWorkspace(false);showMode('login');return;}
   if(!navigator.onLine&&offlineAccess())return;
   if(!await allowed())return;
-  if(accountOwner===user.id){
+  await enter(session);
+  if(accountOwner===user?.id&&ready){
    displayWorkspace(true);$('adminOpen').hidden=user.email?.toLowerCase()!=='xiaohu423@outlook.com';
   }
-  await enter(session);
  }
  async function logout(){
+  if(ready&&navigator.onLine){clearTimeout(timer);await sync();if(ready)await sync();}
   generation++;clearTimeout(timer);ready=false;const previous=user;user=null;displayWorkspace(false);
   localStorage.removeItem(proofKey);localStorage.removeItem('deca-cloud-owner');
   try{if(client&&navigator.onLine&&previous)await client.auth.signOut({scope:'local'});}
@@ -286,7 +332,9 @@
    displayWorkspace(false);resume();
   }
  });
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&navigator.onLine)resume();});
+ function flush(){clearTimeout(timer);if(ready&&navigator.onLine)void sync();}
+ window.addEventListener('pagehide',flush);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else if(user&&navigator.onLine)resume();});
  setInterval(()=>{if(!document.hidden&&user&&navigator.onLine)resume();},30000);
  if(!navigator.onLine)offlineAccess();
  const sdk=document.createElement('script');sdk.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
