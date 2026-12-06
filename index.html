@@ -224,6 +224,26 @@ dialog {scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
  .landing-stats-inner {margin-bottom:env(safe-area-inset-bottom,0px)}
  .mode-tabs {align-items:center;row-gap:8px}
 }
+#focusOptions .focus-choice[data-spot="right"] {
+  --spot-fill: #DCFCE7;
+  --spot-edge: #15803D;
+  --spot-text: #14532D;
+}
+#focusOptions .focus-choice[data-spot="wrong"] {
+  --spot-fill: #FEE2E2;
+  --spot-edge: #B91C1C;
+  --spot-text: #7F1D1D;
+}
+#focusOptions .focus-choice[data-spot] {
+  background: var(--spot-fill);
+  color: var(--spot-text);
+  border-color: var(--spot-edge);
+}
+#focusOptions .focus-choice[data-spot] .focus-letter {
+  background: var(--spot-edge);
+  border-color: var(--spot-edge);
+  color: #FFF;
+}
 </style><style>
 #examWorkspace.analytics-on > :not(.mast):not(.mode-tabs):not(#analyticsPanel),.analytics-on #modeStatus{display:none!important}
 .mode-tabs{flex-wrap:wrap}.mode-tabs button{min-height:44px}
@@ -689,9 +709,13 @@ function resetSpotCheck(){
  const picked=state.answers[active],feedback=$('spotFeedback');
  $('spotButton').hidden=viewMode!=='focus'||state.graded;
  $('spotButton').disabled=!picked||state.graded;
+ for(const choice of $('focusOptions').querySelectorAll('[data-spot]')) delete choice.dataset.spot;
  delete feedback.dataset.result;
  feedback.textContent='';
 }
+document.addEventListener('toggle',event=>{
+ if(event.target instanceof HTMLDialogElement && event.target.open && $('spotFeedback').textContent) resetSpotCheck();
+},true);
 $('spotButton').onclick=()=>{
  const picked=state.answers[active];if(viewMode!=='focus'||state.graded||!picked)return;
  let correct=state.key?.[active]||pdfExam?.key?.[active];
@@ -699,6 +723,10 @@ $('spotButton').onclick=()=>{
  const feedback=$('spotFeedback');
  if(!LETTERS.includes(correct)){feedback.textContent='No answer key for this question yet. Import a PDF with a key, or enter a complete key in the grading dialog.';return;}
  const right=picked===correct,why=cleanRationale(state.explanations?.[active+1]||pdfExam?.rationales?.[active+1]||'');
+ for(const choice of $('focusOptions').querySelectorAll('[data-choice]')){
+  if(choice.dataset.choice===correct) choice.dataset.spot='right';
+  else if(choice.dataset.choice===picked) choice.dataset.spot='wrong';
+ }
  feedback.dataset.result=right?'right':'wrong';
  feedback.textContent=(right?'Correct.':'Incorrect. You chose '+picked+'.')+' Correct answer: '+correct+'.'+(why?'\n'+why:'');
 };
